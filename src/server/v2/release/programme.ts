@@ -20,11 +20,23 @@
  *   no lesson date (not started, empty window, window entirely in the future) = the child view is CLOSED (enabled
  *                  false, nothing played or recorded), never the real calendar (review 11 m1).
  *
+ * TEKA-V2-P10A (follow the publications, docs/v2-phase10a/PROGRAMME-EXTENSION.md): the window may cover the whole school
+ * year (migration 0033) while the lessons are published month by month. The route's servable window therefore also stops
+ * at its LAST PUBLISHED date (the latest visible edition of the route inside the window, not after the real today):
+ * days after it are not counted, so a child whose pilot day goes beyond the published lessons stays on the last
+ * published lesson (as after the end of the window) instead of an empty day, and continues by itself when the next
+ * package is published (no release, no re-record). Gaps BEFORE that date (an excluded or withdrawn lesson) keep the
+ * calendar pacing: that grade has no plan that day, exactly as before. A route with no published date in the window keeps
+ * the previous behaviour (no clamp). The mapping of the days already reached never changes when a later month is
+ * published, so attempts, progress and history (bound to editions) are untouched.
+ *
  * The lesson date then replaces "today" everywhere the family code uses it (daily plan, library, calendar, progress,
  * writes, media grants): an edition dated after it, or outside the window, is never offered. Visibility, approval
  * (edition_approval, publication guard of 0026), RLS and revocation are unchanged. The enrollment's optional start
  * date is not applied in programme mode (the programme decides the days).
  */
+import { sql } from "drizzle-orm";
+import type { ContextTx } from "../../db/context";
 import { eligibleDates, type ExpandedCalendar } from "../planning/calendar";
 
 export type PilotProgrammeRow = { firstLessonDate: string; lastLessonDate: string; startsOn: string };
@@ -32,7 +44,17 @@ export type PilotProgrammeRow = { firstLessonDate: string; lastLessonDate: strin
  * What pilotClock hands to the family code: the household's pilot day (0 = not started), the programme window and the
  * household's real civil date (`notAfter`: no window date after it is ever served).
  */
-export type PilotProgrammeDay = { pilotDay: number; firstLessonDate: string; lastLessonDate: string; notAfter: string };
+export type PilotProgrammeDay = {
+  pilotDay: number;
+  firstLessonDate: string;
+  lastLessonDate: string;
+  notAfter: string;
+  /**
+   * TEKA-V2-P10A: the route's last published date inside the window (routeProgramme); absent or null = no clamp (the
+   * household-level clock, or a route with nothing published in the window).
+   */
+  lastPublished?: string | null;
+};
 
 const DAY_MS = 86_400_000;
 const ms = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
@@ -63,9 +85,13 @@ export function pilotDayNumber(row: PilotProgrammeRow, invitedOn: string, today:
   return Math.max(1, weekdaysBetween(start, today));
 }
 
-/** The eligible dates of the route calendar inside the programme window and not after the household's real today, in order. */
-export function programmeWindowDates(cal: ExpandedCalendar, p: Pick<PilotProgrammeDay, "firstLessonDate" | "lastLessonDate" | "notAfter">): string[] {
-  return eligibleDates(cal).filter((d) => d >= p.firstLessonDate && d <= p.lastLessonDate && d <= p.notAfter);
+/**
+ * The eligible dates of the route calendar inside the programme window, not after the household's real today and not
+ * after the route's last published date (when known), in order.
+ */
+export function programmeWindowDates(cal: ExpandedCalendar, p: Pick<PilotProgrammeDay, "firstLessonDate" | "lastLessonDate" | "notAfter" | "lastPublished">): string[] {
+  const published = p.lastPublished ?? null;
+  return eligibleDates(cal).filter((d) => d >= p.firstLessonDate && d <= p.lastLessonDate && d <= p.notAfter && (published === null || d <= published));
 }
 
 /** The lesson date of the household's pilot day on this route (null: not started, or no servable window date). */
@@ -73,4 +99,19 @@ export function programmeLessonDate(cal: ExpandedCalendar, p: PilotProgrammeDay)
   const dates = programmeWindowDates(cal, p);
   if (dates.length === 0 || !Number.isInteger(p.pilotDay) || p.pilotDay < 1) return null;
   return dates[Math.min(p.pilotDay, dates.length) - 1]!;
+}
+
+/**
+ * TEKA-V2-P10A: the household programme narrowed to one route: its last published date inside the window (the latest
+ * VISIBLE edition of the route's calendar version and grade, the same source as the daily plan), never after the real
+ * today. Read in the request transaction as teka_app (RLS applies as for the plan). One indexed aggregate per request.
+ */
+export async function routeProgramme(tx: ContextTx, route: { calendarVersionId: string; gradeCode: string }, p: PilotProgrammeDay): Promise<PilotProgrammeDay> {
+  const until = p.lastLessonDate < p.notAfter ? p.lastLessonDate : p.notAfter;
+  const r = await tx.execute<{ last: string | null }>(sql`
+    select max(v.assignment_date)::text as last
+      from teka_v2_pilot.visible_edition v
+     where v.calendar_profile_version_id = ${route.calendarVersionId}::uuid and v.grade_code = ${route.gradeCode}
+       and v.assignment_date between ${p.firstLessonDate}::date and ${until}::date`);
+  return { ...p, lastPublished: r.rows[0]?.last ?? null };
 }

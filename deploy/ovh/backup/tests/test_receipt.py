@@ -228,6 +228,52 @@ class CliTests(unittest.TestCase):
         self.assertEqual(rc_mod.journal_bytes_for("OK: something-else (1 bytes)", KEY), (None, False))
 
 
+class SnapshotKeyTests(unittest.TestCase):
+    SKEY = "postgresql/teka_production/snap15/teka_production_20261201T020011Z.dump.zst.age"
+
+    def test_snapshot_and_daily_keys_are_accepted_others_refused(self):
+        for k in (self.SKEY, self.SKEY.replace("snap15/", "daily/"), KEY):
+            self.assertEqual(rc_mod.key_time(k).strftime("%Y%m%dT%H%M%SZ"), "20261201T020011Z", k)
+        self.assertTrue(rc_mod.is_snapshot_key(self.SKEY))
+        self.assertFalse(rc_mod.is_snapshot_key(KEY))
+        for k in ("postgresql/teka_production/weekly/teka_production_20261201T020011Z.dump.zst.age",
+                  "postgresql/teka_production/snap15/../teka_production_20261201T020011Z.dump.zst.age",
+                  "postgresql/teka_production/snap15/teka_production_20261201T020011Z.snap.json"):
+            with self.assertRaises(rc_mod.Refused):
+                rc_mod.key_time(k)
+
+    def test_snapshot_journal_line(self):
+        sha = "ab" * 32
+        ok = f"TEKA_SNAPSHOT_OK kind=snap15 key={self.SKEY} ciphertext_bytes=42 ciphertext_sha256={sha} captured_at=x\n"
+        self.assertEqual(rc_mod.snapshot_journal_for(ok, self.SKEY), (42, True, sha))
+        self.assertEqual(rc_mod.snapshot_journal_for("TEKA_SNAPSHOT_FAILED code=upload\n", self.SKEY), (None, False, None))
+        other = ok.replace("20261201T020011Z", "20261201T021511Z")
+        self.assertEqual(rc_mod.snapshot_journal_for(other, self.SKEY), (None, False, None))
+        self.assertEqual(rc_mod.snapshot_journal_for(ok + ok, self.SKEY), (None, False, None))
+        self.assertEqual(rc_mod.snapshot_journal_for(ok.replace("kind=snap15", "kind=daily"), self.SKEY), (None, False, None))
+        nightly = f"BACKUP START: A\nOK: {self.SKEY} (42 bytes)\nBACKUP SUCCESS: x\n"
+        self.assertEqual(rc_mod.snapshot_journal_for(nightly, self.SKEY), (None, False, None))
+
+    def snap_parts(self):
+        p = [copy.deepcopy(x) for x in good()]
+        p[0]["key"] = self.SKEY
+        p[0]["journal_sha256"] = p[0]["sha256"]
+        p[2]["key"] = self.SKEY
+        return p
+
+    def test_snapshot_chain_valid_and_journal_sha_bound(self):
+        errs, sha = v(self.snap_parts())
+        self.assertEqual((errs, sha), ([], SHA))
+        p = self.snap_parts()
+        p[0]["journal_sha256"] = "ef" * 32
+        errs, sha = v(p)
+        self.assertIsNone(sha)
+        self.assertTrue(any("recorded ciphertext SHA-256" in e for e in errs), errs)
+        p = self.snap_parts()
+        p[0]["journal_sha256"] = None
+        self.assertIsNone(v(p)[1])
+
+
 class SharedSqlTests(unittest.TestCase):
     def test_identity_sql_is_byte_identical_in_both_tools(self):
         self.assertEqual(rc_mod.IDENTITY_SQL, rr_mod.IDENTITY_SQL)

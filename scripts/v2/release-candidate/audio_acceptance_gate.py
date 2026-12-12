@@ -111,8 +111,18 @@ def main(argv=None):
     g.add_argument("--lessons")
     ap.add_argument("--only", action="append")
     ap.add_argument("--out")
+    # 2.6 (TD-86, Phase 10-A): a package built after TD-86 names --min-policy 2.6, so a state from a policy that
+    # cannot see credible transcriber substitutions is refused (the release floor for older states stays 2.3)
+    ap.add_argument("--min-policy", help="MAJOR.MINOR floor above the 2.3 release floor, e.g. 2.6")
     a = ap.parse_args(argv)
     doc, sha = load_state(a.state, a.sums)
+    if a.min_policy:
+        mm = re.fullmatch(r"(\d+)\.(\d+)", a.min_policy)
+        mp = re.match(r"teka-audio-acceptance/(\d+)\.(\d+)\.", str(doc.get("policy", "")))
+        if not mm:
+            refuse("--min-policy must be MAJOR.MINOR")
+        if not mp or (int(mp.group(1)), int(mp.group(2))) < (int(mm.group(1)), int(mm.group(2))):
+            refuse("policy %r below --min-policy %s" % (doc.get("policy"), a.min_policy))
     src = a.manifest or a.lessons
     src_sha = hashlib.sha256(Path(src).read_bytes()).hexdigest()
     if a.manifest:
@@ -128,6 +138,8 @@ def main(argv=None):
            "lessons": len(res), "audioEligible": sum(r["audioEligible"] for r in res),
            "excluded": [r["lesson"] for r in res if not r["audioEligible"]], "results": res,
            "notice": "Audio eligibility only; educator, rights, owner acceptance and each production authorization remain."}
+    if a.min_policy:
+        out["minPolicy"] = a.min_policy
     txt = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
     if a.out:
         Path(a.out).write_text(txt, encoding="utf-8")

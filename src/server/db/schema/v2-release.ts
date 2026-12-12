@@ -62,6 +62,8 @@ export const v2ReleaseEditionApproval = tekaV2Release.table(
  * TEKA-V2-P09A (migration 0032): the date-independent pilot programme (one row, id 1; no row = the real calendar).
  * Operator-written (migrator); teka_app reads it. src/server/v2/release/programme.ts maps a household's pilot day to a
  * lesson date of [first_lesson_date, last_lesson_date].
+ * TEKA-V2-P10A (migration 0033): the window may cover one school year (at most 366 days, was 62), so the programme can
+ * follow monthly publications up to the end of 2026-2027 without a new release (docs/v2-phase10a/PROGRAMME-EXTENSION.md).
  */
 export const v2ReleasePilotProgramme = tekaV2Release.table(
   "pilot_programme",
@@ -76,7 +78,7 @@ export const v2ReleasePilotProgramme = tekaV2Release.table(
   },
   (t) => [
     check("pilot_programme_singleton", sql`${t.id} = 1`),
-    check("pilot_programme_window_check", sql`${t.firstLessonDate} <= ${t.lastLessonDate} and ${t.lastLessonDate} - ${t.firstLessonDate} <= 62`),
+    check("pilot_programme_window_check", sql`${t.firstLessonDate} <= ${t.lastLessonDate} and ${t.lastLessonDate} - ${t.firstLessonDate} <= 366`),
     check("pilot_programme_by_check", sql`char_length(btrim(${t.recordedBy})) between 1 and 120`),
     check("pilot_programme_reference_check", sql`char_length(btrim(${t.reference})) between 1 and 300`),
   ],

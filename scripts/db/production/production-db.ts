@@ -106,6 +106,10 @@ export type TargetFacts = {
   pilotProgrammeJournal: "absent" | "reviewed" | "hash_mismatch" | "unreadable";
   /** Whether teka_v2_release.pilot_programme (the only object of 0032) exists. */
   pilotProgrammeTable: boolean;
+  /** Migration journal fact for 0033 (V2_PROGRAMME_SCHOOL_YEAR_MIGRATION), same meaning (Phase 10-A, school-year window). */
+  programmeYearJournal: "absent" | "reviewed" | "hash_mismatch" | "unreadable";
+  /** Whether pilot_programme_window_check is the 0033 rule (366 days; 0033 creates no object, only this definition). */
+  programmeYearRule: boolean;
 };
 
 /** Read-only facts about the connected target. pg_control_system() may be revoked on a hardened cluster: handled. */
@@ -150,6 +154,10 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
   const notAssessed = await c.query<{ present: boolean }>("select pg_catalog.to_regclass('teka_v2_pilot.attempt_not_assessed') is not null as present");
   const pilotProgrammeJournal = await journalFact(V2_PILOT_PROGRAMME_MIGRATION);
   const programme = await c.query<{ present: boolean }>("select pg_catalog.to_regclass('teka_v2_release.pilot_programme') is not null as present");
+  const programmeYearJournal = await journalFact(V2_PROGRAMME_SCHOOL_YEAR_MIGRATION);
+  const yearRule = await c.query<{ def: string | null }>(`
+    select pg_catalog.pg_get_constraintdef(c.oid) as def from pg_catalog.pg_constraint c
+     where c.conname = 'pilot_programme_window_check' and c.conrelid = pg_catalog.to_regclass('teka_v2_release.pilot_programme')`);
   const roles = await c.query<TargetFacts["roles"][number]>(`
     select rolname as name, rolcanlogin as login, rolsuper as superuser, rolcreaterole as createrole, rolcreatedb as createdb,
            rolreplication as replication, rolbypassrls as bypassrls, rolinherit as inherit, rolconnlimit as connlimit
@@ -180,6 +188,8 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
     notAssessedTable: notAssessed.rows[0]?.present === true,
     pilotProgrammeJournal,
     pilotProgrammeTable: programme.rows[0]?.present === true,
+    programmeYearJournal,
+    programmeYearRule: yearRule.rows[0]?.def === PROGRAMME_YEAR_RULE,
   };
 }
 
@@ -214,6 +224,16 @@ export const V2_PILOT_PROGRAMME_MIGRATION = {
   createdAt: 1797600000000,
   hash: "7bc5d0cc4d2469d596ef3171c87c6361ebc7d85b3af412fc18f3febba1931c23",
 } as const;
+/**
+ * Journal identity of 0033_v2_programme_school_year (Phase 10-A): no new object; it replaces the 0032 window rule
+ * (62 days) by the school-year rule (366 days). The 0033 rule must be in place iff the journal records the reviewed 0033.
+ */
+export const V2_PROGRAMME_SCHOOL_YEAR_MIGRATION = {
+  createdAt: 1797700000000,
+  hash: "6f4d7da2488aac57a91ac080c7732a6466baa4d049e8f8349c5f00ef47f73f63",
+} as const;
+/** pg_get_constraintdef of pilot_programme_window_check after 0033 (PostgreSQL 17). */
+export const PROGRAMME_YEAR_RULE = "CHECK (((first_lesson_date <= last_lesson_date) AND ((last_lesson_date - first_lesson_date) <= 366)))";
 /**
  * The reviewed V2 schema sets, sorted: post-0026..0029, and post-0030 (Phase 07-D: before this, a database at the 0030 head
  * was refused by every production DB tool, verify included). Nothing else is ever accepted: no partial set, no extra schema.
@@ -255,6 +275,12 @@ export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | 
   if (f.pilotProgrammeTable && f.pilotProgrammeJournal !== "reviewed") issues.push("teka_v2_release.pilot_programme is present but the journal does not record the reviewed 0032");
   if (!f.pilotProgrammeTable && f.pilotProgrammeJournal === "reviewed") issues.push("the journal records 0032 but teka_v2_release.pilot_programme is absent");
   if (f.pilotProgrammeJournal === "reviewed" && f.notAssessedJournal !== "reviewed") issues.push("the journal records 0032 without the reviewed 0031");
+  // 0033 (Phase 10-A): the school-year window rule present iff the journal records the reviewed 0033; never without 0032.
+  if (f.programmeYearJournal === "unreadable" && f.pilotProgrammeJournal !== "unreadable") issues.push("migration journal is not readable");
+  if (f.programmeYearJournal === "hash_mismatch") issues.push("migration journal records 0033 with an unreviewed hash");
+  if (f.programmeYearRule && f.programmeYearJournal !== "reviewed") issues.push("the pilot programme window rule is the 0033 one but the journal does not record the reviewed 0033");
+  if (!f.programmeYearRule && f.programmeYearJournal === "reviewed") issues.push("the journal records 0033 but the pilot programme window rule is not the 0033 one");
+  if (f.programmeYearJournal === "reviewed" && f.pilotProgrammeJournal !== "reviewed") issues.push("the journal records 0033 without the reviewed 0032");
   if (schemas === "v1") {
     if (f.extraSchemas.length) issues.push(`unexpected schemas present (${f.extraSchemas.length})`);
   } else {

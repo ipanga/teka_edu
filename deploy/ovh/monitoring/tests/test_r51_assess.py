@@ -1,5 +1,6 @@
 """Unit tests: teka_r51_assess.py on SYNTHETIC R50 records (test mode only; no production data)."""
 import contextlib
+import email.utils
 import importlib.util
 import io
 import json
@@ -37,7 +38,7 @@ class R51Tests(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.d)
 
-    def fixture(self, over=None, oom_step=None, gap=None):
+    def fixture(self, over=None, oom_step=None, gap=None, first_offset=0, queried_at=None):
         """Write Q1-Q4 matrices (300 s step, 14 days) with constant values per container; Q2 is a counter that stays at
         its value, or rises by one at mid-window for the containers in oom_step."""
         vals = {q: dict(v) for q, v in QUIET.items()}
@@ -48,7 +49,7 @@ class R51Tests(unittest.TestCase):
         for qid in ("Q1", "Q2", "Q3", "Q4"):
             result = []
             for n in r50.CONTAINERS.values():
-                pts, t = [], start
+                pts, t = [], start + first_offset
                 while t <= end:
                     if not (gap and gap[0] == qid and gap[1] == n and start + 86400 <= t < start + 86400 + 3600):
                         if qid == "Q2":
@@ -62,7 +63,18 @@ class R51Tests(unittest.TestCase):
                 result.append({"metric": {"name": n}, "values": pts})
             with open(os.path.join(self.inp, qid + ".json"), "w") as fh:
                 json.dump({"status": "success", "data": {"resultType": "matrix", "result": result}}, fh)
-        rec = r50.capture(self.inp, r50.parse_utc(NOW), True, r50.parse_utc(END))
+        with open(os.path.join(self.inp, "Q1-count.json"), "w") as fh:
+            json.dump({"data": {"resultType": "vector", "result": [{"metric": {"name": n}, "value": [end, "20160"]}
+                                                                    for n in r50.CONTAINERS.values()]}}, fh)
+        q = queried_at or r50.parse_utc(END)
+        files = [{"file": f, "query": (r50.PROMQL[0]["instant"] if f == "Q1-count.json" else {x["id"]: x["range"] for x in r50.PROMQL}[f[:-5]]),
+                  "httpStatus": 200, "serverDate": email.utils.format_datetime(q, usegmt=True), "requestedAt": r50.utc(q),
+                  "sha256": r50.sha256_file(os.path.join(self.inp, f)),
+                  **({"time": int(end)} if f == "Q1-count.json" else {"start": int(start + first_offset), "end": int(end), "step": 300})}
+                 for f in ("Q1.json", "Q2.json", "Q3.json", "Q4.json", "Q1-count.json")]
+        with open(os.path.join(self.inp, "export-log.json"), "w") as fh:
+            json.dump({"exportEnd": END, "step": 300, "method": "POST", "queriedAt": r50.utc(q), "files": files}, fh)
+        rec = r50.capture(self.inp, r50.parse_utc(NOW), True, r50.parse_utc(END), queried_at=q if queried_at or not first_offset else None)
         p = os.path.join(self.d, "record.json")
         with open(p, "w") as fh:
             json.dump(rec, fh)
@@ -142,6 +154,18 @@ class R51Tests(unittest.TestCase):
         rc, s, full = self.cli(self.fixture({("Q4", r51.FOOT): 900.0}), "--allow-test-record")
         self.assertEqual(s["proposal"], "HOLD_INVESTIGATE_KEEP_ALLOCATIONS")
         self.assertFalse(full["footrdc"]["donor"])
+
+    def test_retention_edge_record_is_assessed_with_its_unobserved_seconds(self):
+        rec = self.fixture(first_offset=600, queried_at=r50.parse_utc("2026-12-27T15:57:00Z"))
+        with open(rec) as fh:
+            self.assertEqual(json.load(fh)["verdictProposal"], "COMPLETE_WITH_RETENTION_EDGE")
+        rc, s, full = self.cli(rec, "--allow-test-record")
+        self.assertEqual(s["proposal"], "KEEP_ALLOCATIONS")
+        self.assertNotIn("R50_PARTIAL", s["findings"])
+        self.assertTrue(any("NOT observed" in n and "600" in n for n in full["notes"]))
+        # the same edge without the declared query instant stays PARTIAL -> inconclusive
+        rc, s, _ = self.cli(self.fixture(first_offset=600), "--allow-test-record")
+        self.assertEqual(s["proposal"], "INCONCLUSIVE_PARTIAL_KEEP_ALLOCATIONS")
 
     def test_partial_window_is_inconclusive(self):
         rc, s, _ = self.cli(self.fixture(gap=("Q4", r51.TEKA)), "--allow-test-record")

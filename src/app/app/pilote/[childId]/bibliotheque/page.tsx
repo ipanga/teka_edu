@@ -4,6 +4,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { loadMascotSrc } from "@/components/v2/pilot-family/mascot-art";
 import { PilotLibrary } from "@/components/v2/pilot-library/PilotLibrary";
 import { canUseV2 } from "@/server/v2/feature";
+import { lessonParam } from "@/shared/contracts/v2/pilot-transport";
 import { familyHref } from "@/shared/links";
 
 export const dynamic = "force-dynamic";
@@ -50,6 +51,7 @@ export default async function PilotLibraryPage({
         switchHref={familyHref("/app/pilote", hid)}
         mascotSrc={mascotSrc ?? undefined}
         initialMonth={typeof sp.mois === "string" ? sp.mois : null}
+        initialLesson={lessonParam(sp.lecon)}
       />
     </AppShell>
   );

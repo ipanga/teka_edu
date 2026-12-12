@@ -69,7 +69,7 @@ import { v2CatalogReadable } from "../application/lookup";
 import { canUseV2Foundations, canUseV2Release } from "../feature";
 import { calendarDayOn, expandCalendar } from "../planning/calendar";
 import { pilotClock, type PilotClock } from "../release/clock";
-import { programmeLessonDate } from "../release/programme";
+import { programmeLessonDate, routeProgramme } from "../release/programme";
 
 /* ------------------------------------------------------------------ constants */
 
@@ -769,8 +769,9 @@ async function childRoute(tx: ContextTx, scope: { householdId: string; childId: 
  * The request's day when the route's calendar makes it an eligible day on or after the start date (as family.ts);
  * programme (TEKA-V2-P09A): the lesson date of the household's pilot day, exactly as family.ts pilotDayFor.
  */
-function routeDay(route: MediaRoute, clock: PilotClock): string | null {
-  if (clock.mode === "canonical" && clock.programme) return programmeLessonDate(expandCalendar(route.config), clock.programme);
+async function routeDay(tx: ContextTx, route: MediaRoute, clock: PilotClock): Promise<string | null> {
+  // TEKA-V2-P10A: the programme narrowed to this route's last published date (routeProgramme), exactly as family.ts.
+  if (clock.mode === "canonical" && clock.programme) return programmeLessonDate(expandCalendar(route.config), await routeProgramme(tx, route, clock.programme));
   const day = clock.day;
   if (day === null) return null;
   if (route.startDate !== null && day < route.startDate) return null;
@@ -808,7 +809,7 @@ export async function pilotMediaGrant(tx: ContextTx, scope: { householdId: strin
   if (!route) return null;
 
   const rows: PilotMediaEditionRow[] = [];
-  const day = routeDay(route, clock);
+  const day = await routeDay(tx, route, clock);
   // TEKA-V2-P09A (review 13): a programme with no servable day (not started, empty or future window) is CLOSED, as the
   // child view: no media at all, history included.
   if (!day && clock.mode === "canonical" && clock.programme) return null;

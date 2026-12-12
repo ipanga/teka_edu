@@ -52,6 +52,21 @@ class Gate(unittest.TestCase):
             self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", m, "--out", str(out)]), 1)
             self.assertEqual(json.loads(out.read_text())["excluded"], ["L1"])
 
+    def test_min_policy_floor(self):
+        # 2.6 (TD-86): a post-TD-86 package names --min-policy 2.6; a 2.3-2.5 state is refused, a 2.6 state passes
+        m = self.manifest({"L1": [A]})
+        st, su = self.write(state([(A, "AUTO_ACCEPTED")]))
+        with self.assertRaises(SystemExit):
+            G.main(["--state", st, "--sums", su, "--manifest", m, "--min-policy", "2.6"])
+        with self.assertRaises(SystemExit):
+            G.main(["--state", st, "--sums", su, "--manifest", m, "--min-policy", "two"])
+        d = state([(A, "AUTO_ACCEPTED")])
+        d["policy"] = "teka-audio-acceptance/2.6.0 (test)"
+        st, su = self.write(d)
+        out = self.t / "o.json"
+        self.assertEqual(G.main(["--state", st, "--sums", su, "--manifest", m, "--min-policy", "2.6", "--out", str(out)]), 0)
+        self.assertEqual(json.loads(out.read_text())["minPolicy"], "2.6")
+
     def test_changed_bytes_are_unknown_and_never_eligible(self):
         m = self.manifest({"L1": [C]})
         st, su = self.write(state([(A, "AUTO_ACCEPTED")]))

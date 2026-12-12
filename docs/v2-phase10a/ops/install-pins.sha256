@@ -1,0 +1,13 @@
+dd8972a84f027d9669a6dd1c9cb6bab706e672739dc2b02250f62222a78df3f0  /usr/local/lib/teka-edu-ops/media-backup/teka_media_backup.py
+b032ff30dce5bfe19aad63cd557d232bd666074b16e09194ea341c5cd3eee421  /usr/local/lib/teka-edu-ops/media-backup/teka_media_offsite.py
+0d228bec8cb5b5240354920513084aca537b89ad29ea3454e3046a59efd7f1ec  /usr/local/lib/teka-edu-ops/media-backup/teka_media_ops_check.py
+c74f636ce26cb1f28462f3fad8b8a4cfa7a5f00a15eed0e40dec69cb09e249e0  /usr/local/lib/teka-edu-ops/media-backup/notify.sh
+e0b191fff0a4402abea4ac3702e9765f32dcfa13b777720b2d786a5815e79d4f  /etc/systemd/system/teka-v2-media-backup.service
+59894ba63ae2dcbc07142e359baad8d0e64197162c1362039489283cd0849ada  /etc/systemd/system/teka-v2-media-backup.timer
+61f7946b337cf14c10c6ca1381850cdf507ff5c4b98357d309c1d8f6a666e790  /etc/systemd/system/teka-v2-media-offsite.service
+28c4b2da4ca85b881c4e7a6c717105a423aba20291d61aedbdf197adf2a1c356  /etc/systemd/system/teka-v2-media-offsite-check.service
+9298b2968c2060603184bca662c11801143e1b075621ac44a52fad06beb154ca  /etc/systemd/system/teka-v2-media-offsite-check.timer
+78c1fb476e642c18f3d4a0d849bf7be1f260ce56f61d6069a9f9e3d587fc140a  /etc/systemd/system/teka-v2-media-heartbeat@.service
+5478c8cd72a0274ef8a496e94a3e7b709717b622fbedb753c31c5b13f19e64e5  /etc/systemd/system/teka-v2-media-alert@.service
+8f7da490c88d50f31132f7a5b0de3a5d3217704aad1cbe28b86f8ab2d97e9463  /etc/systemd/system/teka-v2-media-backup.service.d/10-disk-guard.conf
+2f1608ee23d6be4c7661bcdc292b7b8b5feea9820791d1927ca0824568adcd64  /etc/teka-edu-ops/media-offsite.env

@@ -1,0 +1,141 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9027",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les familles de mots d’Oka",
+      "parentSummaryFr": "Objectif travaillé : ranger de nouveaux exemples dans des familles connues (aliments, vêtements, outils). À la maison, montrez un objet et demandez à votre enfant sa famille et à quoi il sert. C’est facultatif.",
+      "objectiveIds": ["LAN.VOC.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b5-0929-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Un exemple : une mangue, je la mange. Je la range avec les aliments. Maintenant, voici d’autres images.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-MANGO", "version": 1 },
+          "promptFr": "Range chaque image : les aliments ou les vêtements.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A1-PROMPT", "version": 2 },
+          "helpFr": "Dis le nom de l’image. Est-ce qu’on la mange, ou est-ce qu’on s’habille avec ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : l’ananas et l’orange se mangent. La robe est un vêtement.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Reprends une image et demande-toi à quoi elle sert.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A1-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "aliments", "labelFr": "les aliments", "illustration": { "mediaId": "MED2-PILOT-ART-MANGO", "version": 1 } },
+              { "key": "vetements", "labelFr": "les vêtements", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-HAT", "version": 1 } }
+            ],
+            "items": [
+              { "key": "ananas", "labelFr": "l’ananas", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE", "version": 1 }, "groupKey": "aliments" },
+              { "key": "robe", "labelFr": "la robe", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-DRESS", "version": 1 }, "groupKey": "vetements" },
+              { "key": "orange", "labelFr": "l’orange", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-ORANGE", "version": 1 }, "groupKey": "aliments" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b5-0929-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Un autre exemple : avec un marteau, on fait un travail. C’est un outil. Les familles ont changé, écoute bien.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-HAMMER", "version": 1 },
+          "promptFr": "Range chaque image : les outils ou les aliments.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A2-PROMPT", "version": 3 },
+          "helpFr": "Un outil aide à faire un travail. Un aliment se mange.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : le râteau et le tournevis sont des outils. La tomate est un aliment.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Imagine que tu as cette chose : la manges-tu, ou travailles-tu avec ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A2-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "outils", "labelFr": "les outils", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SHOVEL", "version": 1 } },
+              { "key": "aliments", "labelFr": "les aliments", "illustration": { "mediaId": "MED2-PILOT-ART-MANGO", "version": 1 } }
+            ],
+            "items": [
+              { "key": "tomate", "labelFr": "la tomate", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-TOMATO", "version": 1 }, "groupKey": "aliments" },
+              { "key": "rateau", "labelFr": "le râteau", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-RAKE", "version": 1 }, "groupKey": "outils" },
+              { "key": "tournevis", "labelFr": "le tournevis", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-SCREWDRIVER", "version": 1 }, "groupKey": "outils" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b5-0929-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Encore un exemple : un chapeau, on le met sur la tête. C’est un vêtement. À toi de ranger de nouvelles images dans trois familles.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-HAT", "version": 1 },
+          "promptFr": "Range les quatre images : les vêtements, les outils ou les aliments.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A3-PROMPT", "version": 1 },
+          "helpFr": "Prends une image à la fois. Est-ce qu’on la porte, on travaille avec, ou on la mange ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : les chaussettes se portent, la pince est un outil, le citron et le poivron se mangent.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Dis le nom de chaque image, puis change celle qui cherche sa famille.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0929-A3-RETRY", "version": 2 },
+          "params": {
+            "groups": [
+              { "key": "vetements", "labelFr": "les vêtements", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-HAT", "version": 1 } },
+              { "key": "outils", "labelFr": "les outils", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SHOVEL", "version": 1 } },
+              { "key": "aliments", "labelFr": "les aliments", "illustration": { "mediaId": "MED2-PILOT-ART-MANGO", "version": 1 } }
+            ],
+            "items": [
+              { "key": "citron", "labelFr": "le citron", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-LEMON", "version": 1 }, "groupKey": "aliments" },
+              { "key": "chaussettes", "labelFr": "les chaussettes", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-SOCKS", "version": 1 }, "groupKey": "vetements" },
+              { "key": "pince", "labelFr": "la pince", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PLIERS", "version": 1 }, "groupKey": "outils" },
+              { "key": "poivron", "labelFr": "le poivron", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-PEPPER", "version": 1 }, "groupKey": "aliments" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-PILOT-ART-MANGO", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une mangue jaune et orange.", "contentDetail": "One whole ripe mango, yellow and orange, no leaf attached, not cut.", "usedBy": ["GS:gs-b5-0929-1:intro_illustration", "GS:gs-b5-0929-1:group:aliments", "GS:gs-b5-0929-2:group:aliments", "GS:gs-b5-0929-3:group:aliments"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-HAT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un chapeau avec une bande de triangles.", "contentDetail": "One sun hat, alone, with a clearly visible band of triangle motifs.", "usedBy": ["GS:gs-b5-0929-1:group:vetements", "GS:gs-b5-0929-3:intro_illustration", "GS:gs-b5-0929-3:group:vetements"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-SHOVEL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une pelle.", "contentDetail": "One hand shovel with a wooden handle, alone.", "usedBy": ["GS:gs-b5-0929-2:group:outils", "GS:gs-b5-0929-3:group:outils"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-HAMMER", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un marteau.", "contentDetail": "One hammer, alone.", "usedBy": ["GS:gs-b5-0929-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un ananas.", "contentDetail": "NEW. One whole pineapple with its leaf crown, uncut, alone.", "usedBy": ["GS:gs-b5-0929-1:item:ananas"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-DRESS", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une robe.", "contentDetail": "NEW. One child’s dress, laid flat, alone.", "usedBy": ["GS:gs-b5-0929-1:item:robe"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-ORANGE", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une orange.", "contentDetail": "NEW. One whole orange fruit with a small stem, alone, clearly different in shape from a mango.", "usedBy": ["GS:gs-b5-0929-1:item:orange"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-TOMATO", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une tomate.", "contentDetail": "One whole ripe tomato, plain bright red, small green stalk, alone.", "usedBy": ["GS:gs-b5-0929-2:item:tomate"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-LEMON", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un citron.", "contentDetail": "One whole ripe lemon, plain bright yellow (no green patches), alone.", "usedBy": ["GS:gs-b5-0929-3:item:citron"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-PEPPER", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un poivron.", "contentDetail": "One whole bell pepper, plain bright red (never green or yellow), alone, shape clearly different from a tomato.", "usedBy": ["GS:gs-b5-0929-3:item:poivron"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-RAKE", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un râteau.", "contentDetail": "NEW. One garden rake, whole, long wooden handle and a row of metal teeth, alone. No soil, plant or person.", "usedBy": ["GS:gs-b5-0929-2:item:rateau"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-SCREWDRIVER", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un tournevis.", "contentDetail": "NEW. One screwdriver, whole, thick coloured handle and straight metal shaft, alone. No screw or hand.", "usedBy": ["GS:gs-b5-0929-2:item:tournevis"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-SOCKS", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Des chaussettes.", "contentDetail": "NEW. One pair of plain socks laid flat side by side, alone, not worn. No shoes.", "usedBy": ["GS:gs-b5-0929-3:item:chaussettes"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PLIERS", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une pince.", "contentDetail": "NEW. One pair of hand pliers, whole, two coloured handles and metal jaws slightly open, alone. Not a clothes peg, no hand.", "usedBy": ["GS:gs-b5-0929-3:item:pince"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-1:intro_audio"], "transcriptFr": "Un exemple : une mangue, je la mange. Je la range avec les aliments. Maintenant, voici d’autres images." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A1-PROMPT", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-1:prompt_audio"], "transcriptFr": "Range chaque image : les aliments ou les vêtements." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-1:help_audio"], "transcriptFr": "Dis le nom de l’image. Est-ce qu’on la mange, ou est-ce qu’on s’habille avec ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-1:positive_audio"], "transcriptFr": "Oui : l’ananas et l’orange se mangent. La robe est un vêtement." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-1:retry_audio"], "transcriptFr": "Pas encore. Reprends une image et demande-toi à quoi elle sert." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-2:intro_audio"], "transcriptFr": "Un autre exemple : avec un marteau, on fait un travail. C’est un outil. Les familles ont changé, écoute bien." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A2-PROMPT", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-2:prompt_audio"], "transcriptFr": "Range chaque image : les outils ou les aliments." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-2:help_audio"], "transcriptFr": "Un outil aide à faire un travail. Un aliment se mange." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-2:positive_audio"], "transcriptFr": "Oui : le râteau et le tournevis sont des outils. La tomate est un aliment." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-2:retry_audio"], "transcriptFr": "Pas encore. Imagine que tu as cette chose : la manges-tu, ou travailles-tu avec ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-3:intro_audio"], "transcriptFr": "Encore un exemple : un chapeau, on le met sur la tête. C’est un vêtement. À toi de ranger de nouvelles images dans trois familles." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-3:prompt_audio"], "transcriptFr": "Range les quatre images : les vêtements, les outils ou les aliments." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-3:help_audio"], "transcriptFr": "Prends une image à la fois. Est-ce qu’on la porte, on travaille avec, ou on la mange ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-3:positive_audio"], "transcriptFr": "Oui : les chaussettes se portent, la pince est un outil, le citron et le poivron se mangent." },
+      { "mediaId": "MED2-P04-VOICE-GS-0929-A3-RETRY", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0929-3:retry_audio"], "transcriptFr": "Pas encore. Dis le nom de chaque image, puis change celle qui cherche sa famille." }
+    ]
+  }
+}

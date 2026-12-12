@@ -82,6 +82,14 @@ function isLessonUpdated(r: PilotRefusal): boolean {
   return r.code === "lesson_not_available" && r.fields.some((f) => f === "edition_closed" || f === "run_ended");
 }
 
+/**
+ * TEKA-V2-P10B: the library link of the empty-day revision: its month and lesson (the library focuses that card). The
+ * library re-derives everything on the server; it never records a game.
+ */
+function revisionHref(library: string, r: { lessonVersionId: string; date: string }): string {
+  return `${library}${library.includes("?") ? "&" : "?"}mois=${r.date.slice(0, 7)}&lecon=${encodeURIComponent(r.lessonVersionId)}`;
+}
+
 export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, avatarSrc = null, mascotSrc, householdNote = null, initialParent = false }: PilotFamilyChildProps) {
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [open, setOpen] = useState<Open | null>(null);
@@ -362,7 +370,10 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
     const label = next === null ? "" : done ? C.playAgain : next.run === null ? C.play : C.resume;
     // A vacation learning day only offers optional activities: the words never imply an obligation.
     const vacation = v.plans.some((p) => p.duringVacation);
-    const greeting = next === null ? C.greetingEmpty(childName) : done ? C.greetingDone(childName) : vacation ? C.greetingVacation(childName) : C.greeting(childName);
+    // TEKA-V2-P10B: an empty day offers the latest earlier library lesson as a revision (played in the library: nothing recorded).
+    const revision = next === null ? (v.revision ?? null) : null;
+    const greeting =
+      next === null ? (revision ? C.greetingRevision(childName) : C.greetingEmpty(childName)) : done ? C.greetingDone(childName) : vacation ? C.greetingVacation(childName) : C.greeting(childName);
     const preview = next ? previews[next.lessonVersionId] : undefined;
     const nextCover = preview?.cover;
     const intro = preview?.intro ?? null;
@@ -465,10 +476,18 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
                   ) : null}
                 </>
               ) : (
-                <p className="empty-note">
-                  {C.plansEmpty}
-                  {v.date.source !== "fixture" ? ` ${C.plansEmptyRevise}` : null}
-                </p>
+                <>
+                  <p className="empty-note" data-empty-day="">
+                    {C.plansEmpty}
+                    {revision ? ` ${C.revisionInvite(revision.titleFr)}` : v.date.source !== "fixture" ? ` ${C.plansEmptyRevise}` : null}
+                  </p>
+                  {revision ? (
+                    <Link className="btn btn--primary" href={revisionHref(hrefs.library, revision)} aria-label={C.revisionPlayName(revision.titleFr)} data-action="revision">
+                      <OriginalIcon name="restart" />
+                      <span>{C.revisionPlay}</span>
+                    </Link>
+                  ) : null}
+                </>
               )}
             </div>
           </section>
@@ -623,7 +642,23 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
                   </Notice>
                 ) : null}
                 {v.plans.length === 0 ? (
-                  <p className="muted">{v.placement.source === "v2_enrollment" ? C.plansEmpty : C.plansNeedPlacement}</p>
+                  v.placement.source === "v2_enrollment" ? (
+                    <>
+                      <p className="muted" data-empty-day="">
+                        {C.plansEmptyParent}
+                      </p>
+                      {v.revision ? (
+                        <p>
+                          {C.revisionParent(v.revision.titleFr, pilotDayFr(v.revision.date))}{" "}
+                          <Link href={revisionHref(hrefs.library, v.revision)} data-action="revision">
+                            {C.revisionParentLink}
+                          </Link>
+                        </p>
+                      ) : null}
+                    </>
+                  ) : (
+                    <p className="muted">{C.plansNeedPlacement}</p>
+                  )
                 ) : (
                   <ul className={f.planList} role="list" aria-label={C.plansHeading(dayFr)}>
                     {v.plans.map((p) => (

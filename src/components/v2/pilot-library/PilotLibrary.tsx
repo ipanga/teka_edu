@@ -33,16 +33,25 @@ export interface PilotLibraryProps {
   view: LibraryView;
   /** TEKA-V2-P07B: month shown first (YYYY-MM, e.g. from the calendar); default: the latest month listed. */
   initialMonth?: string | null;
+  /**
+   * TEKA-V2-P10B: a lesson to revise (the empty-day suggestion of the child home): its card is shown and focused. Only a
+   * listed entry is honoured; nothing starts by itself and nothing is recorded.
+   */
+  initialLesson?: string | null;
   homeHref: string;
   switchHref: string;
   mascotSrc?: string;
 }
 
-export function PilotLibrary({ view, homeHref, switchHref, mascotSrc, initialMonth = null }: PilotLibraryProps) {
+export function PilotLibrary({ view, homeHref, switchHref, mascotSrc, initialMonth = null, initialLesson = null }: PilotLibraryProps) {
   const [playing, setPlaying] = useState<Playing | null>(null);
   // TEKA-V2-P07B (UX-4 / M3): one month at a time instead of the whole year on one very long page.
   const months = [...new Set(view.entries.map((e) => e.date?.slice(0, 7)).filter((m): m is string => !!m))].sort();
-  const [month, setMonth] = useState<string | null>(initialMonth && months.includes(initialMonth) ? initialMonth : (months.at(-1) ?? null));
+  const suggested = initialLesson === null ? null : (view.entries.find((e) => e.lessonVersionId === initialLesson) ?? null);
+  const suggestedMonth = suggested?.date?.slice(0, 7) ?? null;
+  const [month, setMonth] = useState<string | null>(
+    suggestedMonth && months.includes(suggestedMonth) ? suggestedMonth : initialMonth && months.includes(initialMonth) ? initialMonth : (months.at(-1) ?? null),
+  );
   const [muted, setMuted] = useState(false);
   const [audio] = useState(() => createPilotAudioController());
   const heard = useSyncExternalStore(audio.subscribe, audio.getState, audio.getState);
@@ -51,6 +60,15 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc, initialMon
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => () => audio.stop(), [audio]);
+
+  // TEKA-V2-P10B: the suggested revision's card is brought into view and focused once (no game starts by itself).
+  const suggestedId = suggested?.lessonVersionId ?? null;
+  useEffect(() => {
+    if (suggestedId === null) return;
+    const card = rootRef.current?.querySelector<HTMLElement>(`[data-activity="${CSS.escape(suggestedId)}"]`);
+    card?.scrollIntoView({ block: "center" });
+    card?.focus();
+  }, [suggestedId]);
 
   // Back from a game: focus returns to the card it was opened from.
   useEffect(() => {
@@ -168,7 +186,14 @@ export function PilotLibrary({ view, homeHref, switchHref, mascotSrc, initialMon
             <ul className="act-list" role="list">
               {shelf.entries.map((e) => (
                 <li key={e.lessonVersionId} className="act-item">
-                  <button type="button" className="act-card" data-activity={e.lessonVersionId} disabled={!e.play} onClick={() => start(e)}>
+                  <button
+                    type="button"
+                    className="act-card"
+                    data-activity={e.lessonVersionId}
+                    data-suggested={e.lessonVersionId === suggestedId ? "" : undefined}
+                    disabled={!e.play}
+                    onClick={() => start(e)}
+                  >
                     <span className="act-card__art">
                       {e.cover ? (
                         <CoverFrame>

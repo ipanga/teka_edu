@@ -6,7 +6,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CONFIRM_VARIABLE, MIGRATOR_SECRET_FILE, V2_NOT_ASSESSED_MIGRATION, V2_PILOT_PROGRAMME_MIGRATION, V2_SUPERADMIN_MIGRATION, ProductionDbError, readMigratorSettings, targetIssues, type TargetFacts } from "../../scripts/db/production/production-db";
+import { CONFIRM_VARIABLE, MIGRATOR_SECRET_FILE, PROGRAMME_YEAR_RULE, V2_NOT_ASSESSED_MIGRATION, V2_PILOT_PROGRAMME_MIGRATION, V2_PROGRAMME_SCHOOL_YEAR_MIGRATION, V2_SUPERADMIN_MIGRATION, ProductionDbError, readMigratorSettings, targetIssues, type TargetFacts } from "../../scripts/db/production/production-db";
 
 const CA = readFileSync(new URL("../fixtures/production-pki/test-ca.pem", import.meta.url), "utf8");
 const PW = "Migrator-password-0123456789abcdef";
@@ -31,6 +31,8 @@ const good = (): TargetFacts => ({
   notAssessedTable: false,
   pilotProgrammeJournal: "absent",
   pilotProgrammeTable: false,
+  programmeYearJournal: "absent",
+  programmeYearRule: false,
   roles: [
     { name: "teka_app", login: true, superuser: false, createrole: false, createdb: false, replication: false, bypassrls: false, inherit: false, connlimit: 12 },
     { name: "teka_authz", login: false, superuser: false, createrole: false, createdb: false, replication: false, bypassrls: false, inherit: false, connlimit: -1 },
@@ -305,5 +307,44 @@ describe("migrator settings", () => {
     }
     expect(err).toBeInstanceOf(ProductionDbError);
     expect((err as Error).message.includes(PW)).toBe(false);
+  });
+});
+
+// Phase 10-A: migration 0033 creates no object; it replaces the 0032 window rule (62 days) by the school-year rule (366).
+describe("the pilot programme school-year rule tied to the 0033 journal row", () => {
+  const at0032 = (journal: TargetFacts["programmeYearJournal"], rule: boolean): TargetFacts => {
+    const names = ["teka_v2", "teka_v2_pilot", "teka_v2_release", "teka_superadmin"];
+    const f = good();
+    f.extraSchemas = [...names];
+    f.schemaDetails = names.map((name) => ({ name, owner: "teka_migrator", appCreate: false, publicCreate: false, publicUsage: false }));
+    f.superadminJournal = "reviewed";
+    f.notAssessedJournal = "reviewed";
+    f.notAssessedTable = true;
+    f.pilotProgrammeJournal = "reviewed";
+    f.pilotProgrammeTable = true;
+    f.programmeYearJournal = journal;
+    f.programmeYearRule = rule;
+    return f;
+  };
+  it("pins the journal identity to the reviewed 0033 SQL and _journal.json (after 0032), and the rule to the SQL", () => {
+    const sql = readFileSync(new URL("../../src/server/db/migrations/0033_v2_programme_school_year.sql", import.meta.url));
+    expect(createHash("sha256").update(sql).digest("hex")).toBe(V2_PROGRAMME_SCHOOL_YEAR_MIGRATION.hash);
+    const journal = JSON.parse(readFileSync(new URL("../../src/server/db/migrations/meta/_journal.json", import.meta.url), "utf8")) as { entries: { tag: string; when: number }[] };
+    expect(journal.entries.find((e) => e.tag === "0033_v2_programme_school_year")?.when).toBe(V2_PROGRAMME_SCHOOL_YEAR_MIGRATION.createdAt);
+    expect(V2_PROGRAMME_SCHOOL_YEAR_MIGRATION.createdAt).toBeGreaterThan(V2_PILOT_PROGRAMME_MIGRATION.createdAt);
+    expect(sql.toString("utf8")).toContain(`IS DISTINCT FROM '${PROGRAMME_YEAR_RULE}'`);
+  });
+  it("accepts 0032 with its 62-day rule and the reviewed 0033 with the 366-day rule", () => {
+    expect(targetIssues(at0032("absent", false), null, "v2-final")).toEqual([]);
+    expect(targetIssues(at0032("reviewed", true), null, "v2-final")).toEqual([]);
+  });
+  it("refuses a rule without 0033, 0033 without its rule, an unreviewed hash, an unreadable journal and 0033 without 0032", () => {
+    expect(targetIssues(at0032("absent", true), null, "v2-final")).toContain("the pilot programme window rule is the 0033 one but the journal does not record the reviewed 0033");
+    expect(targetIssues(at0032("reviewed", false), null, "v2-final")).toContain("the journal records 0033 but the pilot programme window rule is not the 0033 one");
+    expect(targetIssues(at0032("hash_mismatch", true), null, "v2-final")).toContain("migration journal records 0033 with an unreviewed hash");
+    expect(targetIssues(at0032("unreadable", false), null, "v2-final")).toContain("migration journal is not readable");
+    const f = at0032("reviewed", true);
+    f.pilotProgrammeJournal = "absent";
+    expect(targetIssues(f, null, "v2-final")).toContain("the journal records 0033 without the reviewed 0032");
   });
 });

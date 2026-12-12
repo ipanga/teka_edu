@@ -1,0 +1,620 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9016",
+  "version": 2,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les amis de la même famille",
+      "parentSummaryFr": "Votre enfant range des objets familiers en deux familles : les objets de la cuisine et les habits. À la maison, vous pouvez ranger ensemble le linge ou la vaisselle propre et nommer chaque chose. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms0914-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-1-INTRO",
+            "version": 3
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P05B-ART-MS-LADLE",
+            "version": 1
+          },
+          "promptFr": "Range chaque objet : avec la cuisine ou avec les habits.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-1-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Est-ce qu’on s’en sert pour manger, ou est-ce qu’on le porte sur soi ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-1-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui : la cuillère est à la cuisine, la chemise est un habit.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-1-POS",
+            "version": 2
+          },
+          "retryFr": "Pas encore. Pense à ce que l’on fait avec chaque objet.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-1-RETRY",
+            "version": 2
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "cuisine",
+                "labelFr": "la cuisine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "habits",
+                "labelFr": "les habits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "chemise",
+                "labelFr": "la chemise",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              }
+            ]
+          }
+        },
+        {
+          "key": "ms0914-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-2-INTRO",
+            "version": 3
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+            "version": 1
+          },
+          "promptFr": "Touche un objet, puis sa famille.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-2-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Nomme l’objet. Peut-on y mettre à manger ou à boire, ou peut-on s’habiller avec ?",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-2-HELP",
+            "version": 1
+          },
+          "positiveFr": "Bravo : le bol et la tasse, puis la chemise et le pantalon.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-2-POS",
+            "version": 1
+          },
+          "retryFr": "Un objet cherche encore sa famille. Observe-le bien.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-2-RETRY",
+            "version": 1
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "habits",
+                "labelFr": "les habits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuisine",
+                "labelFr": "la cuisine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "chemise",
+                "labelFr": "la chemise",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              }
+            ]
+          }
+        },
+        {
+          "key": "ms0914-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Exemple : avec la cuillère, on mange. La cuillère va avec la cuisine. À toi de ranger d’autres objets.",
+          "introAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-3-INTRO",
+            "version": 1
+          },
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SPOON",
+            "version": 1
+          },
+          "promptFr": "Mets chaque ami avec sa famille.",
+          "promptAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-3-PROMPT",
+            "version": 1
+          },
+          "helpFr": "Prends un objet à la fois et demande-toi à quoi il sert.",
+          "helpAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-3-HELP",
+            "version": 1
+          },
+          "positiveFr": "Oui, tous les objets ont retrouvé leur famille.",
+          "positiveAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-3-POS",
+            "version": 1
+          },
+          "retryFr": "Pas encore. Regarde les deux familles et essaie à nouveau.",
+          "retryAudio": {
+            "mediaId": "MED2-P04-VOICE-MS-0914-3-RETRY",
+            "version": 1
+          },
+          "params": {
+            "groups": [
+              {
+                "key": "cuisine",
+                "labelFr": "la cuisine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "habits",
+                "labelFr": "les habits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "robe",
+                "labelFr": "la robe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "marmite",
+                "labelFr": "la marmite",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Plain light background, one subject per item picture. No text, letters, numerals, arrows, ticks or highlights. Similar visual weight across the pictures of one activity.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin cuisine.",
+        "contentDetail": "NEW. Group anchor: a simple cooking corner with a wooden shelf and a hearth. No cup, spoon, bowl or cooking pot, and no clothing.",
+        "usedBy": [
+          "MS:ms0914-1:group:cuisine",
+          "MS:ms0914-2:group:cuisine",
+          "MS:ms0914-3:group:cuisine"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin pour les habits.",
+        "contentDetail": "NEW. Group anchor: an open clothes chest beside an empty clothes line. No shirt, trousers or dress, and no kitchen object.",
+        "usedBy": [
+          "MS:ms0914-1:group:habits",
+          "MS:ms0914-2:group:habits",
+          "MS:ms0914-3:group:habits"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "NEW. One cooking pot with a lid, alone.",
+        "usedBy": [
+          "MS:ms0914-3:item:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une chemise.",
+        "contentDetail": "NEW. One child’s shirt, laid flat, alone.",
+        "usedBy": [
+          "MS:ms0914-1:item:chemise",
+          "MS:ms0914-2:item:chemise"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "NEW. One pair of child’s trousers, laid flat, alone.",
+        "usedBy": [
+          "MS:ms0914-2:item:pantalon",
+          "MS:ms0914-3:item:pantalon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une robe.",
+        "contentDetail": "NEW. One child’s dress, laid flat, alone.",
+        "usedBy": [
+          "MS:ms0914-3:item:robe"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "One empty cup with a handle, alone.",
+        "usedBy": [
+          "MS:ms0914-2:item:tasse",
+          "MS:ms0914-3:item:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "One spoon, alone.",
+        "usedBy": [
+          "MS:ms0914-1:item:cuillere",
+          "MS:ms0914-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "One empty bowl, alone.",
+        "usedBy": [
+          "MS:ms0914-2:item:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-1-INTRO",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-1:intro_audio"
+        ],
+        "transcriptFr": "Voici la famille de la cuisine et la famille des habits. Exemple : la louche sert à servir le repas. Elle va avec la cuisine."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque objet : avec la cuisine ou avec les habits."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-1:help_audio"
+        ],
+        "transcriptFr": "Est-ce qu’on s’en sert pour manger, ou est-ce qu’on le porte sur soi ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-1-POS",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la cuillère est à la cuisine, la chemise est un habit."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-1-RETRY",
+        "version": 2,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense à ce que l’on fait avec chaque objet."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-2-INTRO",
+        "version": 3,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-2:intro_audio"
+        ],
+        "transcriptFr": "Un autre exemple : on met les chaussettes aux pieds. Les chaussettes sont des habits. Maintenant, quatre objets attendent leur famille."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche un objet, puis sa famille."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-2:help_audio"
+        ],
+        "transcriptFr": "Nomme l’objet. Peut-on y mettre à manger ou à boire, ou peut-on s’habiller avec ?"
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : le bol et la tasse, puis la chemise et le pantalon."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-2:retry_audio"
+        ],
+        "transcriptFr": "Un objet cherche encore sa famille. Observe-le bien."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-3:intro_audio"
+        ],
+        "transcriptFr": "Exemple : avec la cuillère, on mange. La cuillère va avec la cuisine. À toi de ranger d’autres objets."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets chaque ami avec sa famille."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-3:help_audio"
+        ],
+        "transcriptFr": "Prends un objet à la fois et demande-toi à quoi il sert."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, tous les objets ont retrouvé leur famille."
+      },
+      {
+        "mediaId": "MED2-P04-VOICE-MS-0914-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde les deux familles et essaie à nouveau."
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-LADLE",
+        "version": 1,
+        "kind": "illustration",
+        "altFr": "Une louche.",
+        "contentDetail": "One kitchen ladle, whole and alone. No pot, spoon, bowl or cup.",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+        "version": 1,
+        "kind": "illustration",
+        "altFr": "Des chaussettes.",
+        "contentDetail": "NEW. One pair of plain socks laid flat side by side, alone, not worn. No shoes.",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms0914-2:intro_illustration"
+        ]
+      }
+    ]
+  }
+}

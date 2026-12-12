@@ -1,0 +1,116 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9020",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La ronde des règles",
+      "parentSummaryFr": "Avec un adulte, votre enfant rejoue une règle simple, « après, on range », avec des personnages inventés. Rien n’est noté et l’écran ne juge pas son comportement. Vous pouvez refaire la scène avec un objet de la maison, si vous le souhaitez.",
+      "objectiveIds": ["C1.VIVRE.MS.01"],
+      "activities": [
+        {
+          "key": "ms0918-1",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.MS.01",
+          "introFr": "Voici Sara. Elle a fini de manger, alors elle range son bol. Notre règle : après, on range. Faisons semblant avec un ballon.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", "version": 1 },
+          "promptFr": "Avec un adulte, joue avec le ballon, puis range-le.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-1-PROMPT", "version": 1 },
+          "helpFr": "Choisissez ensemble la place du ballon. Quand le jeu est fini, il y retourne.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-1-HELP", "version": 1 },
+          "positiveFr": "Le jeu du ballon est fini. Merci d’avoir joué ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-1-POS", "version": 1 },
+          "retryFr": "Vous pouvez rejouer la scène quand vous voulez.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-1-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "jouer", "labelFr": "le ballon", "illustration": { "mediaId": "MED2-P04-ART-BALL", "version": 1 } },
+              { "key": "ranger", "labelFr": "je range", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL", "version": 1 } }
+            ],
+            "adultPromptFr": "Faites rouler un ballon ou un objet souple. Dites « le jeu est fini, on range », puis posez-le ensemble à sa place. Accompagnez sans noter."
+          }
+        },
+        {
+          "key": "ms0918-2",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.MS.01",
+          "introFr": "Nino a fini de jouer au ballon. Il le range dans le panier. Maintenant, la même règle sert pour des livres.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL", "version": 1 },
+          "promptFr": "Avec un adulte, regarde un livre, puis rangez ensemble.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-2-PROMPT", "version": 1 },
+          "helpFr": "Tu peux demander : tu ranges avec moi ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-2-HELP", "version": 1 },
+          "positiveFr": "La scène des livres est finie. Merci pour ce moment.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-2-POS", "version": 1 },
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-2-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "regarder", "labelFr": "le livre", "illustration": { "mediaId": "MED2-P04-ART-BOOK", "version": 1 } },
+              { "key": "ensemble", "labelFr": "ensemble", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS", "version": 1 } }
+            ],
+            "adultPromptFr": "Ouvrez un livre ou un autre objet, puis proposez « on range ensemble ». Chacun en range un. Montrez comment demander de l’aide. Aucune réponse n’est notée."
+          }
+        },
+        {
+          "key": "ms0918-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.MS.01",
+          "introFr": "Oka aussi connaît la ronde : après le repas, il range son bol. À qui le tour de ranger ?",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR", "version": 1 },
+          "promptFr": "Avec un adulte, faites semblant de ranger après le repas.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-3-PROMPT", "version": 4 },
+          "helpFr": "L’un range un objet et dit « à toi ». Puis c’est à l’autre.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-3-HELP", "version": 3 },
+          "positiveFr": "La ronde est finie. Merci d’avoir joué à ranger.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-3-POS", "version": 1 },
+          "retryFr": "Vous pouvez refaire la ronde une autre fois.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0918-3-RETRY", "version": 1 },
+          "params": {
+            "steps": [{ "key": "bol", "labelFr": "à toi", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", "version": 1 } }],
+            "adultPromptFr": "Utilisez des objets incassables. Rangez-en un chacun à tour de rôle en disant « à toi ». Demandez quelle règle aide à la maison, sans corriger la réponse."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. Calm tidy-up scenes with fictional children, safe objects, no scolding. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant range son bol vide.", "contentDetail": "NEW. Same child and table: carrying the clearly empty bowl away from the table.", "usedBy": ["MS:ms0918-1:intro_illustration", "MS:ms0918-3:item:bol"] },
+      { "mediaId": "MED2-P04-ART-BALL", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une balle.", "contentDetail": "One ball, alone.", "usedBy": ["MS:ms0918-1:item:jouer"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant range une balle dans un panier.", "contentDetail": "NEW. One fictional child, calm and smiling, places the ball of MED2-P04-ART-BALL into an open woven basket on the floor.", "usedBy": ["MS:ms0918-1:item:ranger", "MS:ms0918-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-BOOK", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un livre.", "contentDetail": "One closed book, alone, no lettering.", "usedBy": ["MS:ms0918-2:item:regarder"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Deux enfants rangent des livres ensemble.", "contentDetail": "NEW. Two fictional children place closed books, without lettering, side by side on a low shelf.", "usedBy": ["MS:ms0918-2:item:ensemble"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka range son bol vide.", "contentDetail": "NEW. Oka matching MED2-P04-ART-SNACK (same table and high sun) carrying the clearly empty bowl away.", "usedBy": ["MS:ms0918-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-1:intro_audio"], "transcriptFr": "Voici Sara. Elle a fini de manger, alors elle range son bol. Notre règle : après, on range. Faisons semblant avec un ballon." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-1:prompt_audio"], "transcriptFr": "Avec un adulte, joue avec le ballon, puis range-le." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-1:help_audio"], "transcriptFr": "Choisissez ensemble la place du ballon. Quand le jeu est fini, il y retourne." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-1:positive_audio"], "transcriptFr": "Le jeu du ballon est fini. Merci d’avoir joué ensemble." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-1:retry_audio"], "transcriptFr": "Vous pouvez rejouer la scène quand vous voulez." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-2:intro_audio"], "transcriptFr": "Nino a fini de jouer au ballon. Il le range dans le panier. Maintenant, la même règle sert pour des livres." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-2:prompt_audio"], "transcriptFr": "Avec un adulte, regarde un livre, puis rangez ensemble." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-2:help_audio"], "transcriptFr": "Tu peux demander : tu ranges avec moi ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-2:positive_audio"], "transcriptFr": "La scène des livres est finie. Merci pour ce moment." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-2:retry_audio"], "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-3:intro_audio"], "transcriptFr": "Oka aussi connaît la ronde : après le repas, il range son bol. À qui le tour de ranger ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-3-PROMPT", "version": 4, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-3:prompt_audio"], "transcriptFr": "Avec un adulte, faites semblant de ranger après le repas." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-3-HELP", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-3:help_audio"], "transcriptFr": "L’un range un objet et dit « à toi ». Puis c’est à l’autre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-3:positive_audio"], "transcriptFr": "La ronde est finie. Merci d’avoir joué à ranger." },
+      { "mediaId": "MED2-P04-VOICE-MS-0918-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0918-3:retry_audio"], "transcriptFr": "Vous pouvez refaire la ronde une autre fois." }
+    ]
+  }
+}

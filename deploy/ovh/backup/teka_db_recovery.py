@@ -369,6 +369,112 @@ PROVISION_SQL = [
     "ALTER ROLE teka_migrator IN DATABASE teka_production SET idle_in_transaction_session_timeout = '5min';",
 ]
 
+# TD-85 (Phase 10-A). teka_preflight, the read-only PREFLIGHT role created in production by AUTH-ROLE (2026-12-11 16:40Z,
+# deploy/ovh/db/provision-teka-preflight-role.sql) and widened by AUTH-GRANT (2026-12-12 07:38Z, FIRST-RELEASE-PROCEDURE
+# §9a), holds ACL entries and per-database settings that are part of the source CATALOG digest. The reference built from
+# the migrations alone therefore differs from every archive taken since AUTH-ROLE (hold_catalog_differs_from_reference).
+# The reference now replays, in its disposable cluster only, ONE of three fixed overlays and accepts the first whose
+# catalog equals the signed point EXACTLY (nothing is relaxed: an archive matching none of them is HOLD as before):
+#   absent  : no overlay (archives before AUTH-ROLE).
+#   base    : PREFLIGHT_ROLE_SQL + PREFLIGHT_BASE_GRANT_SQL (AUTH-ROLE: the role, CONNECT, 3 settings, V1 reference reads).
+#   base_v2 : base + PREFLIGHT_V2_GRANT_SQL (AUTH-GRANT §9a; V2 schemas only).
+# The overlay is recorded in the bundle (bound by its SHA-256 in S2). The object grants reach the target through the
+# reference's own ACL segment; the role, its CONNECT and its settings need a superuser, so the TARGET gets them from the
+# owner-run deploy/ovh/db/provision-teka-recovery-preflight-role.sql (same lines as PREFLIGHT_ROLE_SQL, asserted by a unit
+# test), and prepare-target / adopt / verify require exactly that shape: NOLOGIN (no password exists on the target),
+# no superuser / BYPASSRLS / CREATEDB / CREATEROLE / REPLICATION, member of pg_read_all_stats only, no member of its own.
+PREFLIGHT_ROLE = "teka_preflight"
+PREFLIGHT_ROLE_SQL = [
+    "CREATE ROLE teka_preflight WITH NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS INHERIT CONNECTION LIMIT 2;",
+    "GRANT pg_read_all_stats TO teka_preflight;",
+    "GRANT CONNECT ON DATABASE teka_production TO teka_preflight;",
+    "ALTER ROLE teka_preflight IN DATABASE teka_production SET default_transaction_read_only = on;",
+    "ALTER ROLE teka_preflight IN DATABASE teka_production SET statement_timeout = '60s';",
+    "ALTER ROLE teka_preflight IN DATABASE teka_production SET idle_in_transaction_session_timeout = '30s';",
+]
+# The settings PREFLIGHT_ROLE_SQL leaves in pg_db_role_setting (sorted), checked live on the target.
+PREFLIGHT_SETTINGS = "default_transaction_read_only=on,idle_in_transaction_session_timeout=30s,statement_timeout=60s"
+# The REFERENCE tables of provision-teka-preflight-role.sql (no family, child, learning or auth data; the unit test
+# asserts the set equals that file's GRANT SELECT list).
+PREFLIGHT_BASE_TABLES = (
+    "public.academic_year", "public.calendar_day", "public.competency", "public.competency_prerequisite",
+    "public.competency_shared_rule", "public.curriculum_revision", "public.database_purpose", "public.editorial_asset_descriptor",
+    "public.editorial_finding", "public.editorial_finding_resolution", "public.editorial_media", "public.editorial_presentation",
+    "public.editorial_publication_event", "public.editorial_qa_gate", "public.editorial_revision_asset",
+    "public.editorial_workflow_event", "public.learning_test_clock", "public.lesson_activity", "public.lesson_activity_competency",
+    "public.lesson_revision", "public.lesson_slot", "public.lesson_slot_tag", "public.monthly_package", "public.owner_decision",
+    "public.owner_decision_attestation", "public.owner_visibility_change", "public.package_revision", "public.published_lesson",
+    "public.shared_rule", "public.staff_guard",
+)
+PREFLIGHT_BASE_GRANT_SQL = [
+    "GRANT USAGE ON SCHEMA drizzle TO teka_preflight;",
+    "GRANT SELECT ON drizzle.__drizzle_migrations TO teka_preflight;",
+    "GRANT USAGE ON SCHEMA public TO teka_preflight;",
+    "GRANT EXECUTE ON FUNCTION public.teka_database_purpose_class(), public.teka_is_disposable_database() TO teka_preflight;",
+    "GRANT SELECT ON %s TO teka_preflight;" % ", ".join(PREFLIGHT_BASE_TABLES),
+]
+# FIRST-RELEASE-PROCEDURE §9a, verbatim (the unit test asserts each line is in that section).
+PREFLIGHT_V2_GRANT_SQL = [
+    "GRANT USAGE ON SCHEMA teka_v2, teka_v2_pilot, teka_v2_release TO teka_preflight;",
+    "GRANT SELECT (media_manifest_sha256) ON teka_v2_release.edition_approval TO teka_preflight;",
+    "GRANT SELECT ON teka_v2_release.pilot_programme, teka_v2_release.runtime_toggle, teka_v2_pilot.runtime_toggle, teka_v2.runtime_toggle TO teka_preflight;",
+]
+PREFLIGHT_V2_TABLES = ("teka_v2_release.pilot_programme", "teka_v2_release.runtime_toggle", "teka_v2_pilot.runtime_toggle", "teka_v2.runtime_toggle")
+PREFLIGHT_OVERLAYS = ("absent", "base", "base_v2")
+# Every relation teka_preflight may read (table or any column), per overlay; verify proves the LIVE set is exactly this.
+PREFLIGHT_READABLE = {"absent": (), "base": tuple(sorted(("drizzle.__drizzle_migrations",) + PREFLIGHT_BASE_TABLES)),
+                      "base_v2": tuple(sorted(("drizzle.__drizzle_migrations",) + PREFLIGHT_BASE_TABLES + PREFLIGHT_V2_TABLES
+                                              + ("teka_v2_release.edition_approval",)))}
+# One read-only probe, run as the superuser admin on the target: 'absent' | 'reviewed' | 'unexpected' for the role itself
+# (attributes, no password verifier, memberships, settings, database privileges, ownerships, CREATE anywhere). The role
+# is resolved through a subquery, never a ::regrole literal (that would be folded at plan time and fail when absent).
+_PF = "(SELECT a.oid FROM pg_catalog.pg_authid a WHERE a.rolname = 'teka_preflight')"
+PREFLIGHT_STATE_SQL = (
+    "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM pg_catalog.pg_authid a WHERE a.rolname = 'teka_preflight') THEN 'absent' "
+    "WHEN (SELECT NOT a.rolcanlogin AND NOT a.rolsuper AND NOT a.rolbypassrls AND NOT a.rolcreatedb AND NOT a.rolcreaterole "
+    "AND NOT a.rolreplication AND a.rolinherit AND a.rolconnlimit = 2 AND a.rolpassword IS NULL AND a.rolvaliduntil IS NULL "
+    "FROM pg_catalog.pg_authid a WHERE a.rolname = 'teka_preflight') "
+    "AND (SELECT coalesce(pg_catalog.string_agg(z.t, ',' ORDER BY z.t COLLATE \"C\"), '') FROM (SELECT pg_catalog.pg_get_userbyid(m.roleid)::text "
+    "|| ':' || m.admin_option::text AS t FROM pg_catalog.pg_auth_members m WHERE m.member = @PF@) z) = 'pg_read_all_stats:false' "
+    "AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_auth_members m WHERE m.roleid = @PF@) "
+    "AND (SELECT coalesce(pg_catalog.string_agg(z.t, ',' ORDER BY z.t COLLATE \"C\"), '') FROM (SELECT coalesce(d.datname::text, '*') "
+    "|| '/' || x AS t FROM pg_catalog.pg_db_role_setting s LEFT JOIN pg_catalog.pg_database d ON d.oid = s.setdatabase, "
+    "pg_catalog.unnest(s.setconfig) x WHERE s.setrole = @PF@) z) = '@SETTINGS@' "
+    "AND (SELECT coalesce(pg_catalog.string_agg(z.t, ',' ORDER BY z.t COLLATE \"C\"), '') FROM (SELECT d.datname::text || ':' || e.privilege_type "
+    "|| ':' || e.is_grantable::text AS t FROM pg_catalog.pg_database d, pg_catalog.aclexplode(d.datacl) e WHERE e.grantee = @PF@) z) "
+    "= 'teka_production:CONNECT:false' "
+    "AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_class c WHERE c.relowner = @PF@) "
+    "AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_proc p WHERE p.proowner = @PF@) "
+    "AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_type t WHERE t.typowner = @PF@) "
+    "AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_database d WHERE d.datdba = @PF@) "
+    "AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_default_acl x WHERE x.defaclrole = @PF@) "
+    "AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_largeobject_metadata l WHERE l.lomowner = @PF@) "
+    "AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_namespace n WHERE n.nspowner = @PF@ OR pg_catalog.has_schema_privilege(@PF@, n.oid, 'CREATE')) "
+    "AND NOT pg_catalog.has_database_privilege(@PF@, pg_catalog.current_database(), 'CREATE, TEMPORARY') "
+    "THEN 'reviewed' ELSE 'unexpected' END"
+).replace("@PF@", _PF).replace("@SETTINGS@", ",".join("teka_production/" + x for x in PREFLIGHT_SETTINGS.split(",")))
+# LIVE reach of teka_preflight on the target (run only when the role is 'reviewed'): every relation of the data schemas
+# it can read (table privilege or any column privilege, memberships and PUBLIC included), then the number of ACL entries
+# (relation or column) granting it, or PUBLIC, anything other than SELECT. It owns nothing (PREFLIGHT_STATE_SQL), so these
+# ACLs are its whole reach; its only membership is pg_read_all_stats (no table privilege).
+PREFLIGHT_REACH_SQL = (
+    "SELECT (SELECT coalesce(pg_catalog.string_agg(n.nspname || '.' || c.relname, ',' ORDER BY n.nspname || '.' || c.relname COLLATE \"C\"), '') "
+    "FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace "
+    "WHERE n.nspname NOT IN @SYS@ AND n.nspname !~ '^pg_(toast_)?temp_' AND c.relkind IN ('r', 'p', 'v', 'm', 'f', 'S') "
+    "AND (pg_catalog.has_table_privilege(@PF@, c.oid, 'SELECT') OR pg_catalog.has_any_column_privilege(@PF@, c.oid, 'SELECT'))) "
+    "|| '|' || ((SELECT pg_catalog.count(*) FROM pg_catalog.pg_class c, pg_catalog.aclexplode(c.relacl) e "
+    "WHERE (e.grantee = @PF@ OR e.grantee = 0) AND e.privilege_type <> 'SELECT' AND c.relnamespace NOT IN "
+    "(SELECT n.oid FROM pg_catalog.pg_namespace n WHERE n.nspname IN @SYS@)) "
+    "+ (SELECT pg_catalog.count(*) FROM pg_catalog.pg_attribute a, pg_catalog.aclexplode(a.attacl) e "
+    "WHERE (e.grantee = @PF@ OR e.grantee = 0) AND e.privilege_type <> 'SELECT'))::text"
+).replace("@PF@", _PF).replace("@SYS@", SYSTEM_SCHEMAS_SQL)
+
+
+def preflight_required(overlay: object) -> str:
+    """The target state of teka_preflight a bundle's overlay requires ('absent' or 'reviewed'); refuses any other."""
+    need(overlay in PREFLIGHT_OVERLAYS, "bundle_shape", "preflight_overlay")
+    return "absent" if overlay == "absent" else "reviewed"
+
 # Session settings that make row text canonical (digest inputs). Used by every manifest computation.
 CANONICAL_SETTINGS = ("DateStyle = 'ISO, YMD'", "IntervalStyle = 'postgres'", "TimeZone = 'UTC'", "extra_float_digits = 3",
                       "bytea_output = 'hex'", "search_path = pg_catalog")
@@ -1597,6 +1703,15 @@ def build_bundle_core(e: Env, opts: Dict[str, str], t0: float, point_sha: str, p
         ref.provision()
         ref.psql(DATABASE, MIGRATOR).run(reference_migrate_script(chain), timeout=1800)
         rsnap = snapshot(ref.psql(DATABASE), with_fence=False)
+        # TD-85: the teka_preflight overlays, in a fixed order, each one fixed reviewed SQL (PREFLIGHT_*); the first
+        # whose catalog equals the signed point EXACTLY is kept. No overlay matching: HOLD, exactly as before.
+        overlay = "absent"
+        if rsnap["catalog_digest"] != point["catalog_digest"]:
+            ref.psql(DATABASE).run("\n".join(PREFLIGHT_ROLE_SQL + PREFLIGHT_BASE_GRANT_SQL) + "\n")
+            rsnap, overlay = snapshot(ref.psql(DATABASE), with_fence=False), "base"
+            if rsnap["catalog_digest"] != point["catalog_digest"] and {"teka_v2", "teka_v2_pilot", "teka_v2_release"} <= {t.split(".", 1)[0] for t in rsnap["manifest"]["tables"]}:  # type: ignore[index]
+                ref.psql(DATABASE).run("\n".join(PREFLIGHT_V2_GRANT_SQL) + "\n")
+                rsnap, overlay = snapshot(ref.psql(DATABASE), with_fence=False), "base_v2"
         need(rsnap["catalog_digest"] == point["catalog_digest"], "hold_catalog_differs_from_reference", diff_sections(rsnap["catalog_sections"], fd_["catalog_sections"]))  # type: ignore[arg-type]
         need(rsnap["globals_digest"] == point["globals_digest"], "hold_globals_differ_from_reference")
         need(rsnap["journal"] == point["journal"], "hold_release_journal_differs")
@@ -1681,13 +1796,14 @@ def build_bundle_core(e: Env, opts: Dict[str, str], t0: float, point_sha: str, p
     bundle = {"schema": SCHEMA_BUNDLE, "recovery_point_sha256": point_sha, "manifest_digest": point["manifest_digest"],
               "reference": {"catalog_digest": rsnap["catalog_digest"], "catalog_sections": rsnap["catalog_sections"],
                             "globals_digest": rsnap["globals_digest"], "journal": rsnap["journal"],
-                            "schema_release": release, "image_id": IMAGE_ID},
+                            "schema_release": release, "image_id": IMAGE_ID, "preflight_overlay": overlay},
               "inventory": {"tables": ref_tables, "sequences": ref_seqs, "copy_columns": copy_cols},
               "segments": segments, "data": data_files, "sequences": after["manifest"]["sequences"],  # type: ignore[index]
               "expected": fd_["manifest"], "plan_id": plan_id, "plan_sha256": plan_sha256(plan_id), "timings": timings}
     data = canonical_json(bundle)
     write_new(os.path.join(out, "bundle.json"), data)
     print(json.dumps({"bundle": "PASS", "bundle_sha256": sha256_bytes(data), "tables": len(ref_tables), "segments": n,
+                      "preflight_overlay": overlay, "preflight_role": "absent" if overlay == "absent" else "present",
                       "timings": timings}, sort_keys=True))
     return 0
 
@@ -1747,7 +1863,9 @@ PREPARE_SQL = ("SELECT pg_catalog.json_build_object("
                "AND a.pid <> pg_catalog.pg_backend_pid() AND a.backend_type = 'client backend'), "
                "'non_admin_backends', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_stat_activity a WHERE a.backend_type = 'client backend' "
                "AND a.usename IS DISTINCT FROM 'postgres'), "
-               "'extensions', (SELECT pg_catalog.string_agg(x.extname, ',' ORDER BY x.extname) FROM pg_catalog.pg_extension x))")
+               "'extensions', (SELECT pg_catalog.string_agg(x.extname, ',' ORDER BY x.extname) FROM pg_catalog.pg_extension x), "
+               # TD-85: 'absent' | 'reviewed' | 'unexpected' (PREFLIGHT_STATE_SQL); adopt / verify compare it with the bundle.
+               "'preflight_role', (" + PREFLIGHT_STATE_SQL + "))")
 
 
 def target_facts(e: Env, timeout: int = 120) -> Dict[str, object]:
@@ -1802,6 +1920,8 @@ def target_is_preparable(f: Dict[str, object]) -> List[str]:
         problems.append("target_has_connections")
     if f.get("extensions") != "plpgsql":
         problems.append("extensions_unexpected")
+    if f.get("preflight_role") not in ("absent", "reviewed"):
+        problems.append("preflight_role_unexpected")
     return problems
 
 
@@ -1822,8 +1942,10 @@ def cmd_prepare_target(e: Env, opts: Dict[str, str]) -> int:
         write_new(path, canonical_json(rec))
         fsync_dir(e.state_dir)
     receipt(e, "prepare-target", "PASS", {"system_identifier": rec["system_identifier"]})
+    # preflight_role (TD-85): must be what the bundle requires ('reviewed' for an overlay base / base_v2, else 'absent');
+    # adopt refuses a mismatch BEFORE consuming the authorization.
     print(json.dumps({"prepared": True, "hostname": rec["hostname"], "system_identifier": rec["system_identifier"], "nonce": rec["nonce"],
-                      "database": DATABASE}, sort_keys=True))
+                      "database": DATABASE, "preflight_role": f.get("preflight_role")}, sort_keys=True))
     return 0
 
 
@@ -1973,6 +2095,7 @@ def adopt_script(bundle: Dict[str, object], work: str, stage: str, target_sysid:
     for k in ("catalog_digest", "globals_digest"):
         need(bool(HEX64.match(ref[k])), "bundle_shape")  # type: ignore[index]
     need(bool(re.match(r"^[0-9]{4}_[a-z0-9_]{1,80}\Z", ref["schema_release"])), "bundle_shape")  # type: ignore[index]
+    preflight_required(ref.get("preflight_overlay"))  # type: ignore[union-attr]
     need(bool(re.match(r"^[A-Za-z0-9/_.-]{1,200}\Z", stage)), "stage_path_shape")
     inj_kind, inj_phase, inj_secs = e.injection()
 
@@ -2279,6 +2402,10 @@ def adopt_locked(e: Env, opts: Dict[str, str], conf: Dict[str, str], t0: float, 
         need(bundle["_sha256"] == auth["bundle_sha256"], "authorization_binds_other_bundle")
         need(bundle["recovery_point_sha256"] == point_sha and bundle["manifest_digest"] == point["manifest_digest"], "bundle_binds_other_point")
         need(bundle["plan_sha256"] == plan_sha256(plan_id) and bundle["plan_id"] == plan_id, "bundle_binds_other_plan")
+        # TD-85: the target's teka_preflight must be exactly what this bundle's reference requires (checked before the
+        # authorization is consumed; the transaction's TR040 then proves the whole catalog, its settings included).
+        need(facts.get("preflight_role") == preflight_required(bundle["reference"].get("preflight_overlay")),  # type: ignore[union-attr]
+             "target_preflight_role_differs_from_bundle", str(facts.get("preflight_role")))
         stage = work
         if e.test and e.env.get("TEKA_DBREC_TEST_STAGE_CONTAINER"):
             stage_container = e.disposable(e.env["TEKA_DBREC_TEST_STAGE_CONTAINER"])
@@ -2500,7 +2627,17 @@ def verify_core(e: Env, gen: Dict[str, object], auth: Dict[str, object], point_s
         "RESET ROLE;\n" % (sql_literal(sysid), sql_literal(issued)))))
     if probe != ["canonical_production", "t", "0", "0", "0"]:
         problems.append("probe_failed")
+    # TD-85: teka_preflight exactly as the bundle requires (NOLOGIN, no verifier, no elevated attribute, stats reader
+    # only, the reviewed settings) and, when present, its LIVE reach exactly the reviewed read set, no write anywhere.
+    overlay = ref.get("preflight_overlay")  # type: ignore[union-attr]
+    required = preflight_required(overlay)
     f = target_facts(e)
+    if f.get("preflight_role") != required:
+        problems.append("preflight_role_differs")
+    elif required == "reviewed":
+        reach = lines_of(adm.run(ro_wrap(PREFLIGHT_REACH_SQL + ";\n")))
+        if reach != ["%s|0" % ",".join(PREFLIGHT_READABLE[str(overlay)])]:
+            problems.append("preflight_reach_differs")
     if f.get("system_identifier") != sysid:
         problems.append("cluster_differs")
     if not hba_closed(f):

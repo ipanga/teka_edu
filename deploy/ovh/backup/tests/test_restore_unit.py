@@ -209,7 +209,7 @@ class SourcePolicyTests(unittest.TestCase):
             for f in self.FORBIDDEN:
                 self.assertNotIn(f, text.upper(), (f, text[:80]))
         setup = [l for l in rr.SETUP_SQL.splitlines() if l and not l.startswith("\\set")]
-        self.assertEqual(len(setup), 4)
+        self.assertEqual(len(setup), 5)  # 09-B: + teka_preflight (AUTH-ROLE)
         self.assertTrue(all(l.startswith("CREATE ROLE teka_") and "NOLOGIN" in l and "PASSWORD" not in l for l in setup))
         create_db = [c for c in literals if "CREATE DATABASE" in c]
         self.assertEqual(len(create_db), 1)  # only the disposable target, name checked by TARGET_RE
@@ -234,3 +234,21 @@ class SourcePolicyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class SnapshotKeyLayout(unittest.TestCase):
+    """09-B: the drill accepts the teka-db-snapshot-job keys (snap15/, daily/) and still refuses anything else."""
+
+    def test_snapshot_prefixes(self):
+        ok = ["postgresql/teka_production/teka_production_20261211T175311Z.dump.zst.age",
+              "postgresql/teka_production/snap15/teka_production_20261211T175311Z.dump.zst.age",
+              "postgresql/teka_production/daily/teka_production_20261211T000711Z.dump.zst.age"]
+        bad = ["postgresql/teka_production/weekly/teka_production_20261211T175311Z.dump.zst.age",
+               "postgresql/teka_production/snap15/../teka_production_20261211T175311Z.dump.zst.age",
+               "postgresql/footrdc/snap15/teka_production_20261211T175311Z.dump.zst.age",
+               "postgresql/teka_production/snap15/snap15/teka_production_20261211T175311Z.dump.zst.age"]
+        for k in ok:
+            self.assertTrue(rr.KEY_RE.match(k), k)
+        for k in bad:
+            self.assertFalse(rr.KEY_RE.match(k), k)
+

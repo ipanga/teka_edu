@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Teka Edu Phase 09-A.1: R51 shared-host capacity assessment from an R50 capture record. LOCAL TOOL, read-only.
 
-It reads ONE record written by `teka_r50_capture.py capture` (schema teka-r50-capture/1) and proposes the R51 decision
+It reads ONE record written by `teka_r50_capture.py capture` (schema teka-r50-capture/2) and proposes the R51 decision
 with the thresholds already decided. It never connects to Grafana, Prometheus, the OVH hosts or production, never
 changes an allocation and never closes R51: the owner decides, and any allocation change is its own authorization.
 
@@ -36,6 +36,7 @@ Local estimates (arithmetic from local runs, labelled as such, never production)
 import argparse
 import importlib.util
 import json
+import math
 import os
 import sys
 
@@ -88,7 +89,10 @@ def per_container(rec, qid, field):
     for s in ((rec.get("queries") or {}).get(qid) or {}).get("series", []):
         name = (s.get("labels") or {}).get("name")
         if name and field in s:
-            out[name] = max(out.get(name, float("-inf")), float(s[field]))
+            v = float(s[field])
+            if not math.isfinite(v):
+                raise Refused("non_finite_%s_%s:%s" % (qid, field, name))
+            out[name] = max(out.get(name, float("-inf")), v)
     return out
 
 
@@ -109,7 +113,13 @@ def load_throttle(path):
 
 def assess(rec, throttle=None):
     findings, notes = [], []
-    complete = rec.get("verdictProposal") == "COMPLETE"
+    verdict = rec.get("verdictProposal")
+    complete = verdict in ("COMPLETE", "COMPLETE_WITH_RETENTION_EDGE")
+    if verdict == "COMPLETE_WITH_RETENTION_EDGE":
+        un = (rec.get("retentionEdge") or {}).get("unobserved") or {}
+        notes.append("R50 is COMPLETE_WITH_RETENTION_EDGE: the first %s s of the window (%s .. %s) were expired by the 14-day "
+                     "retention at export time and are NOT observed; peaks or OOM events inside them are not in this assessment."
+                     % (un.get("seconds"), un.get("from"), un.get("to")))
     oom = per_container(rec, "Q2", "observedIncrease")
     cpu = per_container(rec, "Q3", "max")
     mem = per_container(rec, "Q4", "max")
@@ -183,6 +193,7 @@ def assess(rec, throttle=None):
         proposal = "CHANGE_CANDIDATE_FOR_OWNER"
     else:
         proposal = "KEEP_ALLOCATIONS"
+    notes.append("peakAnonMiB (Q6) is optional and NOT coverage-checked: display only, no finding depends on it.")
     notes.append("R51 needs the owner's review; this is a proposal. Any allocation change is a separate owner authorization.")
     notes.append("Teka figures in R50 are V1 traffic only; the V2 part is a local estimate, not a production measurement.")
     return {"proposal": proposal, "findings": findings, "measured": measured, "teka": teka, "footrdc": foot, "sportrdc": sport,

@@ -1,0 +1,113 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9023",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Dix perles pour Oka",
+      "parentSummaryFr": "Objectif travaillé : constituer une collection de 6 à 10 perles et vérifier en comptant. À la maison, demandez par exemple « Donne-moi sept cailloux » et comptez ensemble. Pour prolonger, nommez librement les couleurs de quelques perles ou objets. C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b4-0923-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple avec des mangues : un, deux, trois, quatre. Il m’en fallait quatre, alors je m’arrête.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-4", "version": 1 },
+          "promptFr": "Enfile six perles sur le fil d’Oka.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A1-PROMPT", "version": 1 },
+          "helpFr": "Ajoute une perle à la fois en comptant. Touche une perle du fil pour la retirer.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : un, deux, trois, quatre, cinq, six. Il y a six perles.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A1-POS", "version": 3 },
+          "retryFr": "Pas encore. Recompte les perles du fil, puis ajoute ou retire.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A1-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "une perle", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-BEAD", "version": 1 } },
+            "supply": 9,
+            "targets": [{ "key": "fil", "labelFr": "le fil", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-STRING", "version": 1 }, "count": 6 }],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "gs-b4-0923-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Rappelle-toi les mangues : je dis un nombre pour chaque mangue, et le dernier dit combien il y en a : quatre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-4", "version": 1 },
+          "promptFr": "Cette fois, mets huit perles sur le fil.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A2-PROMPT", "version": 1 },
+          "helpFr": "Compte les perles du fil en les pointant une par une. Arrête-toi à huit.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A2-HELP", "version": 4 },
+          "positiveFr": "Oui, il y a huit perles : tu t’es arrêté au bon moment.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Pointe chaque perle une seule fois et recompte.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A2-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "une perle", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-BEAD", "version": 1 } },
+            "supply": 11,
+            "targets": [{ "key": "fil", "labelFr": "le fil", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-STRING", "version": 1 }, "count": 8 }],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "gs-b4-0923-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Comme avec les quatre mangues, on compte sans oublier et sans compter deux fois. Maintenant, un grand collier !",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-4", "version": 1 },
+          "promptFr": "Mets dix perles sur le fil, puis vérifie en comptant.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A3-PROMPT", "version": 3 },
+          "helpFr": "Compte lentement jusqu’à dix. Ensuite, recommence à un pour vérifier.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A3-HELP", "version": 3 },
+          "positiveFr": "Oui, dix perles ! Elles sont rouges, comme une tomate. Oka est content de son collier.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Reprends depuis un, puis ajoute ou retire des perles.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0923-A3-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "une perle", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-BEAD", "version": 1 } },
+            "supply": 12,
+            "targets": [{ "key": "fil", "labelFr": "le fil", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-STRING", "version": 1 }, "count": 10 }],
+            "showNumbers": false
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-MANGO-4", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Des mangues.", "contentDetail": "Exactly 4 whole separate mangoes.", "usedBy": ["GS:gs-b4-0923-1:intro_illustration", "GS:gs-b4-0923-2:intro_illustration", "GS:gs-b4-0923-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B4-GS-BEAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une perle rouge.", "contentDetail": "NEW. One single large round red bead with a visible hole, centred, nothing else. The player repeats it for every placed bead.", "usedBy": ["GS:gs-b4-0923-1:token", "GS:gs-b4-0923-2:token", "GS:gs-b4-0923-3:token"] },
+      { "mediaId": "MED2-P04-ART-B4-GS-STRING", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fil à enfiler.", "contentDetail": "NEW. One empty cord with a knot at one end, lying in a gentle curve. No bead on it.", "usedBy": ["GS:gs-b4-0923-1:target:fil", "GS:gs-b4-0923-2:target:fil", "GS:gs-b4-0923-3:target:fil"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-1:intro_audio"], "transcriptFr": "Un exemple avec des mangues : un, deux, trois, quatre. Il m’en fallait quatre, alors je m’arrête." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-1:prompt_audio"], "transcriptFr": "Enfile six perles sur le fil d’Oka." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-1:help_audio"], "transcriptFr": "Ajoute une perle à la fois en comptant. Touche une perle du fil pour la retirer." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A1-POS", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-1:positive_audio"], "transcriptFr": "Oui : un, deux, trois, quatre, cinq, six. Il y a six perles." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-1:retry_audio"], "transcriptFr": "Pas encore. Recompte les perles du fil, puis ajoute ou retire." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-2:intro_audio"], "transcriptFr": "Rappelle-toi les mangues : je dis un nombre pour chaque mangue, et le dernier dit combien il y en a : quatre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-2:prompt_audio"], "transcriptFr": "Cette fois, mets huit perles sur le fil." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A2-HELP", "version": 4, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-2:help_audio"], "transcriptFr": "Compte les perles du fil en les pointant une par une. Arrête-toi à huit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-2:positive_audio"], "transcriptFr": "Oui, il y a huit perles : tu t’es arrêté au bon moment." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-2:retry_audio"], "transcriptFr": "Pas encore. Pointe chaque perle une seule fois et recompte." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-3:intro_audio"], "transcriptFr": "Comme avec les quatre mangues, on compte sans oublier et sans compter deux fois. Maintenant, un grand collier !" },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A3-PROMPT", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-3:prompt_audio"], "transcriptFr": "Mets dix perles sur le fil, puis vérifie en comptant." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A3-HELP", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-3:help_audio"], "transcriptFr": "Compte lentement jusqu’à dix. Ensuite, recommence à un pour vérifier." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-3:positive_audio"], "transcriptFr": "Oui, dix perles ! Elles sont rouges, comme une tomate. Oka est content de son collier." },
+      { "mediaId": "MED2-P04-VOICE-GS-0923-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0923-3:retry_audio"], "transcriptFr": "Pas encore. Reprends depuis un, puis ajoute ou retire des perles." }
+    ]
+  }
+}

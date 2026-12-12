@@ -84,7 +84,9 @@ python3 -I teka_db_recovery.py build-bundle --point=point.json --point-sig=point
 
 # TARGET (root): new cluster provisioned with deploy/ovh/db/provision-teka-production.sql (NEW passwords), HBA with
 # NO teka_app line, only `local teka_production teka_migrator scram-sha-256` (+ postgres peer); psql >= 17.6.
-python3 -I teka_db_recovery.py prepare-target          # prints hostname, system_identifier, nonce
+# TD-85 (§7b): ONLY if build-bundle printed "preflight_role": "present" (every archive since 2026-12-11 16:40Z), also:
+#   sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d teka_production -f deploy/ovh/db/provision-teka-recovery-preflight-role.sql
+python3 -I teka_db_recovery.py prepare-target          # prints hostname, system_identifier, nonce, preflight_role
 
 # OWNER MAC: S2 bound to S1, the bundle, this broker file, the reconciliation plan, the target host, its system
 # identifier and the nonce; valid <= 6 h; the statement is typed exactly.
@@ -258,6 +260,54 @@ the owner reviews it; an S2 naming a retired plan is refused as `authorization_o
 **After `rollback-0031.sql`** (it drops the 0031 objects and deletes the 0031 journal row): the source journal ends at
 0030, so the bundle must be built with the reviewed 0030 migration tree (`--migrations`); the current tree is refused
 with `hold_release_journal_differs`. The lab rehearses both (`integration_recovery_docker.py --rollback-0031`).
+
+## 7b. The `teka_preflight` role (TD-85, Phase 10-A)
+
+**Why.** `teka_preflight` (AUTH-ROLE 2026-12-11 16:40Z, `deploy/ovh/db/provision-teka-preflight-role.sql`; widened by
+AUTH-GRANT 2026-12-12 07:38Z, FIRST-RELEASE-PROCEDURE §9a) holds ACL entries on `drizzle`, `public` reference tables,
+two purpose helpers and four V2 tables plus one column, the database `CONNECT` privilege and three per-database
+settings. All of these are part of the source **catalog digest**, so every archive taken since AUTH-ROLE differed from a
+reference built from the migrations alone and `build-bundle` / `build-lost-bundle` stopped with
+`hold_catalog_differs_from_reference` (lab reproduction with the unchanged broker: `docs/v2-phase10a/TD-85.md`).
+
+**What the broker does now.** After migrating its disposable reference, it tries three fixed overlays in order and keeps
+the first whose catalog equals the signed point **exactly** (the gate itself is unchanged; no overlay matching = HOLD
+as before): `absent` (archives before AUTH-ROLE), `base` (`PREFLIGHT_ROLE_SQL` + `PREFLIGHT_BASE_GRANT_SQL`, the
+production file's statements), `base_v2` (+ `PREFLIGHT_V2_GRANT_SQL`, §9a verbatim). Unit tests pin each overlay to its
+production source text. The overlay is recorded in `bundle.json` (`reference.preflight_overlay`, bound by the bundle
+SHA-256 in S2) and printed with `"preflight_role": "absent" | "present"`. The object grants reach the target through the
+reference's own ACL segment inside the adoption transaction (never from the archive). The fence and snapshot records
+are unchanged (`GLOBALS_SECTIONS`, `FENCE_SQL`): the installed source-side broker and every signed record stay valid.
+
+**Target.** The role, its `CONNECT` and its settings need a superuser, and the adoption runs as `teka_migrator`. For a
+`present` bundle the owner runs `deploy/ovh/db/provision-teka-recovery-preflight-role.sql` on the target, after
+`provision-teka-production.sql` and before `prepare-target` (§4, §12.3). It creates the role **NOLOGIN**, with **no
+password** (role passwords are never in a `pg_dump` archive and the file sets none), NOSUPERUSER, NOBYPASSRLS,
+NOCREATEDB, NOCREATEROLE, NOREPLICATION, CONNECTION LIMIT 2, member of `pg_read_all_stats` only, and the production
+settings (`default_transaction_read_only = on`, `statement_timeout = 60s`, `idle_in_transaction_session_timeout = 30s`).
+For an `absent` bundle the role must not exist on the target.
+
+**Checks.** `prepare-target` reports `preflight_role` = `absent` | `reviewed` and refuses `unexpected` (any other
+attribute, a password verifier, a validity date, another membership or member, other settings, another database
+privilege, CREATE on any schema, any ownership). `adopt` refuses, **before consuming S2**, a target whose state is not
+the one the bundle requires (`target_preflight_role_differs_from_bundle`); a refused adoption consumes nothing, so the
+owner can run (or undo) the target file and retry with the same S2. Inside the transaction `TR040` proves the whole
+catalog, these ACLs and settings included. `verify`, `open-check` and `open-check-lost` re-check live: the role state
+(`preflight_role_differs`) and the role's live reach — the relations it can read must be exactly the reviewed set
+(`PREFLIGHT_READABLE`: the reference tables, the drizzle journal and, for `base_v2`, the three switch tables, the
+programme and the approval digest column) and no ACL may grant it (or PUBLIC) anything but SELECT on any relation
+(`preflight_reach_differs`). No family, child, learning or auth table is in the set (unit test). A `bundle.json` built by an earlier broker has no
+`preflight_overlay` and is refused (`bundle_shape`): rebuild the bundle with this broker (S2 binds the broker file
+anyway, so an older S2 is refused as `authorization_binds_other_broker`).
+
+**V2 stays disabled.** Production runs with V2 switches ON, so a restored archive carries ON switches; the fixed plan
+turns every one off inside the transaction (§7a, `TR052`), `verify` / the open checks re-prove it live
+(`v2_switches_not_off`), and the lab proves it with ON switches at the source. `teka_preflight` can read the switch
+tables but cannot write them.
+
+**After opening (owner, separate act).** Re-enabling the role for a new preflight session: `ALTER ROLE teka_preflight
+LOGIN;`, `\password teka_preflight`, its `pg_hba` line (`local teka_production teka_preflight scram-sha-256`) and a new
+`.pgpass`. Not part of the recovery; `verify` would then report `preflight_role_differs` (expected after opening).
 
 ## 8. Measured RPO / RTO (lab only, conditional)
 
@@ -535,7 +585,8 @@ Deliberately **not** reused: `ovh-db-backup.sh` (Teka is not added to `POSTGRES_
 `--no-owner --no-acl`, runs only nightly and is skipped by any MariaDB failure; the Teka job already writes the daily
 set) and the shared lock `/run/lock/ovh-db-backup.lock` (the nightly job takes it with `flock -n` and would fail if a
 Teka run held it; the Teka timer never runs in the 02:00 window instead). Restores never depend on dump ACLs: the
-broker rebuilds schema, ownership and grants from the trusted migrations (§5).
+broker rebuilds schema, ownership and grants from the trusted migrations (§5) plus, since TD-85, one of the fixed
+`teka_preflight` overlays (§7b); the dump's ACLs are compared through the catalog digest, never replayed.
 
 Owner steps (each part of the bounded GO; production changes):
 1. **Lifecycle (Teka prefixes only).** The bucket has NO lifecycle configuration today
@@ -570,8 +621,9 @@ ssh-keygen -Y sign -f <owner recovery key> -n teka-db-recovery-point@v1 point.js
 python3 -I teka_db_recovery.py build-lost-bundle --point=point.json --point-sig=point.json.sig --archive=teka.dump \
   --t-snap=<stem>.snap.json --t-snap-sig=<stem>.snap.json.sig --migrations=src/server/db/migrations --out=bundle
 # TARGET (root): a NEW Teka-only PostgreSQL 17 cluster, provisioned with provision-teka-production.sql (NEW passwords),
-#   HBA without a teka_app line; then:
-python3 -I teka_db_recovery.py prepare-target                                   # prints hostname, sysid, nonce
+#   HBA without a teka_app line; if build-lost-bundle printed "preflight_role": "present" (TD-85, §7b), also
+#   provision-teka-recovery-preflight-role.sql (superuser, -d teka_production); then:
+python3 -I teka_db_recovery.py prepare-target                                   # prints hostname, sysid, nonce, preflight_role
 # OWNER MAC: S2 = the loss declaration, typed exactly (the tool refuses any other statement for this lane):
 python3 -I teka_db_recovery.py write-target-authorization --point=point.json --bundle=bundle --target-hostname=<h> \
   --target-system-identifier=<sysid> --nonce=<nonce> --out=auth.json \

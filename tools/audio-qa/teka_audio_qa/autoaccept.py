@@ -37,7 +37,9 @@ No threshold of the 08.1 checker is changed: severities « critical » keep thei
 """
 import re
 
-POLICY_VERSION = "teka-audio-acceptance/2.3.0 (p09a2, owner general approval 2026-12-11; review + fix-checks 1-2 09A2)"
+POLICY_VERSION = ("teka-audio-acceptance/2.6.5 (p09a2, owner general approval 2026-12-11; review + fix-checks 1-2 09A2; "
+                  "owner counting-voice decision 2026-12-11 + other length scales with ASR confirmation, Phase 09-B; "
+                  "credible transcriber word substitutions block, TD-86 Phase 10-A; 2.6.1 fresh-context review fixes 1-6, 8, 9; 2.6.2 pre-consonant short cardinal, one-direction inflection; 2.6.3 review of 2.6.2: no joined-span homophone after number removal, short cardinal only before an unpunctuated word, distinct-lemma / regular-inflection guard; 2.6.4 re-check of 2.6.3: name step needs in-order sounds with no unexplained extra, listed distinct pairs block the parasitic-/s/ door, Sept-Jan scan list; 2.6.5 re-check of 2.6.4: name extra sounds bounded by the name's unheard sounds, heard negation in a name span, heard cardinal without a script number blocks)")
 STATES = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED", "HUMAN_REVIEW_REQUIRED", "REGENERATION_REQUIRED",
           "BLOCKED")
 ELIGIBLE = ("HUMAN_ACCEPTED", "AUTO_ACCEPTED", "OWNER_POLICY_ACCEPTED")
@@ -60,8 +62,41 @@ NUMBER_WORDS = {"zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", 
 CARDINALS = {"zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze",
              "douze", "treize", "quatorze", "quinze", "seize", "vingt", "vingts", "trente", "quarante", "cinquante",
              "soixante", "cent", "cents", "mille"}
-_UN_NUMERAL = re.compile(r"(\bun\s*(?:[,.:;!?)»]|$|par\b|seul\b|de plus\b|de moins\b))|((?:dis|compte|après|avant)\s*«?\s*une?\b)",
+_UN_NUMERAL = re.compile(r"(\bun\s*(?:[,.:;!?)»]|$|par\b|seul\b|de plus\b|de moins\b))|((?:dis|compte|après|avant)\s*«?\s*une?\b)"
+                         # 2.4 (TD-80, REVIEW-FINAL-09A2 MINOR-1): « une seule », « un à un », « une à une », « une par
+                         # une », « qu'un », « chacun(e) », « l'un après l'autre »
+                         r"|(\bune?\s+(?:seule?s?|à\s+une?|par\s+une?)\b)|(\bqu'une?\b)|(\bchacune?\b)"
+                         r"|(\bl'une?\s+après\s+l'autre\b)",
                          re.IGNORECASE)
+# ---- 2.4 owner counting-voice decision (owner directive 2026-12-11, Phase 09-B). The owner played two counting lines in
+# full (docs/v2-phase09a2/counting, coverage from audio.played) and answered that « un » and « deux » are correctly
+# pronounced. Pinned: the exact ledger bytes, the page, the decided files. A changed or missing ledger disables the rule.
+OWNER_COUNTING_LEDGER_SHA256 = "7177cd1c26920002f2b97c20a1b02180aed6321bd17b95796995717b16589458"
+OWNER_COUNTING_PAGE_SHA256 = "4d99ca980019858492c797ca03ae888556cc90161005617e1bee9503174767e0"
+OWNER_COUNTING_DECIDED = {
+    "e89a50455fd2ba816f8288edab2066ec60866f78f8ecdfd6e2d433dc89e4b91f": "MED2-P04-V-MS-0902-2-POS@1",
+    "c03b332fe404bd97a5656974b19a573fb171b8202a4a8f4a4b25d274ec395a11": "MED2-P04-VOICE-GS-0909-A1-POS@1"}
+OWNER_COUNTING_MIN_COVERAGE = 0.95
+# generation of the two decided files (sound registry: piper-tts, this voice, length scale 1.1). Fields a newer
+# provenance record carries must equal the 07-B profile of that same checkpoint.
+COUNTING_VOICE = {"provider": "piper", "voice": "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb", "lengthScale": 1.1}
+COUNTING_VOICE_IF_PRESENT = {"modelSha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+                             "speaker": None, "noiseScale": 0.4, "noiseWScale": 0.28}
+# recogniser confusions: observed on the decided files (un [ɑ̃], deux [ə]) + the systematic classes of the same voice
+# (TASK 5, 237 attempts with correct requests: deux [ə] x198, un [ɔ] x47, [a] x44, [ɑ̃] x19, deleted x6). « une »: no
+# observed class, never covered. Every other number, word form (« d'un », « l'un ») or edit: never covered.
+COUNTING_CONFUSIONS = {"un": {("sub", "œ̃", "ɑ̃"), ("sub", "œ̃", "a"), ("sub", "œ̃", "ɔ"), ("del", "œ̃", None)},
+                       "deux": {("sub", "ø", "ə")}}
+COUNTING_CANONICAL = {"un": "œ̃", "deux": "dø"}
+COUNTING_OBSERVED_ON_DECIDED = {"un": {("sub", "œ̃", "ɑ̃")}, "deux": {("sub", "ø", "ə")}}
+# 2.5 (owner, Phase 09-B directive 2026-12-11: « J'approuve l'extension ... aux autres vitesses du même narrateur, à
+# condition que des contrôles acoustiques automatiques confirment la prononciation dans chaque contexte applicable »):
+# at another length scale of the SAME checkpoint, every occurrence of the word in the text must be heard as exactly
+# that word by the independent transcriber (whisper, no prompt, no canonical text), aligned to its text position, with
+# a word probability of at least ASR_CONFIRM_MIN_P. New requirement (it only removes coverage); no threshold changed.
+ASR_CONFIRM_MIN_P = 0.80
+NUMBER_VALUE = {"zéro": 0, "un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7,
+                "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12}
 OWNER_RECORD_ID = "OWNER-GENERAL-AUDIO-APPROVAL-2026-12-11"
 # 2.2 (fix-check minor-3): the exact bytes of docs/v2-phase09a2/OWNER-GENERAL-APPROVAL-2026-12-11.json
 OWNER_RECORD_SHA256 = "ee9395f9d89851c81836d374c5657e8592f976fe17679608211cdb14fa7c181b"
@@ -85,6 +120,9 @@ FR = {
     "human:uncertain": "marqué « incertain » à l'écoute : décision humaine nécessaire",
     "human:slots_disagree": "accepté par une personne, jugé « incertain » par l'autre : décision nécessaire",
     "critical:human_track": "phonème isolé ou son réel : validation humaine obligatoire",
+    "owner_policy:counting_voice": "« un » / « deux » comptés, même voix et même confusion du reconnaisseur que les deux "
+                                   "lignes écoutées en entier par la propriétaire (2026-12-11) ; ce n'est pas une écoute de ce fichier",
+    "human:owner_counting_decision": "écouté en entier par la propriétaire : « un » et « deux » correctement prononcés (2026-12-11)",
     "owner_policy:general_approval": "couvert par l'approbation générale de la propriétaire (2026-12-11) après contrôles automatiques ; ce n'est pas une écoute",
     "evidence:unknown_finding": "constat automatique non reconnu par la règle : vérification humaine",
     "evidence:analysis_incomplete": "analyse automatique incomplète : vérification humaine",
@@ -118,7 +156,16 @@ FR = {
     "replacement:refused_original": "remplace un enregistrement refusé ; la cause du refus n'est pas vérifiable automatiquement",
     "regen:exhausted": "régénération bornée épuisée sans corriger le défaut",
     "regen:failed_all_attempts": "défaut critique confirmé et régénération déjà échouée",
+    # 2.6 (TD-86)
+    "defect:asr_word_substitution": "le transcripteur indépendant entend un autre mot (autre sens, autre prononciation) : "
+                                    "risque de mot faux",
+    "defect:asr_word_missing": "mot absent selon le transcripteur ET le contrôle phonémique",
+    "defect:asr_number": "nombre ou mot de comptage non entendu tel quel par le transcripteur indépendant",
+    "evidence:asr_missing": "pas de transcription indépendante pour ces octets",
 }
+# 2.6 (TD-86): credible transcriber divergences (teka_audio_qa.asrdiv). Never in UNCORROBORATED_RESOLVABLE: the owner
+# general approval never covers them; regeneration first, then the activity / lesson is excluded.
+ASR_DEFECTS = {"defect:asr_word_substitution", "defect:asr_word_missing", "defect:asr_number"}
 
 # ------------------------------------------------------------------ finding classification
 NUM_FINAL_UNRELIABLE = {"six", "dix"}          # CALIBRATION: num_final_s 21/21 on target but 13/21 clean flagged
@@ -396,6 +443,18 @@ def plus_assessment(kind, occurrences, phone_plus_findings):
 
 # ------------------------------------------------------------------ file decision
 def decide(rec):
+    """See _decide. 2.5: adds countingEvidence (the per-finding ASR confirmation used at another length scale) when a
+    covered finding needed it."""
+    sink, spans = [], []
+    o = _decide(rec, sink, spans)
+    if sink and any(n.startswith("owner_counting:covered:") and n.endswith(":asr_confirmed") for n in o["notes"]):
+        o["countingEvidence"] = sink
+    if spans:   # 2.6: every divergent span, credible or uncertain, with its class (report; no audio played)
+        o["asrDivergence"] = spans
+    return o
+
+
+def _decide(rec, sink, sink_asr=None):
     """rec: {
         integrity: {exists, hashOk, durationS},
         human: {owner: (disposition, reason), reviewer: (disposition, reason)}  # from the shared played() rule
@@ -436,6 +495,8 @@ def decide(rec):
             defects.append("defect:signal")
         if ev.get("status") not in ("AUTO_PASS", "AUTO_FAIL", "HUMAN_REVIEW_REQUIRED"):
             reasons.append("evidence:analysis_incomplete")
+        if "asrText" in ev and ev.get("asrText") is None:
+            reasons.append("evidence:asr_missing")
     crit = sorted({c for it in rec.get("items") or [] for c in critical_content(it, sf)})
     reports = [r for r in rec.get("reports") or [] if r.get("status", "open") == "open"]
     if sf and not any(c == "critical:sound_form" for c in crit):
@@ -448,6 +509,44 @@ def decide(rec):
         else:
             plus_reason = pa
     defects = sorted(set(defects))
+    # 2.4 owner counting-voice decision: a number code is removed only when EVERY finding carrying it is covered
+    counted = valid_owner_counting(rec.get("ownerCounting"))
+    decided = bool(counted) and rec.get("sha256") in counted
+    counting_cov, asr_evidence = [], sink
+    # the decided files: the owner's own answer (« un » / « deux » correct) settles their « un » / « deux » findings;
+    # every other file: the narrow rule, which also needs the owner record (its state is OWNER_POLICY_ACCEPTED)
+    if counted and (decided or valid_owner_record(rec.get("ownerGeneralApproval"))) and ev \
+            and any(d in ("defect:number_vowel", "defect:number_final") for d in defects):
+        fs = ev.get("findings") or []
+        open_codes = set()
+        for f in fs:
+            k, code = classify_finding(f, name_forms=set(rec.get("nameForms") or ()), text=rec.get("text"))
+            if k == "defect" and code in ("defect:number_vowel", "defect:number_final"):
+                c = ("decided:" + _word(f)) if decided and _word(f) in ("un", "deux") else \
+                    counting_coverable(f, rec, fs, asr_evidence)
+                if c:
+                    counting_cov.append(c)
+                else:
+                    open_codes.add(code)
+        removed = [d for d in defects if d in ("defect:number_vowel", "defect:number_final") and d not in open_codes]
+        if removed:
+            defects = [d for d in defects if d not in removed]
+            notes += ["owner_counting:covered:" + c for c in counting_cov]
+        else:
+            counting_cov, asr_evidence = [], sink
+    # 2.6 (TD-86): the transcriber's own text, aligned to the script; credible substitutions, dropped words the phone
+    # check corroborates and numbers are defects; recognition uncertainty (names, homophones...) is a note. Runs after
+    # the 2.4/2.5 counting rule: « un » heard « an », « deux » heard « de » is the confusion the owner ruled correct
+    # only when this file's own number finding for that word is covered by the owner counting decision.
+    if ev and ev.get("asrText") is not None:
+        from . import asrdiv
+        cw = [c.split(":")[1] if c.startswith("decided:") else c.split(":")[0] for c in counting_cov]
+        ad = asrdiv.assess(rec.get("text"), ev["asrText"], ev.get("findings"), rec.get("nameForms") or (),
+                           rec.get("asrPhones") or {}, counting_ok=cw)
+        defects = sorted(set(defects) | set(ad["credible"]))
+        notes += ["asr_uncertain:" + x["cls"] for x in ad["spans"] if x["kind"] == "uncertain"]
+        if sink_asr is not None:
+            sink_asr.extend(ad["spans"])
     notes = sorted(set(notes))
     # an open problem report blocks the bytes, whatever accepted them before (a report never accepts anything)
     if reports:
@@ -474,6 +573,11 @@ def decide(rec):
             return _out("HUMAN_ACCEPTED", ["human:accepted"], notes + ["automated:" + x for x in defects], crit, slot=slot)
     if uncertain:
         reasons.append("human:uncertain")
+    # 2.4: the two files the owner played in full and decided « correct » for « un » / « deux » (owner listening record,
+    # never the general approval); only when nothing else than those numbers was found
+    if decided and not defects and not uncertain:
+        return _out("HUMAN_ACCEPTED", ["human:owner_counting_decision"],
+                    notes + ["owner_counting:decision:" + OWNER_COUNTING_DECIDED[rec["sha256"]]], crit, slot="owner")
     if rec.get("regenFailedAllAttempts") and defects:
         return _out("BLOCKED", ["regen:failed_all_attempts"] + defects, notes, crit)
     oga = valid_owner_record(rec.get("ownerGeneralApproval"))
@@ -539,11 +643,16 @@ def decide(rec):
                 continue
             keep.append(r)
         if not keep:
-            return _out("OWNER_POLICY_ACCEPTED", ["owner_policy:general_approval"],
+            return _out("OWNER_POLICY_ACCEPTED", ["owner_policy:general_approval"] +
+                        (["owner_policy:counting_voice"] if counting_cov and not decided else []),
                         notes + ["owner_policy:resolved:" + r for r in sorted(set(reasons))], crit)
         reasons = keep
     if reasons:
         return _out("HUMAN_REVIEW_REQUIRED", sorted(set(reasons)), notes, crit)
+    if counting_cov and not decided:
+        return _out("OWNER_POLICY_ACCEPTED", ["owner_policy:counting_voice"] +
+                    (["owner_policy:general_approval"] if any(n.startswith("owner_policy:") for n in notes) else []),
+                    notes, crit)
     if any(n.startswith("owner_policy:") for n in notes):
         return _out("OWNER_POLICY_ACCEPTED", ["owner_policy:general_approval"], notes, crit)
     return _out("AUTO_ACCEPTED", ["auto:no_consequential_finding"], notes, crit)
@@ -559,6 +668,157 @@ def _is_number_word(w):
     parts = [p for p in w.split("-") if p and p != "et"]
     return bool(parts) and (w in NUMBER_WORDS or any(p in NUMBER_WORDS for p in parts)
                             or w.endswith(("ième", "ièmes")) or w.isdigit())
+
+
+def valid_owner_counting(oc):
+    """2.4: the owner counting-voice ledger as given by the builder: {file, sha256, rows}. Valid only with the pinned
+    ledger bytes and, for EVERY pinned decided file, a « correct » row on the pinned page with full-play coverage.
+    -> set of decided sha256 | None."""
+    if not isinstance(oc, dict) or oc.get("sha256") != OWNER_COUNTING_LEDGER_SHA256:
+        return None
+    rows = {r.get("sha256"): r for r in oc.get("rows") or [] if isinstance(r, dict)}
+    for sha, ref in OWNER_COUNTING_DECIDED.items():
+        r = rows.get(sha)
+        if not r or r.get("schema") != "teka-v2-owner-counting-decision/1" or r.get("ref") != ref \
+                or r.get("decision") != "correct" or r.get("pageSha256") != OWNER_COUNTING_PAGE_SHA256 \
+                or not str(r.get("decidedBy", "")).startswith("owner") \
+                or not isinstance(r.get("coverage"), (int, float)) or r["coverage"] < OWNER_COUNTING_MIN_COVERAGE:
+            return None
+    return set(OWNER_COUNTING_DECIDED)
+
+
+def counting_voice_ok(gen):
+    """2.4: the file was generated like the two decided files (same provider, voice checkpoint, length scale; any
+    model / speaker / noise field a provenance record carries equal to that checkpoint's profile)."""
+    if not isinstance(gen, dict) or gen.get("conflict"):
+        return False
+    try:
+        if gen.get("provider") != COUNTING_VOICE["provider"] or gen.get("voice") != COUNTING_VOICE["voice"] \
+                or float(gen.get("lengthScale")) != COUNTING_VOICE["lengthScale"]:
+            return False
+    except (TypeError, ValueError):
+        return False
+    return all(gen[k] == v for k, v in COUNTING_VOICE_IF_PRESENT.items() if k in gen and gen[k] is not None) \
+        and not ("speaker" in gen and gen["speaker"] is not None)
+
+
+def counting_voice_scale(gen):
+    """2.5: same provider, voice checkpoint, model, speaker and noise settings as the decided files; only the length scale
+    differs (a finite positive value other than 1.1). Such a file is covered only with ASR confirmation."""
+    if not isinstance(gen, dict) or gen.get("conflict"):
+        return False
+    try:
+        ls = float(gen.get("lengthScale"))
+    except (TypeError, ValueError):
+        return False
+    if not (0.5 <= ls <= 2.0) or ls == COUNTING_VOICE["lengthScale"]:
+        return False
+    return counting_voice_ok(dict(gen, lengthScale=COUNTING_VOICE["lengthScale"]))
+
+
+def asr_confirmation(w, asr):
+    """2.5: -> evidence dict when EVERY occurrence of « w » in the reference words is aligned (equal block of the word
+    alignment) to a transcriber token heard as exactly « w » with p >= ASR_CONFIRM_MIN_P; None otherwise (no tokens,
+    conflict, an occurrence unaligned / heard differently / low confidence)."""
+    import difflib
+    if not isinstance(asr, dict) or asr.get("conflict") or not asr.get("tokens") or not asr.get("refWords"):
+        return None
+    ref = [str(x) for x in asr["refWords"]]
+    hyp, owner = [], []
+    for ti, t in enumerate(asr["tokens"]):
+        for x in t.get("norm") or []:
+            hyp.append(str(x))
+            owner.append(ti)
+    occ = [i for i, x in enumerate(ref) if x == w]
+    if not occ:
+        return None
+    m = {}
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ref, hyp, autojunk=False).get_opcodes():
+        if tag == "equal":
+            m.update({i1 + k: j1 + k for k in range(i2 - i1)})
+    out = []
+    for i in occ:
+        j = m.get(i)
+        if j is None:
+            return None
+        tk = asr["tokens"][owner[j]]
+        p = tk.get("p")
+        if hyp[j] != w or not isinstance(p, (int, float)) or p < ASR_CONFIRM_MIN_P \
+                or len(tk.get("norm") or []) != 1:
+            return None
+        out.append({"refIndex": i, "hypIndex": j, "tokenIndex": owner[j], "asrWord": tk.get("w"), "p": p,
+                    "start": tk.get("start"), "end": tk.get("end")})
+    return {"word": w, "minP": ASR_CONFIRM_MIN_P, "evidenceKey": asr.get("evidenceKey"),
+            "evidenceFileSha256": asr.get("evidenceFileSha256"), "occurrences": out}
+
+
+def _number_value(tok):
+    t = (tok or "").strip(".,;:!?«»\"' ").lower()
+    if t.isdigit():
+        return int(t)
+    return NUMBER_VALUE.get(t)
+
+
+def _un_all_counting(text):
+    """2.4: the finding carries no position, so « un » is covered only when EVERY « un » of the text is in an explicit
+    counting form (« un, deux », « un par un », « vers le un », « dis un »...); a text that also has an article « un »
+    (« c'est un triangle ») is never covered, even when another number makes it a number context for the 2.3 rule."""
+    t = (text or "").lower().replace("’", "'")
+    return bool(t) and bool(_UN_NUMERAL.search(t)) and not re.search(r"\bun\b", _UN_NUMERAL.sub(" ", t))
+
+
+def counting_coverable(f, rec, findings, evidence_out=None):
+    """2.4 OWNER_COUNTING_VOICE: is this number finding covered by the owner's counting-voice decision? ALL must hold:
+    « un » / « deux » exactly (no elided form), number context, plain request (requestOk, no sensitive rule, no markup
+    override of the word), same generation as the decided files, exactly one edit in a known confusion class, and the
+    transcriber neither hears a DIFFERENT number for the word nor misses it when the edit is a deletion."""
+    w = _word(f)
+    if w not in COUNTING_CONFUSIONS or not _numeral_context(w, rec.get("text")):
+        return None
+    if w == "un" and not _un_all_counting(rec.get("text")):
+        return None
+    meas = f.get("measurements") or {}
+    if meas.get("requestOk") is not True or meas.get("sensitive") or _rules(f):
+        return None
+    # the requested reading is exactly the canonical one (no liaison form « œ̃n » / « døz », no alternatives)
+    exp = f.get("expected") if isinstance(f.get("expected"), str) else ""
+    if exp.split(" /", 1)[-1].rstrip("/") != COUNTING_CANONICAL[w] or " /" not in exp:
+        return None
+    gen = rec.get("generation")
+    scale = None
+    if not counting_voice_ok(gen):
+        if not counting_voice_scale(gen):
+            return None
+        scale = gen["lengthScale"]
+    mk = (gen or {}).get("markup") or ""
+    if re.search(r"\{[a-z]+:[^{}]*\|%s\}" % re.escape(w), mk, re.IGNORECASE) \
+            or w in ((gen or {}).get("planOverrides") or ()):
+        return None
+    ops = [tuple(o) for o in _ops(f)]
+    if len(ops) != 1 or ops[0] not in COUNTING_CONFUSIONS[w]:
+        return None
+    want = NUMBER_VALUE[w]
+    for g in findings:
+        cat = str(g.get("category", ""))
+        if not cat.startswith("word_") or _word(g) != w:
+            continue
+        if cat == "word_missing" and ops[0][0] == "del":
+            return None
+        obs = g.get("observed")
+        toks = obs.split() if isinstance(obs, str) else []
+        if any(_number_value(t) is not None and _number_value(t) != want for t in toks):
+            return None
+    code = "%s:%s>%s%s" % (w, ops[0][1], ops[0][2] or "∅",
+                           "" if ops[0] in COUNTING_OBSERVED_ON_DECIDED.get(w, ()) else ":systematic_class")
+    if scale is not None:
+        conf = asr_confirmation(w, rec.get("asr"))
+        if conf is None:
+            return None
+        code += ":ls=%s:asr_confirmed" % scale
+        if evidence_out is not None:
+            evidence_out.append(dict(conf, lengthScale=scale, finding={"expected": f.get("expected"), "observed": f.get("observed"),
+                                                                       "time": f.get("time")}))
+    return code
 
 
 def valid_owner_record(oga):

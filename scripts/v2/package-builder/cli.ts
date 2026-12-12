@@ -10,7 +10,7 @@
  *                                                 [--allow-dirty-builder] [--baseline-edition 2 | --baseline-edition <n>=3.. --baseline-key <key>…]
  *   tsx scripts/v2/package-builder/cli.ts build-pilot --rev <commit> --pilot-manifest <abs> --sources <abs overrides.txt>…
  *                                                 --audio-gate <abs gate.json> --audio-state <abs acceptance-state.json>
- *                                                 --media-root <abs base root> --out <abs new dir> --freeze-sums <abs FREEZE.SHA256SUMS>
+ *                                                 --media-root <abs base root> --out <abs new dir> --freeze-sums <abs FREEZE.SHA256SUMS> [--min-audio-policy 2.6]
  *                                                 [--only <slot>…] [--ledger <abs pins.json>]
  *                                                 (--prior-store <abs store>… | --first-release) [--new-key <key>…]
  *                                                 [--unpublished-release <sha256>…] [--allow-dirty-builder]
@@ -82,7 +82,7 @@ function parseArgs(argv: readonly string[], allowed: readonly string[]): Args {
     }
     const v = argv[i + 1];
     if (!allowed.includes(k) || v === undefined || (o[k] && !MULTI.has(k))) throw new BuildRefused("usage", k.slice(0, 30));
-    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--baseline-key", "--unpublished-release", "--new-key", "--only"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
+    if (!path.isAbsolute(v) && !["--month", "--rev", "--days", "--baseline-edition", "--baseline-key", "--unpublished-release", "--new-key", "--only", "--min-audio-policy"].includes(k)) throw new BuildRefused("usage", `${k} must be absolute`);
     (o[k] ??= []).push(v);
   }
   return o;
@@ -150,7 +150,7 @@ function exportPaths(rev: string, paths: readonly string[]): { root: string; com
 }
 
 async function buildPilot(argv: readonly string[]) {
-  const a = parseArgs(argv, ["--rev", "--pilot-manifest", "--sources", "--audio-gate", "--audio-state", "--media-root", "--out", "--freeze-sums", "--only", "--ledger", "--prior-store", "--first-release", "--new-key", "--unpublished-release", "--allow-dirty-builder"]);
+  const a = parseArgs(argv, ["--rev", "--pilot-manifest", "--sources", "--audio-gate", "--audio-state", "--media-root", "--out", "--freeze-sums", "--only", "--ledger", "--prior-store", "--first-release", "--new-key", "--unpublished-release", "--allow-dirty-builder", "--min-audio-policy"]);
   if (!a["--sources"]) throw new BuildRefused("usage", "--sources required");
   // REVIEW-FINAL-09A2 MINOR 4: the freeze binding is not optional on the command line (gate, state and manifest must be
   // listed by the FREEZE.SHA256SUMS of their folder).
@@ -171,6 +171,7 @@ async function buildPilot(argv: readonly string[]) {
       sourceFiles,
       audio: { gate: one(a, "--audio-gate"), state: one(a, "--audio-state") },
       freezeSums,
+      minAudioPolicy: a["--min-audio-policy"]?.[0],
       only: a["--only"] ?? [],
       mediaRoot: one(a, "--media-root"),
       ledger: ledger.pins,

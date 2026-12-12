@@ -240,7 +240,7 @@ describe("forward migration 0022 (AUTHORED, NOT APPLIED: static review aids only
     // OVH S3 appends exactly the reviewed forward 0023 after it (pinned in tests/unit/production-purpose.test.ts); V2
     // Phase 02 then exactly ONE additive 0024 (separate V2 schema; pinned exactly in the same file), V2 Phase 03 then
     // exactly ONE additive 0025_v2_pilot (separate schema teka_v2_pilot); nothing after it.
-    expect(j.entries).toHaveLength(33);
+    expect(j.entries).toHaveLength(34);
     expect(j.entries[26]!.tag).toBe("0026_v2_release");
     expect(j.entries[27]!.tag).toBe("0027_v2_calendar_learning_days");
     expect(j.entries[28]!.tag).toBe("0028_v2_resume_and_history");
@@ -248,6 +248,7 @@ describe("forward migration 0022 (AUTHORED, NOT APPLIED: static review aids only
     expect(j.entries[30]!.tag).toBe("0030_v2_superadmin_console");
     expect(j.entries[31]!.tag).toBe("0031_v2_not_assessed");
     expect(j.entries[32]!.tag).toBe("0032_v2_pilot_programme");
+    expect(j.entries[33]!.tag).toBe("0033_v2_programme_school_year");
     expect(j.entries[22]).toEqual({ idx: 22, version: "7", when: j.entries[22]!.when, tag: "0022_editorial_canonical_readiness", breakpoints: true });
     expect(j.entries[23]!.tag).toBe("0023_production_purpose");
     expect(j.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);

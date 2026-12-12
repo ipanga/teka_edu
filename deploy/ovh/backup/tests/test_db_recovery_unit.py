@@ -61,10 +61,22 @@ FROZEN_V2_0032 = {
     "meta/0032_snapshot.json": "fcbbdac23ee834fe1b80a8a104f17e370bc7fe708ff0783588128046788b8575",
 }
 FROZEN_JOURNAL_0032 = "7435ff27829b717b168374d0a4498f0d4480a3e7c3ceace5982a1395670525f7"
+# Phase 10-A: the reviewed 0033 (pilot programme window up to one school year; a CHECK change only, no table). A third
+# accepted tree state: exactly the 0032 state + these two files with the 0033 journal.
+FROZEN_V2_0033 = {
+    "0033_v2_programme_school_year.sql": "6f4d7da2488aac57a91ac080c7732a6466baa4d049e8f8349c5f00ef47f73f63",
+    "meta/0033_snapshot.json": "7794752db3f63d49b1f6927cd05f6f2388a89522fe5f788066e8bcf4a90715c5",
+}
+FROZEN_JOURNAL_0033 = "5cafc480e1ec2206c3e787b58041726ed255ef3729db510254c253212512571c"
 
 
 def reviewed_allowlist(have):
-    """The reviewed V2 allowlist for the state this tree claims: with 0032 present, the 0032 pins and journal."""
+    """The reviewed V2 allowlist for the state this tree claims: with 0032 present, the 0032 pins and journal; with 0033
+    present too, the 0033 pins and journal."""
+    if any(k in have for k in FROZEN_V2_0033):
+        allow = dict(FROZEN_V2_ALLOWLIST, **FROZEN_V2_0032, **FROZEN_V2_0033)
+        allow["meta/_journal.json"] = FROZEN_JOURNAL_0033
+        return allow
     if any(k in have for k in FROZEN_V2_0032):
         allow = dict(FROZEN_V2_ALLOWLIST, **FROZEN_V2_0032)
         allow["meta/_journal.json"] = FROZEN_JOURNAL_0032
@@ -150,7 +162,11 @@ class TestStaticSafety(unittest.TestCase):
 
     def test_only_reviewed_temporary_grant_and_its_revoke(self):
         grants = re.findall(r"GRANT [A-Z, ]+ ON SCHEMA public TO [a-z_, ]+;", BROKER_SRC)
-        self.assertEqual(set(grants), {"GRANT USAGE, CREATE ON SCHEMA public TO teka_authz, teka_editor;"})
+        # TD-85: the production USAGE grant of teka_preflight is part of a reference-only overlay constant, replayed
+        # only in the disposable reference cluster (TestPreflightRoleTD85.test_role_overlay_only_in_the_disposable_reference).
+        overlay = {g for g in grants if g in b.PREFLIGHT_BASE_GRANT_SQL}
+        self.assertEqual(overlay, {"GRANT USAGE ON SCHEMA public TO teka_preflight;"})
+        self.assertEqual(set(grants) - overlay, {"GRANT USAGE, CREATE ON SCHEMA public TO teka_authz, teka_editor;"})
         self.assertIn("REVOKE CREATE ON SCHEMA public FROM teka_authz, teka_editor;", BROKER_SRC)
 
     def test_seal_insert_names_only_id_and_purpose(self):
@@ -244,7 +260,7 @@ class TestStaticSafety(unittest.TestCase):
                 self.skipTest("Git cross-check skipped: shallow clone declared (TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1) and verified; allowlist checked")
             self.fail("frozen commit %s not reachable; set TEKA_MIGRATIONS_GUARD_SHALLOW_CLONE=1 only for a declared shallow clone" % FROZEN_COMMIT[:12])
         changed = {p[len("src/server/db/migrations/"):] for p in r.stdout.split()}
-        self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST) | set(FROZEN_V2_0032))
+        self.assertLessEqual(changed, set(FROZEN_V2_ALLOWLIST) | set(FROZEN_V2_0032) | set(FROZEN_V2_0033))
 
     def test_shallow_declaration_is_verified(self):
         """Review N2: checkout_is_shallow reads `git rev-parse --is-shallow-repository`; a full checkout is not shallow."""
@@ -258,7 +274,9 @@ class TestStaticSafety(unittest.TestCase):
         mig = os.path.join(REPO, "src", "server", "db", "migrations")
         self.assertEqual(len(FROZEN_V2_ALLOWLIST), 17)
         self.assertEqual(len(FROZEN_V2_0032), 2)
+        self.assertEqual(len(FROZEN_V2_0033), 2)
         prod = rd(os.path.join(REPO, "scripts", "db", "production", "production-db.ts"))
+        self.assertIn('hash: "%s"' % FROZEN_V2_0033["0033_v2_programme_school_year.sql"], prod)
         for tag in ("0030_v2_superadmin_console.sql", "0031_v2_not_assessed.sql"):
             self.assertIn('hash: "%s"' % FROZEN_V2_ALLOWLIST[tag], prod)
         d = tempfile.mkdtemp(prefix="teka-dbrec-mig.")
@@ -287,6 +305,12 @@ class TestStaticSafety(unittest.TestCase):
                 app_0032_into(t)
                 os.remove(os.path.join(t, "meta", "0032_snapshot.json"))
                 self.assertIn("v2_changed:meta/0032_snapshot.json", frozen_migration_problems(migration_tree_digests(t)))
+            # Phase 10-A: the reviewed 0033 state (this tree): an altered 0033 is refused.
+            t = fresh()
+            if os.path.exists(os.path.join(t, "0033_v2_programme_school_year.sql")):
+                with open(os.path.join(t, "0033_v2_programme_school_year.sql"), "a") as fh:
+                    fh.write("-- x\n")
+                self.assertIn("v2_changed:0033_v2_programme_school_year.sql", frozen_migration_problems(migration_tree_digests(t)))
             t = fresh()
             with open(os.path.join(t, "0023_production_purpose.sql"), "a") as fh:
                 fh.write(" ")
@@ -600,7 +624,8 @@ class TestAdoptScript(unittest.TestCase):
         self.bundle = {"inventory": {"tables": tables, "sequences": ["public.audit_event_id_seq"], "copy_columns": {t: ["id"] for t in tables}},
                        "expected": {"tables": {t: [1, "a" * 64] for t in tables}, "sequences": {"public.audit_event_id_seq": "7"}},
                        "sequences": {"public.audit_event_id_seq": "7"},
-                       "reference": {"catalog_digest": "b" * 64, "globals_digest": "c" * 64, "journal": "h:1", "schema_release": "0023_production_purpose"},
+                       "reference": {"catalog_digest": "b" * 64, "globals_digest": "c" * 64, "journal": "h:1", "schema_release": "0023_production_purpose",
+                                     "preflight_overlay": "absent"},
                        "segments": segs, "data": {t: {"file": "data/%03d.bin" % i} for i, t in enumerate(tables)}}
         self.e = b.Env({})
 
@@ -1052,6 +1077,156 @@ class TestPrivateCopy(unittest.TestCase):
         with self.assertRaises(b.Refused) as c:
             b.private_bundle_copy(self.src, os.path.join(self.d, "w3"))
         self.assertEqual(c.exception.code, "bundle_file_sha_mismatch")
+
+
+class TestPreflightRoleTD85(unittest.TestCase):
+    """TD-85 (Phase 10-A): teka_preflight in every archive since AUTH-ROLE. The reference replays a fixed overlay, the
+    target holds a NOLOGIN, password-less, read-only copy of the role, and nothing is relaxed."""
+
+    PROD = rd(os.path.join(REPO, "deploy/ovh/db/provision-teka-preflight-role.sql"))
+    TARGET = rd(os.path.join(REPO, "deploy/ovh/db/provision-teka-recovery-preflight-role.sql"))
+    PROC = rd(os.path.join(REPO, "docs/v2-phase09a/FIRST-RELEASE-PROCEDURE.md"))
+
+    @staticmethod
+    def norm(sql):
+        return re.sub(r"\s+", " ", sql.replace(':"role"', "teka_preflight").replace(':"dbname"', "teka_production")).strip()
+
+    def code(self, text):
+        return "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("--"))
+
+    def test_target_file_is_the_reference_role_model(self):
+        for line in b.PREFLIGHT_ROLE_SQL:
+            self.assertIn(line, self.TARGET)
+        body = self.code(self.TARGET).split("$recovery_preflight$;", 1)[1]
+        stmts = [x.strip() for x in body.split("COMMIT;")[0].split(";") if x.strip()]
+        self.assertEqual(stmts, ["BEGIN"] + [l.rstrip(";") for l in b.PREFLIGHT_ROLE_SQL])
+        self.assertRegex(body.split("COMMIT;")[1].strip(), r"^SELECT rolname, [^;]*;$")  # the read-only receipt only
+        self.assertNotRegex(self.code(self.TARGET), r"(?i)\bPASSWORD\b|\\password|\bLOGIN\b(?<!NOLOGIN)")
+
+    def test_role_attributes_are_production_minus_login(self):
+        prod = re.search(r'CREATE ROLE :"role" WITH ([^;]*);', self.PROD).group(1).split()
+        mine = re.search(r"CREATE ROLE teka_preflight WITH ([^;]*);", b.PREFLIGHT_ROLE_SQL[0]).group(1).split()
+        self.assertEqual(mine, ["NOLOGIN"] + prod[1:])
+        self.assertEqual(prod[0], "LOGIN")
+        for attr in ("NOSUPERUSER", "NOCREATEDB", "NOCREATEROLE", "NOREPLICATION", "NOBYPASSRLS"):
+            self.assertIn(attr, mine)
+        self.assertFalse(any("PASSWORD" in l.upper() for l in b.PREFLIGHT_ROLE_SQL + b.PREFLIGHT_BASE_GRANT_SQL + b.PREFLIGHT_V2_GRANT_SQL))
+        # same membership, database privilege and settings as production
+        for frag in ("GRANT pg_read_all_stats TO", "GRANT CONNECT ON DATABASE", "SET default_transaction_read_only = on",
+                     "SET statement_timeout = '60s'", "SET idle_in_transaction_session_timeout = '30s'"):
+            self.assertIn(frag, self.PROD)
+            self.assertEqual(sum(frag in l for l in b.PREFLIGHT_ROLE_SQL), 1, frag)
+        self.assertEqual(b.PREFLIGHT_SETTINGS.split(","), sorted(b.PREFLIGHT_SETTINGS.split(",")))
+
+    def test_base_grants_are_the_production_ones(self):
+        prod = self.norm(self.code(self.PROD).split("BEGIN;", 1)[1].split("COMMIT;", 1)[0])
+        prod_stmts = [x.strip() + ";" for x in prod.split(";") if x.strip()]
+        self.assertEqual(prod_stmts, [self.norm(l) for l in b.PREFLIGHT_BASE_GRANT_SQL])
+        tables = re.search(r"GRANT SELECT ON (public\.academic_year[^;]*) TO", prod).group(1)
+        self.assertEqual(tuple(t.strip() for t in tables.split(",")), b.PREFLIGHT_BASE_TABLES)
+
+    def test_v2_grants_are_section_9a_verbatim(self):
+        sec = self.PROC.split("## 9a.", 1)[1].split("\n## ", 1)[0]
+        for line in b.PREFLIGHT_V2_GRANT_SQL:
+            self.assertIn(line, sec)
+        self.assertEqual(len([l for l in sec.splitlines() if l.startswith("GRANT ")]), len(b.PREFLIGHT_V2_GRANT_SQL))
+
+    def test_overlays_never_grant_writes_or_private_data(self):
+        for l in b.PREFLIGHT_BASE_GRANT_SQL + b.PREFLIGHT_V2_GRANT_SQL:
+            self.assertRegex(l, r"^GRANT (USAGE ON SCHEMA|SELECT|SELECT \(media_manifest_sha256\)|EXECUTE ON FUNCTION) .* TO teka_preflight;$")
+            self.assertNotRegex(l, r"(?i)\b(INSERT|UPDATE|DELETE|TRUNCATE|CREATE|TEMP|ALL|REFERENCES|TRIGGER|MAINTAIN|WITH GRANT)\b")
+        private = re.compile(r"household|child|auth_|session|staff_role|learning_session|attempt|enrollment|mail|audit|invitation|membership|caregiver|account|user")
+        for ov, rel in b.PREFLIGHT_READABLE.items():
+            self.assertEqual(list(rel), sorted(rel), ov)
+            self.assertEqual([r for r in rel if private.search(r.split(".", 1)[1])], [], ov)
+        self.assertEqual(b.PREFLIGHT_READABLE["absent"], ())
+        self.assertEqual(set(b.PREFLIGHT_READABLE["base_v2"]) - set(b.PREFLIGHT_READABLE["base"]),
+                         set(b.PREFLIGHT_V2_TABLES) | {"teka_v2_release.edition_approval"})
+
+    def test_role_overlay_only_in_the_disposable_reference(self):
+        uses = [l.strip() for l in BROKER_SRC.splitlines() if "PREFLIGHT_ROLE_SQL" in l and not l.startswith(("PREFLIGHT_ROLE_SQL", "#"))]
+        self.assertEqual(uses, ['ref.psql(DATABASE).run("\\n".join(PREFLIGHT_ROLE_SQL + PREFLIGHT_BASE_GRANT_SQL) + "\\n")'])
+        uses = [l.strip() for l in BROKER_SRC.splitlines() if "PREFLIGHT_V2_GRANT_SQL" in l and not l.startswith(("PREFLIGHT_V2_GRANT_SQL", "#"))]
+        self.assertEqual(uses, ['ref.psql(DATABASE).run("\\n".join(PREFLIGHT_V2_GRANT_SQL) + "\\n")'])
+        core = BROKER_SRC.split("def build_bundle_core")[1].split("def diff_sections")[0]
+        # the overlays sit between the reference migration and the UNCHANGED exact catalog gate
+        a, o, g = core.index("reference_migrate_script(chain)"), core.index("PREFLIGHT_ROLE_SQL"), core.index('"hold_catalog_differs_from_reference"')
+        self.assertLess(a, o)
+        self.assertLess(o, g)
+        self.assertIn('need(rsnap["catalog_digest"] == point["catalog_digest"], "hold_catalog_differs_from_reference"', core)
+        self.assertIn('need(rsnap["globals_digest"] == point["globals_digest"], "hold_globals_differ_from_reference")', core)
+        # no role is ever created, altered or granted on a real cluster by the broker (adopt runs as teka_migrator)
+        self.assertNotIn("PREFLIGHT_ROLE_SQL", BROKER_SRC.split("def adopt_script")[1].split("def generation_dir")[0])
+        self.assertIsNone(re.search(r"(?i)ALTER\s+ROLE\s+teka_preflight\s+(WITH\s+)?LOGIN", BROKER_SRC))
+
+    def test_globals_digest_unchanged(self):
+        """The source-side records (fence / snapshot identity) are unchanged: the installed source broker and every
+        signed record stay valid. teka_preflight is checked on the TARGET instead."""
+        self.assertNotIn("teka_preflight", " ".join(q for _, q in b.GLOBALS_SECTIONS))
+        self.assertNotIn("teka_preflight", b.FENCE_SQL)
+
+    def test_required_state_per_overlay(self):
+        self.assertEqual(b.preflight_required("absent"), "absent")
+        self.assertEqual(b.preflight_required("base"), "reviewed")
+        self.assertEqual(b.preflight_required("base_v2"), "reviewed")
+        for bad in (None, "", "present", "BASE", ["base"]):
+            with self.assertRaises(b.Refused) as c:
+                b.preflight_required(bad)
+            self.assertEqual(c.exception.code, "bundle_shape")
+
+    def test_state_probe_checks_every_attribute(self):
+        sql = b.PREFLIGHT_STATE_SQL
+        for frag in ("NOT a.rolcanlogin", "NOT a.rolsuper", "NOT a.rolbypassrls", "NOT a.rolcreatedb", "NOT a.rolcreaterole",
+                     "NOT a.rolreplication", "a.rolpassword IS NULL", "a.rolvaliduntil IS NULL", "= 'pg_read_all_stats:false'",
+                     "m.roleid = ", "= 'teka_production:CONNECT:false'", "has_schema_privilege", "'CREATE, TEMPORARY'",
+                     "c.relowner", "p.proowner", "t.typowner", "n.nspowner", "d.datdba", "x.defaclrole", "l.lomowner",
+
+                     "teka_production/default_transaction_read_only=on,teka_production/idle_in_transaction_session_timeout=30s,"
+                     "teka_production/statement_timeout=60s"):
+            self.assertIn(frag, sql)
+        self.assertNotIn("::pg_catalog.regrole", sql)  # never folded at plan time (fails when the role is absent)
+        self.assertIn("e.privilege_type <> 'SELECT'", b.PREFLIGHT_REACH_SQL)
+        self.assertEqual(b.PREFLIGHT_REACH_SQL.count("aclexplode"), 2)  # relation ACLs and column ACLs
+        self.assertIn("'preflight_role', (" + b.PREFLIGHT_STATE_SQL + ")", b.PREPARE_SQL)
+
+    def test_target_preparable_refuses_an_unexpected_role(self):
+        ok = {"server_version_num": 170011, "database": b.DATABASE, "db_owner": b.MIGRATOR, "user_relations": 0, "user_functions": 0,
+              "extra_schemas": 0, "roles_ok": True, "app_member_of": 0, "migrator_sets": 2, "hba_open_for_app": False, "hba_errors": 0,
+              "hba_rules": 2, "app_backends": 0, "other_db_backends": 0, "non_admin_backends": 0, "extensions": "plpgsql"}
+        for st in ("absent", "reviewed"):
+            self.assertEqual(b.target_is_preparable(dict(ok, preflight_role=st)), [], st)
+        for st in ("unexpected", None, "present"):
+            self.assertEqual(b.target_is_preparable(dict(ok, preflight_role=st)), ["preflight_role_unexpected"], st)
+
+    def test_adopt_and_verify_bind_the_role_to_the_bundle(self):
+        adopt = BROKER_SRC.split("def adopt_locked")[1].split("def kill_group")[0]
+        i, c = adopt.index('"target_preflight_role_differs_from_bundle"'), adopt.index("os.mkdir(gdir, 0o700)")
+        self.assertLess(i, c)  # refused BEFORE the authorization is consumed
+        ver = BROKER_SRC.split("def verify_core")[1].split("def report_verify")[0]
+        for frag in ('problems.append("preflight_role_differs")', 'problems.append("preflight_reach_differs")',
+                     'PREFLIGHT_READABLE[str(overlay)]', '"%s|0"'):
+            self.assertIn(frag, ver)
+        # open-check and open-check-lost both go through verify_core
+        for verb in ("def cmd_open_check(", "def cmd_open_check_lost("):
+            self.assertIn("verify_core(e, gen, auth, point_sha, bundle)", BROKER_SRC.split(verb)[1].split("\ndef ")[0])
+
+    def test_adopt_script_refuses_a_bundle_without_overlay(self):
+        t = TestAdoptScript("test_order_and_single_transaction")
+        t.setUp()
+        try:
+            for bad in (None, "present"):
+                if bad is None:
+                    t.bundle["reference"].pop("preflight_overlay", None)
+                else:
+                    t.bundle["reference"]["preflight_overlay"] = bad
+                with self.assertRaises(b.Refused) as c:
+                    t.script()
+                self.assertEqual(c.exception.code, "bundle_shape")
+            for ok in b.PREFLIGHT_OVERLAYS:
+                t.bundle["reference"]["preflight_overlay"] = ok
+                self.assertNotIn("teka_preflight", t.script())  # nothing of the role in the transaction text itself
+        finally:
+            t.tearDown()
 
 
 if __name__ == "__main__":

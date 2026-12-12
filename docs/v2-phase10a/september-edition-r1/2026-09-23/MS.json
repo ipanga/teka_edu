@@ -1,0 +1,137 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9023",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Nager, voler, marcher",
+      "parentSummaryFr": "Votre enfant classe des animaux familiers selon leur façon habituelle de se déplacer : nager, voler ou marcher. À la maison ou dehors, vous pouvez observer un animal ensemble et dire comment il avance. C’est facultatif.",
+      "objectiveIds": ["LAN.VOC.MS.02"],
+      "activities": [
+        {
+          "key": "ms0923-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "On peut nager dans l’eau, voler dans l’air, ou marcher par terre. Exemple : la poule, d’habitude, marche. Elle va avec marcher.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-HEN", "version": 1 },
+          "promptFr": "Range chaque animal : nager, voler ou marcher.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-1-PROMPT", "version": 3 },
+          "helpFr": "Le plus souvent, avance-t-il dans l’eau, dans l’air, ou sur ses pattes par terre ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-1-HELP", "version": 3 },
+          "positiveFr": "Oui : le poisson nage, l’oiseau vole et la chèvre marche.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-1-POS", "version": 1 },
+          "retryFr": "Pas encore. Imagine comment chaque animal avance.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-1-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "nager", "labelFr": "nager", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND", "version": 1 } },
+              { "key": "voler", "labelFr": "voler", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY", "version": 1 } },
+              { "key": "marcher", "labelFr": "marcher", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH", "version": 1 } }
+            ],
+            "items": [
+              { "key": "chevre", "labelFr": "la chèvre", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-GOAT", "version": 1 }, "groupKey": "marcher" },
+              { "key": "poisson", "labelFr": "le poisson", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM", "version": 1 }, "groupKey": "nager" },
+              { "key": "oiseau", "labelFr": "l’oiseau", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY", "version": 1 }, "groupKey": "voler" }
+            ]
+          }
+        },
+        {
+          "key": "ms0923-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Un exemple avec Oka : il pose un pied, puis l’autre, par terre. Oka marche. Voici maintenant quatre animaux.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1 },
+          "promptFr": "Touche un animal, puis sa façon d’avancer.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-2-PROMPT", "version": 1 },
+          "helpFr": "Regarde ses nageoires, ses ailes ou ses pattes.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-2-HELP", "version": 1 },
+          "positiveFr": "Bravo, tu as trouvé comment chaque animal avance d’habitude.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-2-POS", "version": 1 },
+          "retryFr": "Un animal cherche encore sa place. Regarde-le bien.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-2-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "marcher", "labelFr": "marcher", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH", "version": 1 } },
+              { "key": "nager", "labelFr": "nager", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND", "version": 1 } },
+              { "key": "voler", "labelFr": "voler", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY", "version": 1 } }
+            ],
+            "items": [
+              { "key": "oiseau", "labelFr": "l’oiseau", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY", "version": 1 }, "groupKey": "voler" },
+              { "key": "chien", "labelFr": "le chien", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-DOG", "version": 1 }, "groupKey": "marcher" },
+              { "key": "poisson", "labelFr": "le poisson", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM", "version": 1 }, "groupKey": "nager" },
+              { "key": "chevre", "labelFr": "la chèvre", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-GOAT", "version": 1 }, "groupKey": "marcher" }
+            ]
+          }
+        },
+        {
+          "key": "ms0923-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Rappelle-toi la poule : elle a des ailes, mais d’habitude elle marche. Maintenant, il reste deux choix : nager ou marcher.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-HEN", "version": 1 },
+          "promptFr": "Qui nage ? Qui marche ? Range les animaux.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-3-PROMPT", "version": 1 },
+          "helpFr": "Nager, c’est avancer dans l’eau. Marcher, c’est avancer pas à pas.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-3-HELP", "version": 1 },
+          "positiveFr": "Oui ! Pour le plaisir : la chèvre fait « mêê » et le chien fait « ouaf ».",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Cherche d’abord qui vit dans l’eau.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0923-3-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "nager", "labelFr": "nager", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND", "version": 1 } },
+              { "key": "marcher", "labelFr": "marcher", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH", "version": 1 } }
+            ],
+            "items": [
+              { "key": "chien", "labelFr": "le chien", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-DOG", "version": 1 }, "groupKey": "marcher" },
+              { "key": "chevre", "labelFr": "la chèvre", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-GOAT", "version": 1 }, "groupKey": "marcher" },
+              { "key": "poisson", "labelFr": "le poisson", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM", "version": 1 }, "groupKey": "nager" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. Plain light background for animals. No text, letters, numerals, arrows, ticks or highlights. Similar visual weight across the pictures of one activity.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une mare d’eau.", "contentDetail": "NEW. Group anchor: a calm pond seen slightly from above, mostly water with a few reeds. No animal, person or boat.", "usedBy": ["MS:ms0923-1:group:nager", "MS:ms0923-2:group:nager", "MS:ms0923-3:group:nager"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Le ciel avec des nuages.", "contentDetail": "NEW. Group anchor: an open blue daytime sky with a few white clouds and a thin treetop line at the bottom. No bird, insect, aircraft, sun face or moon.", "usedBy": ["MS:ms0923-1:group:voler", "MS:ms0923-2:group:voler"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un oiseau.", "contentDetail": "NEW. The small bird of MED2-PILOT-ART-BIRD in clear flight, both wings spread, feet tucked, plain light background. No branch or ground.", "usedBy": ["MS:ms0923-1:item:oiseau", "MS:ms0923-2:item:oiseau"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un poisson.", "contentDetail": "Byte-for-byte copy of the existing single fish sprite MED2-P04-ART-B2-MS-FISH version 1; no new drawing.", "usedBy": ["MS:ms0923-1:item:poisson", "MS:ms0923-2:item:poisson", "MS:ms0923-3:item:poisson"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un chemin de sable sec.", "contentDetail": "A short dry sandy path, nobody on it. Same framing as SOAPY-FLOOR.", "usedBy": ["MS:ms0923-1:group:marcher", "MS:ms0923-2:group:marcher", "MS:ms0923-3:group:marcher"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-GOAT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une chèvre.", "contentDetail": "NEW. One whole standing goat, side view, small horns, alone on a plain background.", "usedBy": ["MS:ms0923-1:item:chevre", "MS:ms0923-2:item:chevre", "MS:ms0923-3:item:chevre"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-DOG", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un chien.", "contentDetail": "NEW. One whole friendly dog standing, side view, alone on a plain background.", "usedBy": ["MS:ms0923-2:item:chien", "MS:ms0923-3:item:chien"] },
+      { "mediaId": "MED2-PILOT-ART-HEN", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une poule.", "contentDetail": "One whole living hen standing, clearly a farm hen, not food.", "usedBy": ["MS:ms0923-1:intro_illustration", "MS:ms0923-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka marche.", "contentDetail": "Oka marching, one foot clearly lifted, arms swinging. Same framing as OKA-STOP.", "usedBy": ["MS:ms0923-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-1:intro_audio"], "transcriptFr": "On peut nager dans l’eau, voler dans l’air, ou marcher par terre. Exemple : la poule, d’habitude, marche. Elle va avec marcher." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-1-PROMPT", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-1:prompt_audio"], "transcriptFr": "Range chaque animal : nager, voler ou marcher." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-1-HELP", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-1:help_audio"], "transcriptFr": "Le plus souvent, avance-t-il dans l’eau, dans l’air, ou sur ses pattes par terre ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-1:positive_audio"], "transcriptFr": "Oui : le poisson nage, l’oiseau vole et la chèvre marche." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-1:retry_audio"], "transcriptFr": "Pas encore. Imagine comment chaque animal avance." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-2:intro_audio"], "transcriptFr": "Un exemple avec Oka : il pose un pied, puis l’autre, par terre. Oka marche. Voici maintenant quatre animaux." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-2:prompt_audio"], "transcriptFr": "Touche un animal, puis sa façon d’avancer." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-2:help_audio"], "transcriptFr": "Regarde ses nageoires, ses ailes ou ses pattes." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-2:positive_audio"], "transcriptFr": "Bravo, tu as trouvé comment chaque animal avance d’habitude." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-2:retry_audio"], "transcriptFr": "Un animal cherche encore sa place. Regarde-le bien." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-3:intro_audio"], "transcriptFr": "Rappelle-toi la poule : elle a des ailes, mais d’habitude elle marche. Maintenant, il reste deux choix : nager ou marcher." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-3:prompt_audio"], "transcriptFr": "Qui nage ? Qui marche ? Range les animaux." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-3:help_audio"], "transcriptFr": "Nager, c’est avancer dans l’eau. Marcher, c’est avancer pas à pas." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-3:positive_audio"], "transcriptFr": "Oui ! Pour le plaisir : la chèvre fait « mêê » et le chien fait « ouaf »." },
+      { "mediaId": "MED2-P04-VOICE-MS-0923-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0923-3:retry_audio"], "transcriptFr": "Pas encore. Cherche d’abord qui vit dans l’eau." }
+    ]
+  }
+}

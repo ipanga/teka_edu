@@ -58,6 +58,13 @@ export const V2_REQUIRED_OBJECTS = [
   { migration: "0031_v2_not_assessed", kind: "table", schema: "teka_v2_pilot", name: "attempt_not_assessed" },
   { migration: "0032_v2_pilot_programme", kind: "table", schema: "teka_v2_release", name: "pilot_programme" },
 ] as const;
+/**
+ * TEKA-V2-P10A (decision recorded, unit-pinned with the journal): V2 migrations that create no catalog object of their
+ * own, so they have no presence check here. 0033 only relaxes the pilot programme window rule (62 -> 366 days); this build
+ * runs on a database at 0032 or 0033 alike (a window longer than 62 days simply cannot be recorded at 0032). Its exact
+ * identity is the migrator's `verify` (production-db.ts V2_PROGRAMME_SCHOOL_YEAR_MIGRATION).
+ */
+export const V2_MIGRATIONS_WITHOUT_OBJECT = ["0033_v2_programme_school_year"] as const;
 
 const SQL_IDENT = /^[a-z][a-z0-9_]{0,62}$/;
 /** The catalog count of V2_REQUIRED_OBJECTS, as one constant SQL expression (identifiers checked; no parameter). */

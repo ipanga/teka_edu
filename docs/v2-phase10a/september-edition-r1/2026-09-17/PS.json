@@ -1,0 +1,119 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9019",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-17",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Du réveil au repas",
+      "parentSummaryFr": "Votre enfant met dans l’ordre deux moments du matin, par exemple se réveiller puis manger. Racontez ensemble votre matin avec « d’abord » et « ensuite ».",
+      "objectiveIds": ["TEM.TIME.PS.01"],
+      "activities": [
+        {
+          "key": "d0917-enfant",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Regarde comment on range. D’abord on mouille les mains, ensuite on les savonne, puis on les sèche.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Qu’est-ce qui vient d’abord ? Puis ensuite ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A1-PROMPT", "version": 1 },
+          "helpFr": "Le matin, on ouvre les yeux. Après, on prend le petit déjeuner.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : d’abord on se réveille, ensuite on mange.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A1-POS", "version": 1 },
+          "retryFr": "Regarde encore. Que fait-on juste en sortant du sommeil ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A1-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "reveil", "labelFr": "se réveiller", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE", "version": 1 } },
+              { "key": "repas", "labelFr": "prendre le petit déjeuner", "illustration": { "mediaId": "MED2-P04-ART-BREAKFAST-DAWN", "version": 1 } }
+            ],
+            "startOrder": ["repas", "reveil"]
+          }
+        },
+        {
+          "key": "d0917-oka",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Maintenant, c’est le matin d’Oka. Pense à ce qu’il fait d’abord, puis ensuite.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Range le matin d’Oka dans l’ordre.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A2-PROMPT", "version": 1 },
+          "helpFr": "Oka est dans son lit au lever du soleil. Ensuite, il va à table.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A2-HELP", "version": 1 },
+          "positiveFr": "Oka se réveille, puis Oka mange. Bon appétit !",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A2-POS", "version": 1 },
+          "retryFr": "Essayons encore. Où est Oka quand le matin commence ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A2-RETRY", "version": 2 },
+          "params": {
+            "items": [
+              { "key": "oka-reveil", "labelFr": "Oka se réveille", "illustration": { "mediaId": "MED2-P04-ART-WAKE", "version": 1 } },
+              { "key": "oka-repas", "labelFr": "Oka mange le matin", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-BREAKFAST", "version": 1 } }
+            ],
+            "startOrder": ["oka-repas", "oka-reveil"]
+          }
+        },
+        {
+          "key": "d0917-ecole",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Encore un moment du matin : le repas, et le départ pour l’école.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "L’enfant mange, puis part à l’école. Range les images.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A3-PROMPT", "version": 1 },
+          "helpFr": "D’abord l’enfant est à table. Après, il sort avec son sac.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A3-HELP", "version": 1 },
+          "positiveFr": "D’abord le repas, ensuite l’école. Bonne journée !",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A3-POS", "version": 1 },
+          "retryFr": "Regarde encore. Quelle image vient en premier ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0917-A3-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "manger", "labelFr": "manger", "illustration": { "mediaId": "MED2-P04-ART-BREAKFAST-DAWN", "version": 1 } },
+              { "key": "partir", "labelFr": "partir à l’école", "illustration": { "mediaId": "MED2-P04-ART-SCHOOL-MORNING", "version": 1 } }
+            ],
+            "startOrder": ["partir", "manger"]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.", "contentDetail": "Worked example only: three equal panels left to right: wet hands under water, soapy hands, hands dried with a cloth. No day-moment scene, sun, moon or bed.", "usedBy": ["PS:d0917-enfant:intro_illustration", "PS:d0917-oka:intro_illustration", "PS:d0917-ecole:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant se réveille au lever du jour.", "contentDetail": "NEW. The same child as BREAKFAST-DAWN sitting up in bed, stretching, eyes just open, rising sun clearly visible in the window. No food.", "usedBy": ["PS:d0917-enfant:item:reveil"] },
+      { "mediaId": "MED2-P04-ART-BREAKFAST-DAWN", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant prend le petit déjeuner au lever du jour.", "contentDetail": "NEW. One child eating at a table, rising sun clearly visible in the window.", "usedBy": ["PS:d0917-enfant:item:repas", "PS:d0917-ecole:item:manger"] },
+      { "mediaId": "MED2-P04-ART-WAKE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka se réveille. Le soleil se lève.", "contentDetail": "Oka wakes up in bed at sunrise.", "usedBy": ["PS:d0917-oka:item:oka-reveil"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-OKA-BREAKFAST", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka prend le petit déjeuner au lever du jour.", "contentDetail": "NEW. Oka, same design as WAKE, eating from a bowl at a table, low rising sun clearly visible. No bed.", "usedBy": ["PS:d0917-oka:item:oka-repas"] },
+      { "mediaId": "MED2-P04-ART-SCHOOL-MORNING", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant part à l’école au lever du soleil.", "contentDetail": "NEW. One child with a school bag leaving home, rising sun and pale morning sky.", "usedBy": ["PS:d0917-ecole:item:partir"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment on range. D’abord on mouille les mains, ensuite on les savonne, puis on les sèche.", "usedBy": ["PS:d0917-enfant:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Qu’est-ce qui vient d’abord ? Puis ensuite ?", "usedBy": ["PS:d0917-enfant:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le matin, on ouvre les yeux. Après, on prend le petit déjeuner.", "usedBy": ["PS:d0917-enfant:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui : d’abord on se réveille, ensuite on mange.", "usedBy": ["PS:d0917-enfant:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore. Que fait-on juste en sortant du sommeil ?", "usedBy": ["PS:d0917-enfant:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Maintenant, c’est le matin d’Oka. Pense à ce qu’il fait d’abord, puis ensuite.", "usedBy": ["PS:d0917-oka:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Range le matin d’Oka dans l’ordre.", "usedBy": ["PS:d0917-oka:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oka est dans son lit au lever du soleil. Ensuite, il va à table.", "usedBy": ["PS:d0917-oka:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oka se réveille, puis Oka mange. Bon appétit !", "usedBy": ["PS:d0917-oka:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A2-RETRY", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Essayons encore. Où est Oka quand le matin commence ?", "usedBy": ["PS:d0917-oka:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Encore un moment du matin : le repas, et le départ pour l’école.", "usedBy": ["PS:d0917-ecole:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "L’enfant mange, puis part à l’école. Range les images.", "usedBy": ["PS:d0917-ecole:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "D’abord l’enfant est à table. Après, il sort avec son sac.", "usedBy": ["PS:d0917-ecole:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "D’abord le repas, ensuite l’école. Bonne journée !", "usedBy": ["PS:d0917-ecole:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0917-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore. Quelle image vient en premier ?", "usedBy": ["PS:d0917-ecole:retry_audio"] }
+    ]
+  }
+}

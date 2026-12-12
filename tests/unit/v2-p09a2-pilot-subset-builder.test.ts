@@ -145,6 +145,16 @@ describe("freeze and gate binding", () => {
     expect((await refusal(buildPilotRelease(opts(fx, { freezeSums: partial })))).code).toBe("freeze_mismatch");
   });
 
+  it("2.6 (TD-86): --min-audio-policy refuses a gate of a lower policy, accepts an equal or higher one", async () => {
+    const pol = String((JSON.parse(readFileSync(fx.gate, "utf8")) as { policy?: unknown }).policy);
+    const m = /^teka-audio-acceptance\/(\d+)\.(\d+)\./.exec(pol)!;
+    const [maj, min] = [Number(m[1]), Number(m[2])];
+    expect((await refusal(buildPilotRelease(opts(fx, { minAudioPolicy: `${maj}.${min + 1}` })))).code).toBe("audio_policy_below_floor");
+    expect((await refusal(buildPilotRelease(opts(fx, { minAudioPolicy: `${maj + 1}.0` })))).code).toBe("audio_policy_below_floor");
+    expect((await refusal(buildPilotRelease(opts(fx, { minAudioPolicy: "2.6.0" })))).code).toBe("usage");
+    expect((await buildPilotRelease(opts(fx, { minAudioPolicy: `${maj}.${min}` }))).editions).toBe(2);
+  });
+
   it("refuses a gate ref the base media root binds to other bytes", async () => {
     const ref = writePilotFixture(work).slots.get("2026-09-01-PS")!.audio[0]!.ref;
     const f = writePilotFixture(work, { baseOverride: { [ref]: "FICTIF other bytes" } });

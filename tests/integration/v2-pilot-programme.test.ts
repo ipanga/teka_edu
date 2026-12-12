@@ -14,6 +14,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { sql } from "drizzle-orm";
 import pg from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import * as hhChildrenRoute from "@/app/api/v1/households/[householdId]/children/route";
@@ -21,14 +22,16 @@ import * as householdsRoute from "@/app/api/v1/households/route";
 import * as enrollmentRoute from "@/app/api/v2/foundation/children/[childId]/enrollment/route";
 import * as pilotRoute from "@/app/api/v2/pilot/children/[childId]/route";
 import * as mediaRoute from "@/app/api/v2/pilot/media/[sha256]/route";
+import type * as Domains from "@/components/v2/pilot-library/domains";
 import type { LibraryView } from "@/components/v2/pilot-library/types";
 import type { Actor } from "@/server/actor/actor";
+import type { ContextTx } from "@/server/db/context";
 import { resetEnvCacheForTests } from "@/server/config/env";
 import { json } from "@/server/http/problem";
 import { withActor } from "@/server/http/route";
 import { learningAbort } from "@/server/learning/http";
 import { pilotEntry } from "@/server/v2/pilot/family";
-import { pilotCalendarView, pilotLibraryView, pilotProgressView } from "@/server/v2/pilot/library";
+import { pilotCalendarView, pilotChildViewWithRevision, pilotLibraryView, pilotProgressView } from "@/server/v2/pilot/library";
 import { PILOT_AUDIO_TEXT_FIELD, PILOT_MEDIA_RELEASE_ELIGIBILITY, PILOT_MEDIA_RELEASE_ROOT_ENV, PILOT_MEDIA_RELEASE_SCHEMA } from "@/server/v2/pilot/media";
 import { weekdaysBetween } from "@/server/v2/release/programme";
 import { civilDateInTimeZone } from "@/shared/contracts/v2/calendar";
@@ -36,6 +39,7 @@ import { mediaRefKey } from "@/shared/contracts/v2/media";
 import { pilotLesson, pilotMediaUses, type PilotLesson } from "@/shared/contracts/v2/pilot";
 import { PILOT_FIXTURE_CALENDAR_PROFILE_ID, pilotChildViewWire, pilotOpenResultWire, pilotTransitionOutcomeWire } from "@/shared/contracts/v2/pilot-transport";
 import { MIGRATIONS_FOLDER, runMigrations } from "../../scripts/db/migrate-lib";
+import { pilotProgramme, type ProgrammeCommand } from "../../scripts/db/production/programme-lib";
 import { sealDatabasePurpose } from "../../scripts/operator/seal-purpose-lib";
 import { createHarness, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
 import { resetRateLimits, verifiedAdult } from "./helpers/flows";
@@ -50,6 +54,26 @@ let mediaDir: string;
 type Adult = { cookie: string; actor: Actor };
 type Home = { a: Adult; hid: string };
 type Snap = { key: string; revision: number; sequence: number; activityIndex: number; stage: string };
+
+/**
+ * P10B review MINOR-3 (bc73cb1a): a switch that makes libraryDomainOf throw. It is called only by the library's edition
+ * scope (src/server/v2/pilot/library.ts eligibleEditions), so inside the revision suggestion's savepoint on an empty
+ * day; off (pass-through) for every other case.
+ */
+const inject = vi.hoisted(() => ({ domainThrows: false, domainCalls: 0 }));
+vi.mock("@/components/v2/pilot-library/domains", async (importOriginal) => {
+  const m = await importOriginal<typeof Domains>();
+  return {
+    ...m,
+    libraryDomainOf: (...a: Parameters<typeof m.libraryDomainOf>) => {
+      if (inject.domainThrows) {
+        inject.domainCalls++;
+        throw new Error("FICTIF injected failure inside the revision suggestion");
+      }
+      return m.libraryDomainOf(...a);
+    },
+  };
+});
 
 const YEAR = "2026-2027";
 const RELEASE = "fx-v2-programme-release";
@@ -126,6 +150,8 @@ function lesson(bump = 0): PilotLesson {
   return pilotLesson.parse(pin(raw.lesson));
 }
 const LESSON = lesson();
+/** TEKA-V2-P10A: the same lesson under an MS objective, so MS editions are listed by the (grade-checked) library. */
+const LESSON_MS = pilotLesson.parse(JSON.parse(JSON.stringify(LESSON).replaceAll('"LAN.VOC.PS.01"', '"LAN.VOC.MS.01"')));
 const PLAY = LESSON.activities.map((a) => {
   if (a.kind !== "listen_and_choose") throw new Error("fixture expects listen_and_choose");
   return [a.key, a.params.correctKey] as const;
@@ -197,7 +223,7 @@ async function draft(key: string, date: string, slot: number, grade: "PS" | "MS"
          from teka_v2.calendar_profile_version v, teka_v2.objective_version o
         where v.profile_id = $11 and v.version_no = 1 and o.objective_id = $12
        returning id::text as id`,
-      [key, versionNo, grade, YEAR, date, slot, RELEASE, JSON.stringify(LESSON), LESSON.activities.length, randomUUID(), PILOT_FIXTURE_CALENDAR_PROFILE_ID, OBJECTIVE[grade]],
+      [key, versionNo, grade, YEAR, date, slot, RELEASE, JSON.stringify(grade === "MS" ? LESSON_MS : LESSON), LESSON.activities.length, randomUUID(), PILOT_FIXTURE_CALENDAR_PROFILE_ID, OBJECTIVE[grade]],
     ),
   );
   return r.rows[0]!.id;
@@ -390,36 +416,61 @@ describe("migration 0032: the table, its grants and the default (no programme)",
       await app.end();
     }
     await expect(setProgramme(TODAY, "2026-09-11", "2026-09-01")).rejects.toMatchObject({ constraint: "pilot_programme_window_check" });
-    await expect(setProgramme(TODAY, "2026-09-01", "2026-12-01")).rejects.toMatchObject({ constraint: "pilot_programme_window_check" });
+    // TEKA-V2-P10A (0033): up to one school year (366 days); 2026-09-01 … 2027-07-02 is accepted, 367 days are not.
+    await expect(setProgramme(TODAY, "2026-09-01", "2027-09-03")).rejects.toMatchObject({ constraint: "pilot_programme_window_check" });
+    await setProgramme(TODAY, "2026-09-01", "2027-07-02");
+    await clearProgramme();
     await expect(operator("insert into teka_v2_release.pilot_programme (id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference) values (2, '2026-09-01', '2026-09-11', '2026-12-01', 'x', 'y')")).rejects.toMatchObject({
       constraint: "pilot_programme_singleton",
     });
   });
 
-  it("re-running the 0032 SQL is a no-op (idempotent); the down script removes exactly 0032 and migrate re-applies it", async () => {
-    const sqlText = readFileSync(path.join(MIGRATIONS_FOLDER, "0032_v2_pilot_programme.sql"), "utf8");
-    await setProgramme(TODAY);
-    await asMigrator(async (c) => {
-      for (const stmt of sqlText.split("--> statement-breakpoint")) await c.query(stmt);
-    });
-    expect((await operator("select count(*)::int as n from teka_v2_release.pilot_programme")).rows[0]).toEqual({ n: 1 });
-    // The down script refuses while a programme row exists (it never discards an operator decision silently).
-    const down = readFileSync(path.join(process.cwd(), "docs/v2-phase09a/rollback-0032.sql"), "utf8");
-    const runDown = async () => {
+  it("re-running the 0032 and 0033 SQL is a no-op (idempotent); the down scripts remove exactly 0033 then 0032 and migrate re-applies both", async () => {
+    const runFile = (file: string) =>
+      asMigrator(async (c) => {
+        for (const stmt of readFileSync(path.join(MIGRATIONS_FOLDER, file), "utf8").split("--> statement-breakpoint")) await c.query(stmt);
+      });
+    const runScript = async (file: string) => {
       const c = new pg.Client({ connectionString: t.migratorUrl });
       await c.connect();
       try {
-        await c.query(down);
+        await c.query(readFileSync(path.join(process.cwd(), file), "utf8"));
       } finally {
         await c.end();
       }
     };
-    await expect(runDown()).rejects.toThrow(/programme row exists/);
+    const rule = async () =>
+      String(
+        (
+          await asMigrator((c) =>
+            c.query<{ d: string }>("select pg_catalog.pg_get_constraintdef(oid) as d from pg_catalog.pg_constraint where conname = 'pilot_programme_window_check' and conrelid = 'teka_v2_release.pilot_programme'::regclass"),
+          )
+        ).rows[0]?.d ?? "",
+      );
+    // 0033 on a database holding a programme row: the row is kept; re-running it (and 0032) changes nothing.
+    await setProgramme(TODAY, FIRST, "2027-07-02");
+    await runFile("0032_v2_pilot_programme.sql");
+    await runFile("0033_v2_programme_school_year.sql");
+    expect(await rule()).toBe("CHECK (((first_lesson_date <= last_lesson_date) AND ((last_lesson_date - first_lesson_date) <= 366)))");
+    expect((await operator("select first_lesson_date::text as f, last_lesson_date::text as l from teka_v2_release.pilot_programme")).rows).toEqual([{ f: FIRST, l: "2027-07-02" }]);
+    // The 0033 down script never cuts a recorded window: a window longer than 62 days is refused, nothing changed.
+    await expect(runScript("docs/v2-phase10a/rollback-0033.sql")).rejects.toThrow(/longer than 62 days/);
+    expect(await rule()).toMatch(/<= 366/);
+    await setProgramme(TODAY); // a window the 0032 rule accepts
+    await runScript("docs/v2-phase10a/rollback-0033.sql");
+    expect(await rule()).toBe("CHECK (((first_lesson_date <= last_lesson_date) AND ((last_lesson_date - first_lesson_date) <= 62)))");
+    expect((await operator("select count(*)::int as n from teka_v2_release.pilot_programme")).rows[0]).toEqual({ n: 1 });
+    // At 0032 (the production state before 10-A) a window beyond 62 days is refused by the database rule.
+    await expect(setProgramme(TODAY, FIRST, "2027-01-29")).rejects.toMatchObject({ constraint: "pilot_programme_window_check" });
+    await expect(runScript("docs/v2-phase10a/rollback-0033.sql")).rejects.toThrow(/not exactly at migration 0033/);
+    // The 0032 down script refuses while a programme row exists (it never discards an operator decision silently).
+    await expect(runScript("docs/v2-phase09a/rollback-0032.sql")).rejects.toThrow(/programme row exists/);
     await clearProgramme();
-    await runDown();
+    await runScript("docs/v2-phase09a/rollback-0032.sql");
     expect((await operator("select pg_catalog.to_regclass('teka_v2_release.pilot_programme') is null as gone")).rows[0]).toEqual({ gone: true });
-    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 1, total: 33 });
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 2, total: 34 });
     expect((await operator("select count(*)::int as n from teka_v2_release.pilot_programme")).rows[0]).toEqual({ n: 0 });
+    expect(await rule()).toMatch(/<= 366/);
   });
 });
 
@@ -708,5 +759,288 @@ describe("programme: no servable lesson date is CLOSED, never the real calendar 
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+/* ------------------------------------------------------------------ TEKA-V2-P10A: school-year window, monthly publication */
+
+describe("10-A: a school-year window follows the monthly publications (docs/v2-phase10a/PROGRAMME-EXTENSION.md)", () => {
+  const YEAR_END = "2027-07-02";
+  const operatorCommand = async (cmd: ProgrammeCommand) => {
+    const c = new pg.Client({ connectionString: t.migratorUrl });
+    await c.connect();
+    try {
+      return await pilotProgramme(c, cmd);
+    } finally {
+      await c.end();
+    }
+  };
+  const sept = (d: number) => `2026-09-${String(d).padStart(2, "0")}`;
+  /**
+   * TD-88 oracle, independent of programme-lib: the grades of the open enrollments of admitted households, every calendar
+   * day in (from, to] (this fixture calendar has every day eligible and no holiday), minus the visible editions.
+   */
+  const missingOracle = async (from: string, to: string): Promise<string[]> => {
+    const grades = (await fixtureExec(t, `select distinct e.grade_code as g from teka_v2.child_grade_enrollment e
+        join teka_v2_release.pilot_household h on h.household_id = e.household_id and h.revoked_at is null where e.closed_at is null`)).rows.map((r) => (r as { g: string }).g);
+    const shown = new Set((await fixtureExec(t, "select grade_code || ':' || assignment_date::text as k from teka_v2_pilot.visible_edition")).rows.map((r) => (r as { k: string }).k));
+    const out: string[] = [];
+    for (let d = shift(from, 1); d <= to; d = shift(d, 1)) for (const g of ["PS", "MS", "GS"]) if (grades.includes(g) && !shown.has(`${g}:${d}`)) out.push(`${g}:${d}`);
+    return out;
+  };
+
+  it("extend while the pilot runs, then publish 12-30 September: days already reached keep their lesson, history and replay are kept, a gap is an empty day", async () => {
+    // The MS route holds the first window (1-11 September), as production holds the 24 pilot lessons.
+    const ms = new Map<string, string>([[FIRST, msSept01]]);
+    for (const d of WINDOW.slice(1)) ms.set(d, await approvedAndPublished(`fx-p10-ms-${d}`, d, 1, "MS"));
+    const f = await admitted("v2p.p10a", "MS");
+    await operator("update teka_v2_release.pilot_household set invited_at = timestamptz '2026-09-01 00:00+01' where household_id = $1", [f.hid]);
+
+    // Pilot day 13 on the 09-A window (11 dates on this every-day calendar): clamped to the last date, as in production after day 9.
+    await setProgramme(startFor(13));
+    let v = await view(f.a, f.cid);
+    expect(v.date).toMatchObject({ day: LAST, source: "programme", programme: { pilotDay: 11, pilotDays: 11, lastLessonDate: LAST } });
+    expect(v.plans.map((p) => p.lessonVersionId)).toEqual([ms.get(LAST)]);
+    await playAll(f.a, f.cid, ms.get(LAST)!);
+    const [done] = await attempts(f.cid);
+    expect(done).toMatchObject({ edition_id: ms.get(LAST), state: "completed" });
+
+    // The operator extends the window WHILE the switches are on. Extend never goes beyond what every ENROLLED route has
+    // published (MS: 11 September here) except the exact (grade, date) pairs listed with --allow-missing (TD-88).
+    const extCmd: ProgrammeCommand = { action: "extend", execute: true, lastLessonDate: sept(30), recordedBy: "FICTIF opérateur", reference: "FICTIF paquet septembre" };
+    expect(await operatorCommand(extCmd).catch((e: { code?: string }) => e.code)).toBe("programme_unpublished");
+    const allowMissing = await missingOracle(LAST, sept(30));
+    expect(allowMissing).toContain(`MS:${sept(12)}`);
+    const ext = await operatorCommand({ ...extCmd, allowMissing });
+    expect(ext).toMatchObject({
+      status: "extended",
+      switchesOn: 2,
+      publishedThrough: LAST,
+      coverage: { from: LAST, to: sept(30), missing: allowMissing },
+      previous: { last_lesson_date: LAST },
+      programme: { first_lesson_date: FIRST, last_lesson_date: sept(30), starts_on: startFor(13) },
+    });
+
+    // Nothing published after 11 September on this route yet: the same day, the same lesson, the same « jour N sur M ».
+    v = await view(f.a, f.cid);
+    expect(v.date).toMatchObject({ day: LAST, programme: { pilotDay: 11, pilotDays: 11, lastLessonDate: sept(30) } });
+    expect(v.plans.map((p) => p.lessonVersionId)).toEqual([ms.get(LAST)]);
+    expect((await library(f.a, f.cid)).entries.map((e) => e.lessonVersionId)).toEqual(WINDOW.map((d) => ms.get(d)));
+
+    // Replay of the completed lesson: a NEW run; the original completed run is never written again.
+    const replay = await api.post(f.a, f.cid, { type: "open", lessonVersionId: ms.get(LAST)!, replay: true, replayFromKey: done!.id });
+    expect(replay.status).toBe(201);
+    const afterReplay = await attempts(f.cid);
+    expect(afterReplay).toHaveLength(2);
+    expect(afterReplay.find((a) => a.id === done!.id)).toEqual(done);
+
+    // The next monthly package: 12-30 September, without 13 September (an excluded lesson). No release, no re-record.
+    for (let d = 12; d <= 30; d++) if (d !== 13) ms.set(sept(d), await approvedAndPublished(`fx-p10-ms-${sept(d)}`, sept(d), 1, "MS"));
+    v = await view(f.a, f.cid);
+    // Pilot day 13 now has a date of its own: 13 September, which has no lesson on this route (an empty day, as for
+    // MS 2 September in production); the library keeps every earlier day.
+    expect(v).toMatchObject({ enabled: true, date: { day: sept(13), programme: { pilotDay: 13, pilotDays: 30 } } });
+    expect(v.plans).toEqual([]);
+    const libraryAt13 = await library(f.a, f.cid);
+    expect(libraryAt13.entries.map((e) => e.lessonVersionId)).toEqual([...WINDOW, sept(12)].map((d) => ms.get(d)));
+    // TEKA-V2-P10B (owner decision 2026-12-12): the empty day names the most recent EARLIER library lesson as a revision
+    // (12 September); it is one of the library's entries, it is not a plan, and reading it records nothing.
+    const attemptsAt13 = await attempts(f.cid);
+    expect(v.revision).toEqual({ lessonVersionId: ms.get(sept(12)), date: sept(12), titleFr: LESSON_MS.titleFr });
+    expect(libraryAt13.entries.some((e) => e.lessonVersionId === v.revision?.lessonVersionId)).toBe(true);
+    // An approved but UNPUBLISHED edition (a slot-2 lesson on 12 September) is never the suggestion: only the visible
+    // pointer counts.
+    const hidden = await draft("fx-p10-ms-0912-hidden", sept(12), 2, "MS");
+    await approve(hidden);
+    expect((await view(f.a, f.cid)).revision?.lessonVersionId).toBe(ms.get(sept(12)));
+    // The suggestion cannot be opened as a run (it is not the day's plan): 404, nothing written.
+    expect((await api.post(f.a, f.cid, { type: "open", lessonVersionId: ms.get(sept(12))! })).status).toBe(404);
+    expect(await attempts(f.cid)).toEqual(attemptsAt13);
+    // History: the completed run stays readable by its lesson version and counted in progress.
+    const hist = await view(f.a, f.cid, ms.get(LAST));
+    expect(hist.session?.lessonVersionId).toBe(ms.get(LAST));
+    expect((await progress(f.a, f.cid)).lessons.find((l) => l.lessonVersionId === ms.get(LAST))?.status).toBe("completed");
+
+    // The next weekday: day 14 = 14 September, offered and playable; the 11 September runs are untouched.
+    await setProgramme(startFor(14), FIRST, YEAR_END);
+    v = await view(f.a, f.cid);
+    expect(v.date).toMatchObject({ day: sept(14), programme: { pilotDay: 14, pilotDays: 30 } });
+    expect(v.plans.map((p) => p.lessonVersionId)).toEqual([ms.get(sept(14))]);
+    expect(v.revision).toBeUndefined(); // a day with a plan has no revision suggestion
+    await playAll(f.a, f.cid, ms.get(sept(14))!);
+    const final = await attempts(f.cid);
+    expect(final.find((a) => a.id === done!.id)).toEqual(done);
+    expect(final.filter((a) => a.edition_id === ms.get(sept(14))).map((a) => a.state)).toEqual(["completed"]);
+    // Later September dates are never offered before their day; media follow the same day (no grant for a later date).
+    expect((await api.post(f.a, f.cid, { type: "open", lessonVersionId: ms.get(sept(15))! })).status).toBe(404);
+
+    // Another household (PS, invited today) is not affected by this household's day: its own day 1 on its own route.
+    const other = await admitted("v2p.p10a.other");
+    expect((await view(other.a, other.cid)).date).toMatchObject({ day: FIRST, programme: { pilotDay: 1 } });
+    expect((await view(f.a, f.cid)).date.day).toBe(sept(14));
+  });
+
+  it("extend refuses without a row and never shortens; a pilot day beyond every published date stays on the last one (not an empty day)", async () => {
+    expect((await operatorCommand({ action: "extend", execute: true, lastLessonDate: YEAR_END, recordedBy: "x", reference: "y" }).catch((e: { code?: string }) => e.code))).toBe("programme_absent");
+    await setProgramme(startFor(3), FIRST, "2026-09-30");
+    expect((await operatorCommand({ action: "extend", execute: true, lastLessonDate: "2026-09-20", recordedBy: "x", reference: "y" }).catch((e: { code?: string }) => e.code))).toBe("programme_shorten");
+    expect((await operatorCommand({ action: "extend", execute: true, lastLessonDate: "2026-09-30", recordedBy: "x", reference: "y" }).catch((e: { code?: string }) => e.code))).toBe("programme_unchanged");
+    // An MS household far beyond the published MS dates (pilot day 60): it stays on the last published MS date.
+    const f = await admitted("v2p.p10a.beyond", "MS");
+    // TD-88: the enrolled route is this household's MS route only (every other household is revoked before each case).
+    // Its unpublished October days are refused; listing them is refused too (exceptions: September 2026 only).
+    const allowMissing = await missingOracle("2026-09-30", "2026-10-31");
+    expect(allowMissing.length).toBeGreaterThan(0);
+    expect(allowMissing.every((p) => p.startsWith("MS:"))).toBe(true);
+    const dryCmd: ProgrammeCommand = { action: "extend", execute: false, lastLessonDate: "2026-10-31", recordedBy: "x", reference: "y" };
+    expect(await operatorCommand(dryCmd).catch((e: { code?: string; issues?: string[] }) => `${e.code} ${e.issues?.join(" ")}`)).toMatch(/^programme_unpublished .*enrolled routes 1, grades MS/);
+    expect(await operatorCommand({ ...dryCmd, allowMissing }).catch((e: { code?: string }) => e.code)).toBe("usage");
+    await operator("update teka_v2_release.pilot_household set invited_at = timestamptz '2026-09-01 00:00+01' where household_id = $1", [f.hid]);
+    await setProgramme(startFor(60), FIRST, YEAR_END);
+    const v = await view(f.a, f.cid);
+    expect(v.date).toMatchObject({ day: "2026-09-30", programme: { pilotDay: 30, pilotDays: 30 } });
+    expect(v.plans).toHaveLength(1);
+  });
+
+  it("fix check MINOR-2/3: the default extend needs CONTINUOUS publication on every pilot route after the current last date", async () => {
+    // State of the shared fixture here: PS 1-11, 14 September and today; MS 1-12 and 14-30 September (13 excluded).
+    await setProgramme(startFor(3), FIRST, LAST);
+    // TD-88: the guard reads the ENROLLED routes: one admitted PS household and one admitted MS household.
+    await admitted("v2p.p10a.fc.ps");
+    await admitted("v2p.p10a.fc.ms", "MS");
+    const ext = (lastLessonDate: string) => operatorCommand({ action: "extend", execute: true, lastLessonDate, recordedBy: "FICTIF opérateur", reference: "FICTIF paquet" });
+    const refused = (lastLessonDate: string) => ext(lastLessonDate).catch((e: { code?: string; issues?: string[] }) => `${e.code} ${e.issues?.join(" ")}`);
+    // PS lacks 12 September: the shorter route wins, although MS is published through 30 September.
+    expect(await refused(sept(12))).toMatch(/^programme_unpublished 1 unpublished lesson day\(s\)[^:]*: PS:2026-09-12 /);
+    await approvedAndPublished("fx-p10-ps-0912", sept(12), 1);
+    // D equal to the last continuously published date of every route: accepted (publishedThrough = earliest latest date).
+    expect(await ext(sept(12))).toMatchObject({ status: "extended", previous: { last_lesson_date: LAST }, proposed: { last_lesson_date: sept(12) }, programme: { last_lesson_date: sept(12) } });
+    // One day later: 13 September is missing on both routes: refused.
+    expect(await refused(sept(13))).toMatch(/^programme_unpublished 2 unpublished lesson day\(s\)[^:]*: PS:2026-09-13,MS:2026-09-13 /);
+    // A hole in the middle is refused even when a later date is published on every route (September and "November"
+    // published, "October" missing): MS 30 September exists, PS 14 September exists, the dates between do not.
+    await approvedAndPublished("fx-p10-ps-0913", sept(13), 1);
+    expect(await refused(sept(14))).toMatch(/^programme_unpublished 1 unpublished lesson day\(s\)[^:]*: MS:2026-09-13 /); // MS 13 still missing
+    expect(await refused(sept(30))).toMatch(/^programme_unpublished \d+ unpublished lesson day\(s\)[^:]*: [A-Z:0-9,-]*MS:2026-09-13/);
+    expect((await operator("select last_lesson_date::text as l from teka_v2_release.pilot_programme")).rows[0]).toEqual({ l: sept(12) });
+  });
+});
+
+/* ------------------------------------------------------------------ P10B review MINOR-3 (bc73cb1a): the revision suggestion fails alone */
+
+describe("P10B MINOR-3: a failure inside the empty-day revision suggestion leaves the plain empty day (savepoint)", () => {
+  /** An MS household on an empty day of its route (a September date with no visible MS edition, after 1 September). */
+  async function emptyDay(label: string) {
+    const free = (await operator(
+      `select d::date::text as d from generate_series(date '2026-09-02', date '2026-09-30', interval '1 day') d
+        where not exists (select 1 from teka_v2_pilot.visible_edition v where v.grade_code = 'MS' and v.assignment_date = d::date)
+        order by 1 limit 1`,
+    )).rows[0] as { d: string } | undefined;
+    expect(free, "the fixture has an MS date without a lesson in September").toBeDefined();
+    const day = free!.d;
+    // A later MS date must be published, otherwise the pilot day is clamped to the route's last published date (not an
+    // empty day); true after the 10-A case above, created here when this describe runs alone.
+    const later = (await operator("select 1 from teka_v2_pilot.visible_edition where grade_code = 'MS' and assignment_date > $1::date", [day])).rowCount;
+    if (!later) await approvedAndPublished(`fx-p10b-ms-${shift(day, 1)}`, shift(day, 1), 1, "MS");
+    const earlier = (await operator("select e.id::text as id, v.assignment_date::text as d from teka_v2_pilot.visible_edition v join teka_v2_pilot.lesson_edition e on e.id = v.edition_id where v.grade_code = 'MS' and v.assignment_date < $1::date order by v.assignment_date desc, v.slot limit 1", [day])).rows[0] as { id: string; d: string };
+    const f = await admitted(label, "MS");
+    await operator("update teka_v2_release.pilot_household set invited_at = timestamptz '2026-09-01 00:00+01' where household_id = $1", [f.hid]);
+    // This fixture calendar has every day eligible: pilot day N is the N-th day of September.
+    await setProgramme(startFor(Number(day.slice(8, 10))), FIRST, sept30);
+    return { f, day, earlier };
+  }
+  const sept30 = "2026-09-30";
+  const attemptRows = async (cid: string) =>
+    (await operator("select id::text as id, md5(row_to_json(a)::text) as row from teka_v2_pilot.lesson_attempt a where child_id = $1 order by id", [cid])).rows as { id: string; row: string }[];
+
+  it("GET: an error thrown inside the suggestion answers 200 with the plain empty day; the next GET suggests again", async () => {
+    const { f, day, earlier } = await emptyDay("v2p.p10b.sp.get");
+    const before = await attemptRows(f.cid);
+    const ok = await view(f.a, f.cid);
+    expect(ok).toMatchObject({ enabled: true, plans: [], date: { day }, revision: { lessonVersionId: earlier.id, date: earlier.d } });
+    inject.domainCalls = 0;
+    inject.domainThrows = true;
+    let failing: Response;
+    try {
+      failing = await api.view(f.a, f.cid);
+    } finally {
+      inject.domainThrows = false;
+    }
+    expect(inject.domainCalls).toBeGreaterThan(0); // the injected failure really ran inside the suggestion
+    expect(failing.status).toBe(200);
+    const plain = pilotChildViewWire.parse(await body(failing));
+    expect(plain).toMatchObject({ enabled: true, plans: [], date: { day } });
+    expect(plain.revision).toBeUndefined();
+    const { revision: _suggested, ...plainOfOk } = ok;
+    expect(plain).toEqual(plainOfOk);
+    expect(await view(f.a, f.cid)).toEqual(ok);
+    expect(await attemptRows(f.cid)).toEqual(before);
+  });
+
+  it("a real SQL error (statement timeout) inside the savepoint: plain empty day; the request transaction stays usable and commits", async () => {
+    const { f, day, earlier } = await emptyDay("v2p.p10b.sp.sql");
+    const before = await attemptRows(f.cid);
+    const seen: { sqlstate?: string; spCalls: number } = { spCalls: 0 };
+    const r = await withActor(
+      req("GET", "/test-only/read", { cookie: f.a.cookie }),
+      async (actor, ctx) => {
+        const timeoutBefore = ((await ctx.tx.execute<{ statement_timeout: string }>(sql`show statement_timeout`)).rows[0] as { statement_timeout: string }).statement_timeout;
+        // The request transaction, except that the suggestion's savepoint runs its first statement under a 20 ms
+        // statement_timeout after a 1 s sleep: a real PostgreSQL error (57014) inside the savepoint.
+        const wrapped = new Proxy(ctx.tx, {
+          get(target, key) {
+            if (key === "transaction") {
+              return (fn: (sp: ContextTx) => Promise<unknown>) =>
+                target.transaction(async (sp) => {
+                  seen.spCalls++;
+                  let fired = false;
+                  const failingSp = new Proxy(sp, {
+                    get(s, k) {
+                      if (k === "execute")
+                        return async (q: Parameters<typeof s.execute>[0]) => {
+                          if (!fired) {
+                            fired = true;
+                            await s.execute(sql`set local statement_timeout = '20ms'`);
+                            try {
+                              await s.execute(sql`select pg_sleep(1)`);
+                            } catch (e) {
+                              const c = e as { code?: string; cause?: { code?: string } };
+                              seen.sqlstate = c.code ?? c.cause?.code;
+                              throw e;
+                            }
+                          }
+                          return s.execute(q);
+                        };
+                      const v = Reflect.get(s, k) as unknown;
+                      return typeof v === "function" ? (v as (...a: unknown[]) => unknown).bind(s) : v;
+                    },
+                  });
+                  return fn(failingSp as unknown as ContextTx);
+                });
+            }
+            const v = Reflect.get(target, key) as unknown;
+            return typeof v === "function" ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+          },
+        });
+        const plain = await pilotChildViewWithRevision(wrapped, actor, f.cid, null);
+        // The same request transaction afterwards: usable, the savepoint's SET LOCAL rolled back, a second suggestion works.
+        const timeoutAfter = ((await ctx.tx.execute<{ statement_timeout: string }>(sql`show statement_timeout`)).rows[0] as { statement_timeout: string }).statement_timeout;
+        const one = ((await ctx.tx.execute<{ one: number }>(sql`select 1 as one`)).rows[0] as { one: number }).one;
+        const again = await pilotChildViewWithRevision(ctx.tx, actor, f.cid, null);
+        return json(200, { plain, again, timeoutBefore, timeoutAfter, one }, { requestId: ctx.requestId });
+      },
+      { abort: learningAbort },
+    );
+    expect(r.status).toBe(200);
+    const out = await body<{ plain: Record<string, unknown>; again: Record<string, unknown>; timeoutBefore: string; timeoutAfter: string; one: number }>(r);
+    expect(seen).toEqual({ sqlstate: "57014", spCalls: 1 });
+    expect(out.plain).toMatchObject({ enabled: true, plans: [], date: { day } });
+    expect(out.plain.revision).toBeUndefined();
+    expect(out.again).toMatchObject({ enabled: true, plans: [], date: { day }, revision: { lessonVersionId: earlier.id, date: earlier.d } });
+    expect(out.timeoutAfter).toBe(out.timeoutBefore);
+    expect(out.one).toBe(1);
+    // The request committed (withActor answered 200 after its commit) and nothing was recorded.
+    expect(await attemptRows(f.cid)).toEqual(before);
+    expect(await view(f.a, f.cid)).toMatchObject({ revision: { lessonVersionId: earlier.id } });
   });
 });

@@ -1,0 +1,119 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9016",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Répète avec Oka",
+      "parentSummaryFr": "Avec vous, votre enfant écoute puis redit de petites phrases comme « Le chat dort ». Dites la phrase entière, laissez-lui le temps et acceptez sa façon de la redire. Rien n’est enregistré.",
+      "objectiveIds": ["LAN.SYN.PS.02"],
+      "activities": [
+        {
+          "key": "d0914-dort",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.PS.02",
+          "introFr": "Regarde comment on fait. J’écoute : « Le chat est assis. » Puis je redis : « Le chat est assis. » Un grand va jouer avec toi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-CAT", "version": 1 },
+          "promptFr": "Écoute le grand, puis redis la petite phrase.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A1-PROMPT", "version": 1 },
+          "helpFr": "Regarde l’image. Écoute toute la phrase encore. Tu peux la dire doucement.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A1-HELP", "version": 3 },
+          "positiveFr": "Vous avez dit des phrases ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A1-POS", "version": 1 },
+          "retryFr": "Vous pouvez redire les phrases ensemble quand vous voulez.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A1-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "chat-dort", "labelFr": "Le chat dort.", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS", "version": 1 } },
+              { "key": "oka-dort", "labelFr": "Oka dort.", "illustration": { "mediaId": "MED2-P04-ART-SLEEP", "version": 1 } }
+            ],
+            "adultPromptFr": "Montrez l’image, dites la phrase entière : « Le chat dort. » Attendez que l’enfant la redise à sa façon. Puis faites de même avec « Oka dort. »"
+          }
+        },
+        {
+          "key": "d0914-enfant",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.PS.02",
+          "introFr": "De nouvelles images arrivent. On regarde, on écoute, puis on redit toute la phrase.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-CAT", "version": 1 },
+          "promptFr": "Répète ce que fait l’enfant sur l’image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A2-PROMPT", "version": 1 },
+          "helpFr": "Écoute le grand encore une fois. Tu peux aussi mimer en parlant.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A2-HELP", "version": 4 },
+          "positiveFr": "Vous avez raconté ce que fait l’enfant.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A2-POS", "version": 1 },
+          "retryFr": "Le grand peut redire les phrases avec toi.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A2-RETRY", "version": 7 },
+          "params": {
+            "steps": [
+              { "key": "court", "labelFr": "L’enfant court.", "illustration": { "mediaId": "MED2-P04-ART-RUN", "version": 1 } },
+              { "key": "assis", "labelFr": "L’enfant est assis.", "illustration": { "mediaId": "MED2-P04-ART-SIT", "version": 1 } }
+            ],
+            "adultPromptFr": "Dites chaque phrase entière en montrant l’image, puis laissez le temps. Si l’enfant dit une partie, redites simplement la phrase entière, sans insister."
+          }
+        },
+        {
+          "key": "d0914-ecoute",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.PS.02",
+          "introFr": "Pour finir, deux phrases : une sur le chat, une sur l’eau.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-CAT", "version": 1 },
+          "promptFr": "Écoute et redis chaque phrase avec le grand.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A3-PROMPT", "version": 4 },
+          "helpFr": "Regarde l’image. Le grand dit la phrase, puis c’est ton tour si tu veux.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A3-HELP", "version": 1 },
+          "positiveFr": "C’est fini. Si vous voulez, écoutez maintenant un chat, puis l’eau qui coule.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A3-POS", "version": 1 },
+          "retryFr": "Vous pouvez reprendre les deux phrases tranquillement.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0914-A3-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "eau", "labelFr": "L’eau coule.", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-WATER", "version": 1 } },
+              { "key": "chat-dort", "labelFr": "Le chat dort.", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS", "version": 1 } }
+            ],
+            "adultPromptFr": "Faites redire les phrases entières. Ensuite, si l’occasion se présente, écoutez ensemble un chat ou de l’eau qui coule, sans découper les mots."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-PILOT-ART-CAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chat assis.", "contentDetail": "One whole sitting cat, friendly, seen from the side or front. Also the intro picture of MS tri-3 (« le chat est un animal »), a round where no cat is on screen.", "usedBy": ["PS:d0914-dort:intro_illustration", "PS:d0914-enfant:intro_illustration", "PS:d0914-ecoute:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chat dort.", "contentDetail": "The same cat as MED2-PILOT-ART-CAT, curled up asleep, eyes closed, alone.", "usedBy": ["PS:d0914-dort:item:chat-dort", "PS:d0914-ecoute:item:chat-dort"] },
+      { "mediaId": "MED2-P04-ART-SLEEP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka dort. La lune brille.", "contentDetail": "Oka sleeps while the moon shines.", "usedBy": ["PS:d0914-dort:item:oka-dort"] },
+      { "mediaId": "MED2-P04-ART-RUN", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant court.", "contentDetail": "One child running.", "usedBy": ["PS:d0914-enfant:item:court"] },
+      { "mediaId": "MED2-P04-ART-SIT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant est assis sur un tabouret.", "contentDetail": "The same child as in RUN, sitting on a stool.", "usedBy": ["PS:d0914-enfant:item:assis"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-WATER", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "De l’eau coule.", "contentDetail": "A simple stream of water pouring from a jug into a basin, no person or animal.", "usedBy": ["PS:d0914-ecoute:item:eau"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment on fait. J’écoute : « Le chat est assis. » Puis je redis : « Le chat est assis. » Un grand va jouer avec toi.", "usedBy": ["PS:d0914-dort:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute le grand, puis redis la petite phrase.", "usedBy": ["PS:d0914-dort:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A1-HELP", "version": 3, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde l’image. Écoute toute la phrase encore. Tu peux la dire doucement.", "usedBy": ["PS:d0914-dort:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous avez dit des phrases ensemble.", "usedBy": ["PS:d0914-dort:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous pouvez redire les phrases ensemble quand vous voulez.", "usedBy": ["PS:d0914-dort:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "De nouvelles images arrivent. On regarde, on écoute, puis on redit toute la phrase.", "usedBy": ["PS:d0914-enfant:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Répète ce que fait l’enfant sur l’image.", "usedBy": ["PS:d0914-enfant:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A2-HELP", "version": 4, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute le grand encore une fois. Tu peux aussi mimer en parlant.", "usedBy": ["PS:d0914-enfant:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous avez raconté ce que fait l’enfant.", "usedBy": ["PS:d0914-enfant:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A2-RETRY", "version": 7, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le grand peut redire les phrases avec toi.", "usedBy": ["PS:d0914-enfant:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pour finir, deux phrases : une sur le chat, une sur l’eau.", "usedBy": ["PS:d0914-ecoute:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A3-PROMPT", "version": 4, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute et redis chaque phrase avec le grand.", "usedBy": ["PS:d0914-ecoute:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde l’image. Le grand dit la phrase, puis c’est ton tour si tu veux.", "usedBy": ["PS:d0914-ecoute:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "C’est fini. Si vous voulez, écoutez maintenant un chat, puis l’eau qui coule.", "usedBy": ["PS:d0914-ecoute:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0914-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous pouvez reprendre les deux phrases tranquillement.", "usedBy": ["PS:d0914-ecoute:retry_audio"] }
+    ]
+  }
+}

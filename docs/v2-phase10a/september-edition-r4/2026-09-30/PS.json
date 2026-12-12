@@ -1,0 +1,123 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9028",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Un, deux, trois au jardin",
+      "parentSummaryFr": "Votre enfant écoute « une », « deux » ou « trois » fleurs et choisit le groupe qui correspond. À la maison, demandez-lui de vous donner une, deux ou trois petites choses, sans le presser.",
+      "objectiveIds": ["MAT.CARD.PS.01"],
+      "activities": [
+        {
+          "key": "d0930-une",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Je cherche deux mangues. Je montre une mangue, et encore une. Voilà deux mangues.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A1-INTRO", "version": 3 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1 },
+          "promptFr": "Au jardin, touche le groupe avec une fleur.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A1-PROMPT", "version": 1 },
+          "helpFr": "Une, c’est une seule. Regarde chaque groupe : où y a-t-il une fleur toute seule ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, voilà une fleur.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A1-POS", "version": 1 },
+          "retryFr": "Regarde encore. Nous cherchons une seule fleur.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A1-RETRY", "version": 3 },
+          "params": {
+            "choices": [
+              { "key": "premier", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-LINE", "version": 1 } },
+              { "key": "deuxieme", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-1", "version": 1 } },
+              { "key": "troisieme", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-LINE", "version": 1 } }
+            ],
+            "correctKey": "deuxieme"
+          }
+        },
+        {
+          "key": "d0930-trois",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Souviens-toi des mangues : on les montre une par une. Voilà deux mangues. Maintenant, écoute bien pour les fleurs.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1 },
+          "promptFr": "Montre le groupe avec trois fleurs.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A2-PROMPT", "version": 1 },
+          "helpFr": "Avec ton doigt, montre les fleurs une par une : une, deux, trois.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : une, deux, trois fleurs.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A2-POS", "version": 1 },
+          "retryFr": "Essaie encore. Montre chaque fleur, une seule fois.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A2-RETRY", "version": 3 },
+          "params": {
+            "choices": [
+              { "key": "premier", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-1", "version": 1 } },
+              { "key": "deuxieme", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-LINE", "version": 1 } },
+              { "key": "troisieme", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-TRIANGLE", "version": 1 } }
+            ],
+            "correctKey": "troisieme"
+          }
+        },
+        {
+          "key": "d0930-deux",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde : voici une mangue, une seule. Au jardin, les fleurs ont changé de place. Écoute combien il en faut.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-1", "version": 1 },
+          "promptFr": "Où y a-t-il deux fleurs ? Touche ce groupe.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A3-PROMPT", "version": 1 },
+          "helpFr": "Deux, c’est une fleur et encore une fleur. Regarde chaque groupe.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, une fleur et encore une : deux fleurs.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A3-POS", "version": 1 },
+          "retryFr": "Regardons encore. Une fleur, et encore une.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0930-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "premier", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-DIAGONAL", "version": 1 } },
+              { "key": "deuxieme", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-1", "version": 1 } },
+              { "key": "troisieme", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-LINE", "version": 1 } }
+            ],
+            "correctKey": "premier"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-MANGO-1", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Des mangues.", "contentDetail": "Exactly 1 whole mango, no other fruit.", "usedBy": ["PS:d0930-deux:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Des mangues.", "contentDetail": "Exactly 2 whole separate mangoes.", "usedBy": ["PS:d0930-une:intro_illustration", "PS:d0930-trois:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-1", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Des fleurs.", "contentDetail": "NEW. Exactly 1 flower sprite, centred. Sprite shared by all B5-PS-FLOWERS pictures: one pink-petal flower head as in MED2-PILOT-ART-FLOWER, no leaf or stem. Same canvas size and same sprite size in every B5-PS-FLOWERS picture. Plain background: no other flower, petal, leaf, grass or garden detail, no numerals.", "usedBy": ["PS:d0930-une:choice:deuxieme", "PS:d0930-trois:choice:premier", "PS:d0930-deux:choice:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-LINE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Des fleurs.", "contentDetail": "NEW. Exactly 2 copies of the B5-PS-FLOWERS-1 sprite, same size, side by side in a horizontal line, clearly apart. Same canvas, plain background, nothing else.", "usedBy": ["PS:d0930-une:choice:troisieme", "PS:d0930-trois:choice:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-DIAGONAL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Des fleurs.", "contentDetail": "NEW. Exactly 2 copies of the B5-PS-FLOWERS-1 sprite, same size, one upper left and one lower right, clearly apart. Same canvas, plain background, nothing else.", "usedBy": ["PS:d0930-deux:choice:premier"] },
+      { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-LINE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Des fleurs.", "contentDetail": "NEW. Exactly 3 copies of the B5-PS-FLOWERS-1 sprite, same size, in a horizontal line, clearly apart. Same canvas, plain background, nothing else.", "usedBy": ["PS:d0930-une:choice:premier", "PS:d0930-deux:choice:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-TRIANGLE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Des fleurs.", "contentDetail": "NEW. Exactly 3 copies of the B5-PS-FLOWERS-1 sprite, same size, one above and two below in a wide triangle, clearly apart. Same canvas, plain background, nothing else.", "usedBy": ["PS:d0930-trois:choice:troisieme"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A1-INTRO", "version": 3, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. Je cherche deux mangues. Je montre une mangue, et encore une. Voilà deux mangues.", "usedBy": ["PS:d0930-une:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Au jardin, touche le groupe avec une fleur.", "usedBy": ["PS:d0930-une:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Une, c’est une seule. Regarde chaque groupe : où y a-t-il une fleur toute seule ?", "usedBy": ["PS:d0930-une:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, voilà une fleur.", "usedBy": ["PS:d0930-une:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A1-RETRY", "version": 3, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore. Nous cherchons une seule fleur.", "usedBy": ["PS:d0930-une:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Souviens-toi des mangues : on les montre une par une. Voilà deux mangues. Maintenant, écoute bien pour les fleurs.", "usedBy": ["PS:d0930-trois:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre le groupe avec trois fleurs.", "usedBy": ["PS:d0930-trois:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Avec ton doigt, montre les fleurs une par une : une, deux, trois.", "usedBy": ["PS:d0930-trois:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui : une, deux, trois fleurs.", "usedBy": ["PS:d0930-trois:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A2-RETRY", "version": 3, "kind": "audio", "grades": ["PS"], "transcriptFr": "Essaie encore. Montre chaque fleur, une seule fois.", "usedBy": ["PS:d0930-trois:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde : voici une mangue, une seule. Au jardin, les fleurs ont changé de place. Écoute combien il en faut.", "usedBy": ["PS:d0930-deux:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Où y a-t-il deux fleurs ? Touche ce groupe.", "usedBy": ["PS:d0930-deux:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Deux, c’est une fleur et encore une fleur. Regarde chaque groupe.", "usedBy": ["PS:d0930-deux:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, une fleur et encore une : deux fleurs.", "usedBy": ["PS:d0930-deux:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0930-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regardons encore. Une fleur, et encore une.", "usedBy": ["PS:d0930-deux:retry_audio"] }
+    ]
+  }
+}

@@ -345,8 +345,15 @@ export const pilotChildViewWire = z
     enrollmentOffer: pilotEnrollmentOfferWire.nullable(),
     plans: z.array(pilotPlanWire).max(PILOT_MAX_PLANS),
     session: pilotSessionWire.nullable(),
+    /**
+     * TEKA-V2-P10B (owner decision 2026-12-12, empty day): when the day has no plan, the most recent EARLIER lesson of the
+     * child's route that the library lists (visible, published, approved, valid), offered as a revision. It is played in
+     * the library only, which records nothing; it never becomes a plan and is never counted as done. Absent / null: none.
+     */
+    revision: z.object({ lessonVersionId, date: isoCivilDate, titleFr: z.string().min(1).max(120) }).nullable().optional(),
   })
-  .refine((v) => !v.access.canEnroll || v.access.canWrite, { message: "enroll_without_write" });
+  .refine((v) => !v.access.canEnroll || v.access.canWrite, { message: "enroll_without_write" })
+  .refine((v) => !v.revision || (v.enabled && v.plans.length === 0 && v.revision.date < v.date.day), { message: "revision_with_plans" });
 export type PilotChildViewWire = z.output<typeof pilotChildViewWire>;
 
 export const pilotOpenResultWire = z.object({ session: pilotSessionWire.refine((s) => s.snapshot !== null, { message: "open_without_snapshot" }) });

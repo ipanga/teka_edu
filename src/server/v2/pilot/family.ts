@@ -70,7 +70,7 @@ import { v2CatalogReadable } from "../application/lookup";
 import { calendarDayOn, expandCalendar, isVacationLearningDay } from "../planning/calendar";
 import { canUseV2Foundations, canUseV2Release } from "../feature";
 import { pilotClock, type PilotClock } from "../release/clock";
-import { programmeLessonDate, programmeWindowDates } from "../release/programme";
+import { programmeLessonDate, programmeWindowDates, routeProgramme, type PilotProgrammeDay } from "../release/programme";
 import { loadPilotMediaIndex, PilotMediaError, releaseManifestsByEdition, resolvePilotMedia, type PilotMediaIndex } from "./media";
 import { calendarConfig, type CalendarConfig } from "@/shared/contracts/v2/calendar";
 import { PILOT_RESULTS, pilotLesson, type PilotLesson } from "@/shared/contracts/v2/pilot";
@@ -376,13 +376,17 @@ async function fixtureOffer(tx: ContextTx): Promise<PilotEnrollmentOfferWire | n
  * of the household's pilot day in the programme window (../release/programme; the enrollment start date does not apply).
  * Otherwise the clock's day, when the route's published calendar makes it an eligible day on or after the start date.
  */
-function pilotDayFor(route: Route, clock: PilotClock | null): string | null {
-  if (clock?.mode === "canonical" && clock.programme) return programmeLessonDate(expandCalendar(route.config), clock.programme);
+async function pilotDayFor(tx: ContextTx, route: Route, clock: PilotClock | null): Promise<{ day: string | null; programme: PilotProgrammeDay | null }> {
+  if (clock?.mode === "canonical" && clock.programme) {
+    // TEKA-V2-P10A: narrowed to this route's last published date (../release/programme routeProgramme), as media.ts.
+    const programme = await routeProgramme(tx, route, clock.programme);
+    return { day: programmeLessonDate(expandCalendar(route.config), programme), programme };
+  }
   const day = clock?.day ?? null;
-  if (day === null) return null;
-  if (route.startDate !== null && day < route.startDate) return null;
+  if (day === null) return { day: null, programme: null };
+  if (route.startDate !== null && day < route.startDate) return { day: null, programme: null };
   const d = calendarDayOn(expandCalendar(route.config), day);
-  return d && d.eligible ? day : null;
+  return { day: d && d.eligible ? day : null, programme: null };
 }
 
 /* ------------------------------------------------------------------ stored rows */
@@ -773,10 +777,12 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
   const placement = await placementOf(tx, scope, f.enrollment ? { level: f.enrollment.level, academicYearId: f.enrollment.academicYearId } : null, canEnroll);
 
   const route = placement.route;
-  const day = route ? pilotDayFor(route, clock) : null;
+  const routed = route ? await pilotDayFor(tx, route, clock) : null;
+  const day = routed?.day ?? null;
   // Programme (TEKA-V2-P09A): the wire date is the route's lesson date, so the library, calendar and progress views (which
   // read view.date) apply the same day; the pilot day and window are reported for the parent's « jour N sur M ».
-  const programme = clock?.mode === "canonical" ? clock.programme : null;
+  // TEKA-V2-P10A: the route's programme (window narrowed to its last published date), so M counts published days only.
+  const programme = clock?.mode === "canonical" && clock.programme ? (routed?.programme ?? clock.programme) : null;
   if (programme && route && !day) {
     // Review 11 m1/m3/m5: a programme with no servable lesson date for this route (not started yet, empty window, window
     // entirely after today) is CLOSED, never the real calendar: nothing to play, read in the library or record.
@@ -843,7 +849,7 @@ async function writeScope(tx: ContextTx, actor: Identity, cid: string, fresh = f
   const scope: Scope = { householdId: f.householdId, childId: cid };
   const placement = await placementOf(tx, scope, null, false);
   if (!placement.route) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_required" }]);
-  const day = pilotDayFor(placement.route, clock);
+  const { day } = await pilotDayFor(tx, placement.route, clock);
   if (!day) deny(404, "not_found", [{ field: "lessonVersionId", code: "lesson_not_offered" }]);
   return { ...scope, route: placement.route, day, userId: actor.userId };
 }

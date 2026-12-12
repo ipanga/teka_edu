@@ -2,7 +2,18 @@
 """Cross-cluster FENCED recovery lab (local Docker only, two disposable OFFLINE PostgreSQL 17.11 clusters).
 
   python3 -I integration_recovery_docker.py --work <scratch dir> --node-modules <dir with drizzle-orm, pg, esbuild>
-      [--rollback-0031 --tree-0030 <reviewed 0030 migrations dir>]
+      [--rollback-0031 --tree-0030 <reviewed 0030 migrations dir>] [--preflight absent|base|base_v2]
+      [--programme-last YYYY-MM-DD]
+
+TD-91 (Phase 10-A): --programme-last sets the pilot_programme row's last_lesson_date (default 2026-09-11, first lesson
+2026-09-01). A window over 62 days is accepted only from 0033_v2_programme_school_year (366-day rule).
+
+TD-85 (Phase 10-A): --preflight (default base_v2 on a V2 tree, as production since 2026-12-12 07:38Z) gives the source the
+teka_preflight role exactly as production got it: deploy/ovh/db/provision-teka-preflight-role.sql (AUTH-ROLE, a LOGIN
+role with a password) and, for base_v2, the FIRST-RELEASE-PROCEDURE §9a grants (AUTH-GRANT) read from that document.
+The target then gets deploy/ovh/db/provision-teka-recovery-preflight-role.sql; the lab proves the restored role is
+NOLOGIN without a password, reads exactly what the source role read and nothing private, writes nothing, and that
+the broker refuses a target whose role differs from the bundle's requirement.
 
 V2 (Phase 08.2, R61): on a tree with 0024-0031 the source also holds FICTIONAL V2 learner rows (scripts/v2/
 phase05c-rehearsal/v2-learner-seed.sql, superuser + replica mode, as the R10 upgrade rig) and every V2 switch ON; the
@@ -35,6 +46,22 @@ REHEARSAL = os.path.join(BK, "teka_restore_rehearsal.py")
 FIXTURE = os.path.join(HERE, "fixtures", "recovery_source_data.sql")
 V2_SEED = os.path.join(REPO, "scripts", "v2", "phase05c-rehearsal", "v2-learner-seed.sql")
 ROLLBACK_0031 = os.path.join(REPO, "docs", "v2-phase07d1", "player", "rollback-0031.sql")
+PREFLIGHT_PROD = os.path.join(REPO, "deploy", "ovh", "db", "provision-teka-preflight-role.sql")
+PREFLIGHT_TARGET = os.path.join(REPO, "deploy", "ovh", "db", "provision-teka-recovery-preflight-role.sql")
+FIRST_RELEASE = os.path.join(REPO, "docs", "v2-phase09a", "FIRST-RELEASE-PROCEDURE.md")
+# Every relation of the data schemas -> the privileges a role holds on it (has_*_privilege; the same text on S and T).
+PRIV_MAP = ("SELECT coalesce(string_agg(n.nspname || '.' || c.relname || ':' || concat_ws(',', "
+            "CASE WHEN has_table_privilege('%(r)s', c.oid, 'SELECT') THEN 'select' END, "
+            "CASE WHEN has_any_column_privilege('%(r)s', c.oid, 'SELECT') THEN 'colselect' END, "
+            "CASE WHEN has_table_privilege('%(r)s', c.oid, 'INSERT') THEN 'insert' END, CASE WHEN has_table_privilege('%(r)s', c.oid, 'UPDATE') THEN 'update' END, "
+            "CASE WHEN has_table_privilege('%(r)s', c.oid, 'DELETE') THEN 'delete' END, CASE WHEN has_table_privilege('%(r)s', c.oid, 'TRUNCATE') THEN 'truncate' END, "
+            "CASE WHEN has_table_privilege('%(r)s', c.oid, 'REFERENCES') THEN 'references' END, CASE WHEN has_table_privilege('%(r)s', c.oid, 'TRIGGER') THEN 'trigger' END, "
+            "CASE WHEN has_table_privilege('%(r)s', c.oid, 'MAINTAIN') THEN 'maintain' END, "
+            "CASE WHEN has_any_column_privilege('%(r)s', c.oid, 'INSERT, UPDATE, REFERENCES') THEN 'colwrite' END), ';' ORDER BY n.nspname || '.' || c.relname COLLATE \"C\") "
+            "FILTER (WHERE has_table_privilege('%(r)s', c.oid, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, MAINTAIN') "
+            "OR has_any_column_privilege('%(r)s', c.oid, 'SELECT, INSERT, UPDATE, REFERENCES')), '') "
+            "FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname IN ('public', 'drizzle', 'teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release') "
+            "AND c.relkind IN ('r', 'p', 'v', 'm', 'f', 'S')")
 V2_SWITCHES = ("SELECT (SELECT published_read OR staff_draft_read OR family_enrollment_write FROM teka_v2.runtime_toggle)::text || '|' || "
                "(SELECT staff_editorial OR family_read OR family_progress FROM teka_v2_pilot.runtime_toggle)::text || '|' || "
                "(SELECT family_read OR family_progress FROM teka_v2_release.runtime_toggle)::text")
@@ -119,6 +146,11 @@ def main(argv):
     chain = broker.migration_chain(tree)
     v2 = len(chain) > 24
     has_programme = False  # set at the source build when the tree has 0032 (pilot_programme)
+    preflight = argv[argv.index("--preflight") + 1] if "--preflight" in argv else ("base_v2" if v2 else "base")
+    assert preflight in ("absent", "base", "base_v2") and (v2 or preflight != "base_v2"), "--preflight absent|base|base_v2 (base_v2 needs a V2 tree)"
+    print("TD-85 preflight variant: %s" % preflight, flush=True)
+    programme_last = argv[argv.index("--programme-last") + 1] if "--programme-last" in argv else "2026-09-11"
+    assert len(programme_last) == 10 and programme_last[4] == programme_last[7] == "-" and programme_last.replace("-", "").isdigit(), "--programme-last YYYY-MM-DD"
     bundle_tree = os.path.abspath(argv[argv.index("--tree-0030") + 1]) if rollback_0031 else tree
     if rollback_0031:
         c30 = broker.migration_chain(bundle_tree)
@@ -205,10 +237,17 @@ def main(argv):
             # Phase 09-A / 0032 (APP stream): when the tree has the pilot programme, the source also holds its singleton row.
             has_programme = S.q("teka_production", "SELECT to_regclass('teka_v2_release.pilot_programme') IS NOT NULL") == "t"
             if has_programme:
-                check("source V2: a pilot_programme row (0032) at the source",
+                check("source V2: a pilot_programme row (0032) at the source, window 2026-09-01 .. %s" % programme_last,
                       S.q("teka_production", "BEGIN; SET LOCAL session_replication_role = replica; INSERT INTO teka_v2_release.pilot_programme "
-                          "(id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference) VALUES (1, '2026-09-01', '2026-09-11', "
-                          "'2026-12-14', 'lab', 'fictional lab row'); COMMIT;") == "")
+                          "(id, first_lesson_date, last_lesson_date, starts_on, recorded_by, reference) VALUES (1, '2026-09-01', '%s', "
+                          "'2026-12-14', 'lab', 'fictional lab row'); COMMIT;" % programme_last) == "")
+                print("pilot_programme window days: %s" % S.q("teka_production", "SELECT last_lesson_date - first_lesson_date FROM teka_v2_release.pilot_programme"), flush=True)
+            check("source V2: an approved, visible edition (edition_approval row bound to the edition's content SHA-256)",
+                  S.q("teka_production", "BEGIN; SET LOCAL session_replication_role = replica; INSERT INTO teka_v2_release.edition_approval "
+                      "(edition_id, content_sha256, media_manifest_sha256, approved_by, approval_reference) SELECT e.id, e.content_sha256, '%s', "
+                      "'lab owner (fictional)', 'fictional lab approval' FROM teka_v2_pilot.lesson_edition e JOIN teka_v2_pilot.visible_edition v "
+                      "ON v.edition_id = e.id WHERE e.id = 'a8000000-0000-4000-8000-000000000003'; COMMIT;" % secrets.token_hex(32)) == ""
+                  and S.q("teka_production", "SELECT count(*) FROM teka_v2_release.edition_approval") == "1")
             check("source V2: attempts and events present",
                   S.q("teka_production", "SELECT (SELECT count(*) FROM teka_v2_pilot.lesson_attempt) || '|' || (SELECT count(*) FROM teka_v2_pilot.attempt_event) "
                       "|| '|' || (SELECT count(*) FROM teka_v2_release.pilot_household)") == "2|5|2")
@@ -217,6 +256,25 @@ def main(argv):
             check("source: rollback-0031.sql applied as teka_migrator (journal ends at 0030, attempt_not_assessed gone)",
                   r.returncode == 0 and S.q("teka_production", "SELECT count(*) || '|' || max(created_at) FROM drizzle.__drizzle_migrations") == "31|%d" % c30[-1][2]
                   and S.q("teka_production", "SELECT to_regclass('teka_v2_pilot.attempt_not_assessed') IS NULL") == "t", r.stderr.decode()[-200:])
+        if preflight != "absent":
+            # TD-85: exactly the production sequence. AUTH-ROLE (2026-12-11): the reviewed file as the superuser, then a
+            # password (\password in production); AUTH-GRANT (2026-12-12, after 0032): the §9a statements of the procedure.
+            r = sh(S.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=open(PREFLIGHT_PROD, "rb").read())
+            check("source TD-85: teka_preflight provisioned with the PRODUCTION file (AUTH-ROLE), password set, LOGIN, read-only default",
+                  r.returncode == 0 and S.q("teka_production", "ALTER ROLE teka_preflight PASSWORD '%s'" % secrets.token_hex(16)) == ""
+                  and S.q("teka_production", "SELECT rolcanlogin::text || '|' || (rolpassword IS NOT NULL)::text FROM pg_authid WHERE rolname = 'teka_preflight'") == "true|true"
+                  and "default_transaction_read_only=on" in S.q("teka_production", "SELECT array_to_string(setconfig, ',') FROM pg_db_role_setting WHERE setrole = 'teka_preflight'::regrole"),
+                  r.stderr.decode()[-200:])
+            if preflight == "base_v2":
+                sec = open(FIRST_RELEASE).read().split("## 9a.", 1)[1].split("\n## ", 1)[0]
+                grants = [l for l in sec.splitlines() if l.startswith("GRANT ")]
+                verification = sec.split("-- verification (expect eight t):", 1)[1].split("```", 1)[0]
+                check("source TD-85: FIRST-RELEASE-PROCEDURE §9a grants (AUTH-GRANT) applied as in production; its verification = 8 x t",
+                      len(grants) == 3 and S.q("teka_production", "\n".join(grants)) == "" and S.q("teka_production", verification) == "|".join(["t"] * 8))
+            src_priv = S.q("teka_production", PRIV_MAP % {"r": "teka_preflight"})
+            check("source TD-85: teka_preflight reads reference / switch / programme tables only (no write)",
+                  src_priv and not src_priv.startswith("ERROR") and all(x.split(":")[1] in ("select", "select,colselect", "colselect") for x in src_priv.split(";")),
+                  src_priv[:200])
         s_sysid = S.sysid()
         TIMINGS["source_build_seconds"] = round(time.monotonic() - t0, 1)
 
@@ -354,6 +412,9 @@ def main(argv):
         check("bundle: reference from the exact migrations == source catalog; archive inventory exact; quarantine content == S1", rc == 0, ref or out[-300:])
         if rc != 0:
             raise SystemExit("bundle failed")
+        bout = json.loads(out.splitlines()[0])
+        check("TD-85 bundle: the reference overlay that equals the source catalog is '%s' (printed with the target requirement)" % preflight,
+              bout.get("preflight_overlay") == preflight and bout.get("preflight_role") == ("absent" if preflight == "absent" else "present"), bout)
         bdoc = json.load(open(os.path.join(bundle, "bundle.json")))
         check("reference catalog (python drizzle-equivalent) == source catalog (REAL drizzle migrator)",
               bdoc["reference"]["catalog_digest"] == json.load(open(t_dump))["catalog_digest"])
@@ -408,6 +469,38 @@ def main(argv):
             return T.q("teka_production", "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname NOT IN ('pg_catalog','information_schema','pg_toast') AND n.nspname !~ '^pg_(toast_)?temp_'") == "0"
 
         nonce = prep["nonce"]
+        check("TD-85 prepare-target reports the target's teka_preflight state (none provisioned yet)", prep.get("preflight_role") == "absent", prep)
+
+        def target_role_file():
+            return sh(T.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=open(PREFLIGHT_TARGET, "rb").read()).returncode
+        a, s = authorize(nonce, name="auth-td85.json")
+        if preflight != "absent":
+            rc, out, ref = adopt(a, s)
+            check("TD-85: the bundle requires teka_preflight, the target has none -> refused before consuming, target empty",
+                  rc == 3 and ref == "target_preflight_role_differs_from_bundle" and consumed() == 0 and target_empty(), ref)
+            check("TD-85: target role provisioned with provision-teka-recovery-preflight-role.sql (superuser, before adoption)", target_role_file() == 0)
+            check("TD-85: the target file refuses a second run (no realignment)", target_role_file() != 0)
+            for label, bad, undo in (("LOGIN", "ALTER ROLE teka_preflight LOGIN", "ALTER ROLE teka_preflight NOLOGIN"),
+                                     ("a password", "ALTER ROLE teka_preflight PASSWORD 'lab-not-a-secret'", "ALTER ROLE teka_preflight PASSWORD NULL"),
+                                     ("BYPASSRLS", "ALTER ROLE teka_preflight BYPASSRLS", "ALTER ROLE teka_preflight NOBYPASSRLS"),
+                                     ("read-only default off", "ALTER ROLE teka_preflight IN DATABASE teka_production SET default_transaction_read_only = off",
+                                      "ALTER ROLE teka_preflight IN DATABASE teka_production SET default_transaction_read_only = on"),
+                                     ("a membership in teka_editor", "GRANT teka_editor TO teka_preflight", "REVOKE teka_editor FROM teka_preflight"),
+                                     ("TEMPORARY on the database", "GRANT TEMPORARY ON DATABASE teka_production TO teka_preflight",
+                                      "REVOKE TEMPORARY ON DATABASE teka_production FROM teka_preflight")):
+                T.q("teka_production", bad)
+                rc, out, ref = adopt(a, s)
+                T.q("teka_production", undo)
+                check("TD-85: a target teka_preflight with %s -> refused (target_not_preparable), nothing consumed" % label,
+                      rc == 3 and ref == "target_not_preparable" and consumed() == 0 and target_empty(), ref)
+        else:
+            check("TD-85 (absent): target role provisioned although the bundle needs none", target_role_file() == 0)
+            rc, out, ref = adopt(a, s)
+            check("TD-85 (absent): a target teka_preflight the bundle does not require -> refused before consuming",
+                  rc == 3 and ref == "target_preflight_role_differs_from_bundle" and consumed() == 0 and target_empty(), ref)
+            check("TD-85 (absent): role removed again", T.q("teka_production", "REVOKE CONNECT ON DATABASE teka_production FROM teka_preflight; "
+                                                        "ALTER ROLE teka_preflight IN DATABASE teka_production RESET ALL; REVOKE pg_read_all_stats FROM teka_preflight; "
+                                                        "DROP ROLE teka_preflight;") == "")
         a, s = authorize(nonce, key=wrong_key)
         rc, out, ref = adopt(a, s)
         check("T4 wrong signing key refused, nothing consumed", rc == 3 and ref == "signature_invalid" and consumed() == 0, ref)
@@ -490,6 +583,8 @@ def main(argv):
 
         # ------------------------------------------------------------------ happy path (with source-file replacement)
         rc, prep, ref = prepare()
+        check("TD-85 prepare-target (happy path) reports preflight_role %s" % ("absent" if preflight == "absent" else "reviewed"),
+              prep.get("preflight_role") == ("absent" if preflight == "absent" else "reviewed"), prep)
         auth_ok, sig_ok = authorize(prep["nonce"], name="auth-ok.json")
         replaced = {}
 
@@ -580,6 +675,62 @@ def main(argv):
               q("SELECT has_schema_privilege('teka_authz','public','CREATE') OR has_schema_privilege('teka_editor','public','CREATE') OR has_schema_privilege('teka_app','public','CREATE')") == "f")
         check("unrelated sister database unchanged", T.q("sister_sentinel", "SELECT md5(string_agg(s::text, ',')) FROM sentinel s") == sister0)
         check("teka_app cannot log in before the owner opens HBA (no-op start)", sh(T.psql_argv(user="teka_app") + ["-c", "SELECT 1"]).returncode != 0)
+        # ------------------------------------------------------------------ TD-85: the restored teka_preflight
+        if preflight == "absent":
+            check("TD-85 (absent): no teka_preflight on the target", q("SELECT count(*) FROM pg_roles WHERE rolname = 'teka_preflight'") == "0")
+        else:
+            check("TD-85: restored role NOLOGIN, no password verifier (the source had one), not superuser / BYPASSRLS / CREATEDB / CREATEROLE / REPLICATION",
+                  q("SELECT concat_ws('|', rolcanlogin, rolsuper, rolbypassrls, rolcreatedb, rolcreaterole, rolreplication, rolpassword IS NULL, rolconnlimit) "
+                    "FROM pg_authid WHERE rolname = 'teka_preflight'") == "f|f|f|f|f|f|t|2"
+                  and S.q("teka_production", "SELECT (rolpassword IS NOT NULL)::text FROM pg_authid WHERE rolname = 'teka_preflight'") == "true")
+            check("TD-85: restored role is read-only by default, member of pg_read_all_stats only, nobody is a member of it",
+                  q("SELECT array_to_string(setconfig, ',') FROM pg_db_role_setting WHERE setrole = 'teka_preflight'::regrole")
+                  == S.q("teka_production", "SELECT array_to_string(setconfig, ',') FROM pg_db_role_setting WHERE setrole = 'teka_preflight'::regrole")
+                  and "default_transaction_read_only=on" in q("SELECT array_to_string(setconfig, ',') FROM pg_db_role_setting WHERE setrole = 'teka_preflight'::regrole")
+                  and q("SELECT string_agg(roleid::regrole::text, ',') FROM pg_auth_members WHERE member = 'teka_preflight'::regrole") == "pg_read_all_stats"
+                  and q("SELECT count(*) FROM pg_auth_members WHERE roleid = 'teka_preflight'::regrole") == "0")
+            tgt_priv = q(PRIV_MAP % {"r": "teka_preflight"})
+            check("TD-85: restored role holds EXACTLY the source role's relation privileges (every relation of the data schemas)",
+                  tgt_priv == src_priv and tgt_priv != "" and "insert" not in tgt_priv and "colwrite" not in tgt_priv, (tgt_priv[:120], src_priv[:120]))
+            check("TD-85: schema USAGE / CREATE and function EXECUTE equal to the source; CREATE nowhere; no TEMPORARY / CREATE on the database",
+                  q("SELECT string_agg(nspname || ':' || has_schema_privilege('teka_preflight', oid, 'USAGE')::text || has_schema_privilege('teka_preflight', oid, 'CREATE')::text, ',' ORDER BY nspname) FROM pg_namespace WHERE nspname !~ '^pg_'")
+                  == S.q("teka_production", "SELECT string_agg(nspname || ':' || has_schema_privilege('teka_preflight', oid, 'USAGE')::text || has_schema_privilege('teka_preflight', oid, 'CREATE')::text, ',' ORDER BY nspname) FROM pg_namespace WHERE nspname !~ '^pg_'")
+                  and "truetrue" not in q("SELECT string_agg(nspname || ':' || has_schema_privilege('teka_preflight', oid, 'USAGE')::text || has_schema_privilege('teka_preflight', oid, 'CREATE')::text, ',') FROM pg_namespace")
+                  and q("SELECT has_function_privilege('teka_preflight', 'public.teka_database_purpose_class()', 'EXECUTE')") == "t"
+                  and q("SELECT has_database_privilege('teka_preflight', 'teka_production', 'CREATE') OR has_database_privilege('teka_preflight', 'teka_production', 'TEMPORARY')") == "f"
+                  and q("SELECT has_database_privilege('teka_preflight', 'teka_production', 'CONNECT')") == "t")
+            private = ["public.child_profile", "public.household", "public.household_membership", "public.auth_user", "public.auth_account",
+                       "public.auth_session", "public.auth_two_factor", "public.learning_session", "public.activity_event", "public.staff_role_grant",
+                       "public.mail_outbox", "public.audit_event"]
+            if v2:
+                private += ["teka_v2.child_grade_enrollment", "teka_v2_pilot.lesson_attempt", "teka_v2_pilot.attempt_event", "teka_v2_release.pilot_household"]
+            check("TD-85: no access to family, child, learning or auth data (%d private tables: no privilege at all)" % len(private),
+                  q("SELECT count(*) FROM unnest(ARRAY[%s]) t WHERE has_table_privilege('teka_preflight', t::regclass, 'SELECT, INSERT, UPDATE, DELETE') "
+                    "OR has_any_column_privilege('teka_preflight', t::regclass, 'SELECT, INSERT, UPDATE')" % ",".join("'%s'" % t for t in private)) == "0")
+            as_pf = "BEGIN; SET LOCAL ROLE teka_preflight; %s; ROLLBACK;"
+            check("TD-85 behaviour (SET ROLE as the owner): reads a reference table, is denied a child table and any write",
+                  not q(as_pf % "SELECT count(*) FROM public.published_lesson").startswith("ERROR")
+                  and q(as_pf % "SELECT count(*) FROM public.child_profile") == "ERROR 42501"
+                  and q(as_pf % "INSERT INTO public.academic_year SELECT * FROM public.academic_year LIMIT 0") == "ERROR 42501", )
+            if preflight == "base_v2":
+                check("TD-85 V2: reads the switches (all OFF) and the approval digest column only, cannot turn a switch on",
+                      q(as_pf % ("SELECT " + V2_SWITCHES.split("SELECT ", 1)[1])) == "false|false|false"
+                      and not q(as_pf % "SELECT count(media_manifest_sha256) FROM teka_v2_release.edition_approval").startswith("ERROR")
+                      and q(as_pf % "SELECT approved_by FROM teka_v2_release.edition_approval") == "ERROR 42501"
+                      and q(as_pf % "UPDATE teka_v2.runtime_toggle SET published_read = true") == "ERROR 42501"
+                      and q(as_pf % "UPDATE teka_v2_release.runtime_toggle SET family_read = true") == "ERROR 42501")
+            write_hba(hba + "local teka_production teka_preflight trust\n")
+            r = sh(T.psql_argv(user="teka_preflight") + ["-c", "SELECT 1"])
+            write_hba(hba)
+            check("TD-85: even with a trust HBA line, teka_preflight cannot log in (NOLOGIN); HBA closed again",
+                  r.returncode != 0 and b"not permitted to log in" in r.stderr and not app_can_login(), r.stderr.decode()[-120:])
+        if v2:
+            if has_programme:
+                check("V2: the pilot_programme window arrived unchanged (last_lesson_date %s)" % programme_last,
+                      q("SELECT first_lesson_date || '|' || last_lesson_date FROM teka_v2_release.pilot_programme") == "2026-09-01|" + programme_last)
+            check("V2: the approved edition and the pilot programme arrived; switches OFF",
+                  q("SELECT (SELECT count(*) FROM teka_v2_release.edition_approval) || '|' || (SELECT count(*) FROM teka_v2_release.pilot_programme)")
+                  == "1|%s" % ("1" if has_programme else "0") and q(V2_SWITCHES) == "false|false|false")
 
         # ------------------------------------------------------------------ replay (T5)
         rc, out, ref = adopt(auth_ok, sig_ok)
@@ -600,6 +751,21 @@ def main(argv):
         signed = ["--point=" + point, "--point-sig=" + point_sig, "--authorization=" + auth_ok, "--authorization-sig=" + sig_ok, "--bundle=" + bundle]
         rc, out, ref = run_broker(env, "verify", *signed)
         check("verify (standalone): signed S1 + S2 of the committed generation, recomputed live -> PASS", rc == 0 and "RECOVERY_VERIFY=PASS" in out, ref or out[-200:])
+        if preflight != "absent":
+            for label, bad, undo, want in (
+                    ("LOGIN", "ALTER ROLE teka_preflight LOGIN", "ALTER ROLE teka_preflight NOLOGIN", "preflight_role_differs"),
+                    ("a password", "ALTER ROLE teka_preflight PASSWORD 'lab-not-a-secret'", "ALTER ROLE teka_preflight PASSWORD NULL", "preflight_role_differs"),
+                    ("SELECT on child_profile", "GRANT SELECT ON public.child_profile TO teka_preflight", "REVOKE SELECT ON public.child_profile FROM teka_preflight",
+                     "preflight_reach_differs"),
+                    ("UPDATE on a switch table", "GRANT UPDATE ON teka_v2.runtime_toggle TO teka_preflight" if v2 else "GRANT UPDATE ON public.staff_guard TO teka_preflight",
+                     "REVOKE UPDATE ON teka_v2.runtime_toggle FROM teka_preflight" if v2 else "REVOKE UPDATE ON public.staff_guard FROM teka_preflight", "preflight_reach_differs")):
+                T.q("teka_production", bad)
+                rc, out, ref = run_broker(env, "verify", *signed)
+                T.q("teka_production", undo)
+                res = json.loads(out.splitlines()[0]) if out.strip().startswith("{") else {}
+                check("TD-85 verify: a restored teka_preflight with %s -> FAIL (%s)" % (label, want), rc == 3 and want in (res.get("problems") or []), res)
+            rc, out, ref = run_broker(env, "verify", *signed)
+            check("TD-85 verify: PASS again once reverted", rc == 0 and "RECOVERY_VERIFY=PASS" in out, out[-200:])
         rc, out, ref = run_broker(env, "verify", *(signed[:2] + ["--authorization=" + os.path.join(files, "auth-f10.json"),
                                                                "--authorization-sig=" + os.path.join(files, "auth-f10.json.sig")] + signed[4:]))
         check("verify with a ROLLED_BACK generation's authorization refused (old unrelated generation never qualifies)",

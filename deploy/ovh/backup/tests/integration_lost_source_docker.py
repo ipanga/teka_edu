@@ -13,6 +13,11 @@ changes happen AFTER the last snapshot (a password change, a TOTP replacement, a
 a caregiver removal, ordinary data), S is DESTROYED with its custodian private key, and the owner restores from the
 bucket objects alone onto a new cluster T. Prints check names, codes, counts and timings only; never a row, password,
 verifier, key or address.
+
+TD-85 (Phase 10-A): on a V2 tree the source also holds, as production since 2026-12-12, every V2 switch ON and the
+teka_preflight role (deploy/ovh/db/provision-teka-preflight-role.sql + a password + FIRST-RELEASE-PROCEDURE §9a), so
+the 15-minute snapshots carry its ACLs; the new target gets provision-teka-recovery-preflight-role.sql. The lab proves
+the lost-source adoption keeps the role NOLOGIN without a password, with exactly the source role's reach, and V2 off.
 """
 import json
 import os
@@ -32,6 +37,17 @@ BROKER = os.path.join(BK, "teka_db_recovery.py")
 JOB = os.path.join(BK, "teka-db-snapshot-job.sh")
 FIXTURE = os.path.join(HERE, "fixtures", "recovery_source_data.sql")
 SEED_TS = os.path.join(REPO, "tests", "recovery", "recovery_source_seed.ts")
+PREFLIGHT_PROD = os.path.join(REPO, "deploy", "ovh", "db", "provision-teka-preflight-role.sql")
+PREFLIGHT_TARGET = os.path.join(REPO, "deploy", "ovh", "db", "provision-teka-recovery-preflight-role.sql")
+FIRST_RELEASE = os.path.join(REPO, "docs", "v2-phase09a", "FIRST-RELEASE-PROCEDURE.md")
+V2_SWITCHES = ("SELECT (SELECT published_read OR staff_draft_read OR family_enrollment_write FROM teka_v2.runtime_toggle)::text || '|' || "
+               "(SELECT staff_editorial OR family_read OR family_progress FROM teka_v2_pilot.runtime_toggle)::text || '|' || "
+               "(SELECT family_read OR family_progress FROM teka_v2_release.runtime_toggle)::text")
+PF_REACH = ("SELECT coalesce(string_agg(n.nspname || '.' || c.relname || ':' || (has_table_privilege('teka_preflight', c.oid, 'SELECT'))::int::text || "
+            "(has_any_column_privilege('teka_preflight', c.oid, 'SELECT'))::int::text || (has_table_privilege('teka_preflight', c.oid, 'INSERT, UPDATE, DELETE, "
+            "TRUNCATE, REFERENCES, TRIGGER, MAINTAIN'))::int::text || (has_any_column_privilege('teka_preflight', c.oid, 'INSERT, UPDATE, REFERENCES'))::int::text, ';' "
+            "ORDER BY n.nspname || '.' || c.relname COLLATE \"C\"), '') FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
+            "WHERE n.nspname IN ('public', 'drizzle', 'teka_superadmin', 'teka_v2', 'teka_v2_pilot', 'teka_v2_release') AND c.relkind IN ('r', 'p', 'v', 'm', 'f', 'S')")
 WRITER_TS = os.path.join(REPO, "tests", "recovery", "total_loss_writer.ts")
 IMAGE_ID = "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27"
 NODE_IMAGE = "sha256:0e2646ab57e77b7a384a0cb59b6815b182c77e1f9c3ba36bd8435bd9c4e6680e"
@@ -219,6 +235,21 @@ def main(argv):
         rc, out = node("seed.cjs", ["editorial"])
         check("S: production owner_acceptance via the reviewed definers + learning progress",
               rc == 0 and out.get("decision") == "owner_acceptance" and out.get("counts", {}).get("learning_session") == 1, out)
+        v2 = S.q("teka_production", "SELECT to_regnamespace('teka_v2') IS NOT NULL") == "t"
+        if v2:
+            # TD-85: production since 2026-12-12: V2 switches ON, teka_preflight with its AUTH-ROLE and AUTH-GRANT privileges.
+            on = ("BEGIN; SET LOCAL session_replication_role = replica; UPDATE teka_v2.runtime_toggle SET published_read = true, family_enrollment_write = true; "
+                  "UPDATE teka_v2_pilot.runtime_toggle SET family_read = true, family_progress = true; "
+                  "UPDATE teka_v2_release.runtime_toggle SET family_read = true, family_progress = true; COMMIT;")
+            check("S (TD-85): every V2 family switch ON at the source", S.q("teka_production", on) == "" and S.q("teka_production", V2_SWITCHES) == "true|true|true")
+            r = sh(S.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=open(PREFLIGHT_PROD, "rb").read())
+            sec = open(FIRST_RELEASE).read().split("## 9a.", 1)[1].split("\n## ", 1)[0]
+            check("S (TD-85): teka_preflight as in production (AUTH-ROLE file + password, then the §9a grants)",
+                  r.returncode == 0 and S.q("teka_production", "ALTER ROLE teka_preflight PASSWORD '%s'" % secrets.token_hex(16)) == ""
+                  and S.q("teka_production", "\n".join(l for l in sec.splitlines() if l.startswith("GRANT "))) == ""
+                  and S.q("teka_production", sec.split("-- verification (expect eight t):", 1)[1].split("```", 1)[0]) == "|".join(["t"] * 8),
+                  r.stderr.decode()[-200:])
+            src_reach = S.q("teka_production", PF_REACH)
         s_sysid = S.sysid()
         q = lambda sql: S.q("teka_production", sql)  # noqa: E731
         pre = {"p1_hash": q("SELECT password FROM auth_account WHERE user_id = '%s'" % P1),
@@ -403,6 +434,8 @@ def main(argv):
         if rc != 0:
             raise SystemExit("bundle failed")
         check("bundle binds the lost-source plan", json.load(open(os.path.join(bundle, "bundle.json")))["plan_id"] == broker.PLAN_ID_LOST)
+        check("TD-85: build-lost-bundle selected the reference overlay %s" % ("base_v2" if v2 else "absent"),
+              first_json(out).get("preflight_overlay") == ("base_v2" if v2 else "absent"), first_json(out))
         TIMINGS["owner_mac_seconds"] = round(time.monotonic() - t0, 1)
 
         # ------------------------------------------------------------------ new target cluster T
@@ -414,6 +447,9 @@ def main(argv):
         hba = "local all postgres trust\nlocal teka_production teka_migrator trust\n"
         T.write("$PGDATA/pg_hba.conf", hba)
         T.q("postgres", "SELECT pg_reload_conf();")
+        if v2:
+            r = sh(T.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=open(PREFLIGHT_TARGET, "rb").read())
+            check("T (TD-85): teka_preflight provisioned with provision-teka-recovery-preflight-role.sql", r.returncode == 0, r.stderr.decode()[-200:])
         t_sysid = T.sysid()
         check("two distinct clusters (the lost one and the new one)", s_sysid != t_sysid)
         env.update({"TEKA_DBREC_TEST_PSQL_ADMIN": " ".join(T.psql_argv()), "TEKA_DBREC_TEST_PSQL_MIGRATOR": " ".join(T.psql_argv(user="teka_migrator")),
@@ -489,6 +525,17 @@ def main(argv):
         check("T: seal bound to T's own system identifier (not the lost source's)",
               tq("SELECT system_identifier FROM database_purpose") == t_sysid != s_sysid)
         check("unrelated database on T unchanged", T.q("sister_sentinel", "SELECT md5(string_agg(s::text, ',')) FROM sentinel s") == sister0)
+        if v2:
+            check("V2 (TD-85): every switch OFF on T (they were ON at the source)", tq(V2_SWITCHES) == "false|false|false")
+            check("TD-85: teka_preflight on T NOLOGIN, no password verifier (the source had one), no elevated attribute",
+                  tq("SELECT concat_ws('|', rolcanlogin, rolsuper, rolbypassrls, rolcreatedb, rolcreaterole, rolreplication, rolpassword IS NULL) "
+                     "FROM pg_authid WHERE rolname = 'teka_preflight'") == "f|f|f|f|f|f|t")
+            t_reach = tq(PF_REACH)
+            readable = [x.split(":")[0] for x in t_reach.split(";") if x.split(":")[1][:2] != "00"]
+            check("TD-85: teka_preflight's relation privileges on T == on the lost source; no write anywhere; no child / household / auth / learning read",
+                  t_reach == src_reach and len(readable) > 30 and all(x.split(":")[1][2:] == "00" for x in t_reach.split(";"))
+                  and not [r for r in readable if re.search(r"child|household|auth_|learning_session|attempt|enrollment|staff_role|mail|audit", r)],
+                  readable[:5])
 
         # ------------------------------------------------------------------ opening gate
         common = ("--point=" + point, "--point-sig=" + point_sig, "--authorization=" + a, "--authorization-sig=" + a_sig, "--bundle=" + bundle)

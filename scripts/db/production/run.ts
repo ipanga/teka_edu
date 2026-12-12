@@ -21,9 +21,12 @@
  *                                         (dry run by default; --execute needs TEKA_EXPECTED_SYSTEM_IDENTIFIER)
  *   run.ts provision-role --role <r> --reason <text> --operator <label> [--execute]
  *                                         S3: the audited first-role procedure (TTY only; the address is typed masked)
- *   run.ts pilot-programme record --starts-on <date> --recorded-by <label> --reference <text> [--execute]
+ *   run.ts pilot-programme record --starts-on <date> [--last-lesson-date <date>] --recorded-by <label> --reference <text>
+ *                                [--allow-missing GRADE:YYYY-MM-DD[,…]]… [--allow-shrink] [--execute]
+ *   run.ts pilot-programme extend --last-lesson-date <date> --recorded-by <label> --reference <text> [--allow-missing GRADE:YYYY-MM-DD[,…]]… [--execute]
  *   run.ts pilot-programme remove [--execute] | pilot-programme verify
- *                                         Phase 09-A: the pilot programme row (programme-lib.ts; dry run by default)
+ *                                         Phase 09-A: the pilot programme row (programme-lib.ts; dry run by default);
+ *                                         Phase 10-A: extend (later last lesson date only; allowed with switches on)
  * Every operation first proves the target identity (production-db.ts). Parsing and failure output: run-lib.ts.
  */
 import { importCurriculumOnClient } from "../../curriculum/import-lib";

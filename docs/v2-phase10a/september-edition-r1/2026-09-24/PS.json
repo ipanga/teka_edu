@@ -1,0 +1,120 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9024",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-24",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Aide-moi, s’il te plaît",
+      "parentSummaryFr": "Avec vous, votre enfant s’entraîne à demander l’aide d’un adulte : « Aide-moi, s’il te plaît. » Jouez de petites scènes sans danger, laissez-lui le temps et acceptez sa façon de demander. Rien n’est enregistré.",
+      "objectiveIds": ["C1.VIVRE.PS.01"],
+      "activities": [
+        {
+          "key": "d0924-tasse",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Regarde comment on demande. Un enfant veut un crayon. Il regarde l’autre et dit : « Le crayon, s’il te plaît. » Un grand va jouer avec toi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL", "version": 1 },
+          "promptFr": "La tasse est trop haute. Joue la scène avec le grand.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A1-PROMPT", "version": 1 },
+          "helpFr": "Ne grimpe pas. Va vers un grand et dis : « Aide-moi, s’il te plaît. »",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A1-HELP", "version": 5 },
+          "positiveFr": "Vous avez joué à demander de l’aide ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A1-POS", "version": 1 },
+          "retryFr": "Vous pouvez rejouer la scène quand vous voulez.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A1-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "voir", "labelFr": "La tasse est trop haute.", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-CUP-TOO-HIGH", "version": 1 } },
+              { "key": "demander", "labelFr": "Aide-moi, s’il te plaît.", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT", "version": 1 } },
+              { "key": "recevoir", "labelFr": "Merci !", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP", "version": 1 } }
+            ],
+            "adultPromptFr": "Jouez l’adulte : attendez que l’enfant vous demande de l’aide, par des mots ou un geste. Redites « Aide-moi, s’il te plaît », puis donnez la tasse. Ne le laissez pas grimper."
+          }
+        },
+        {
+          "key": "d0924-livre",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Une autre scène. Tu veux un livre, mais tu n’arrives pas à le prendre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A2-INTRO", "version": 3 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL", "version": 1 },
+          "promptFr": "Demande au grand de t’aider.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A2-PROMPT", "version": 1 },
+          "helpFr": "Regarde le grand. Tu peux dire : « Aide-moi, s’il te plaît. »",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A2-HELP", "version": 2 },
+          "positiveFr": "Vous avez joué la scène du livre.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A2-POS", "version": 2 },
+          "retryFr": "Le grand peut dire la phrase avec toi.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A2-RETRY", "version": 2 },
+          "params": {
+            "steps": [
+              { "key": "livre", "labelFr": "Je veux le livre.", "illustration": { "mediaId": "MED2-P04-ART-BOOK", "version": 1 } },
+              { "key": "demander", "labelFr": "Aide-moi, s’il te plaît.", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT", "version": 1 } }
+            ],
+            "adultPromptFr": "Tenez un livre près de vous. Attendez la demande de l’enfant, par des mots ou un geste, puis aidez-le avec le sourire."
+          }
+        },
+        {
+          "key": "d0924-sandales",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Dernière scène. Les sandales sont difficiles à mettre. On peut demander de l’aide.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL", "version": 1 },
+          "promptFr": "Joue à demander de l’aide pour tes sandales.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A3-PROMPT", "version": 1 },
+          "helpFr": "Montre les sandales au grand et demande son aide.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A3-HELP", "version": 5 },
+          "positiveFr": "C’est fini. Quand c’est difficile, tu peux demander à un grand.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A3-POS", "version": 1 },
+          "retryFr": "Vous pouvez reprendre la scène tranquillement.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0924-A3-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "sandales", "labelFr": "Les sandales sont difficiles à mettre.", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SANDALS", "version": 1 } },
+              { "key": "demander", "labelFr": "Aide-moi, s’il te plaît.", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT", "version": 1 } }
+            ],
+            "adultPromptFr": "Laissez l’enfant essayer un peu, puis demander. Acceptez un mot, un geste ou un regard, redites la phrase entière et aidez-le."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant demande un crayon à un autre enfant.", "contentDetail": "Classroom: two children at a table, one politely asking with an open hand, the other holding one pencil. Calm faces.", "usedBy": ["PS:d0924-tasse:intro_illustration", "PS:d0924-livre:intro_illustration", "PS:d0924-sandales:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-CUP-TOO-HIGH", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant regarde une tasse posée trop haut.", "contentDetail": "NEW. One small child standing with both feet on the floor, reaching up toward one plastic cup on a shelf clearly above reach; one adult nearby in the same room. No climbing, no chair, nothing falling.", "usedBy": ["PS:d0924-tasse:item:voir"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant demande de l’aide à un adulte.", "contentDetail": "NEW. The same child and adult as CUP-TOO-HIGH. The child faces the adult, looking up, one open hand extended; the adult bends to listen. No cup, book or other object, so it serves several scenes.", "usedBy": ["PS:d0924-tasse:item:demander", "PS:d0924-livre:item:demander", "PS:d0924-sandales:item:demander"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un adulte donne la tasse à l’enfant.", "contentDetail": "NEW. The same adult, child and cup as CUP-TOO-HIGH. The adult hands the cup down into the child’s two hands; both smile.", "usedBy": ["PS:d0924-tasse:item:recevoir"] },
+      { "mediaId": "MED2-P04-ART-BOOK", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un livre.", "contentDetail": "One closed book, alone, no lettering.", "usedBy": ["PS:d0924-livre:item:livre"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-SANDALS", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Des sandales décorées de ronds.", "contentDetail": "One pair of sandals with clearly visible round motifs, alone.", "usedBy": ["PS:d0924-sandales:item:sandales"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment on demande. Un enfant veut un crayon. Il regarde l’autre et dit : « Le crayon, s’il te plaît. » Un grand va jouer avec toi.", "usedBy": ["PS:d0924-tasse:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "La tasse est trop haute. Joue la scène avec le grand.", "usedBy": ["PS:d0924-tasse:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A1-HELP", "version": 5, "kind": "audio", "grades": ["PS"], "transcriptFr": "Ne grimpe pas. Va vers un grand et dis : « Aide-moi, s’il te plaît. »", "usedBy": ["PS:d0924-tasse:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous avez joué à demander de l’aide ensemble.", "usedBy": ["PS:d0924-tasse:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous pouvez rejouer la scène quand vous voulez.", "usedBy": ["PS:d0924-tasse:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A2-INTRO", "version": 3, "kind": "audio", "grades": ["PS"], "transcriptFr": "Une autre scène. Tu veux un livre, mais tu n’arrives pas à le prendre.", "usedBy": ["PS:d0924-livre:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Demande au grand de t’aider.", "usedBy": ["PS:d0924-livre:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A2-HELP", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde le grand. Tu peux dire : « Aide-moi, s’il te plaît. »", "usedBy": ["PS:d0924-livre:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A2-POS", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous avez joué la scène du livre.", "usedBy": ["PS:d0924-livre:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A2-RETRY", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le grand peut dire la phrase avec toi.", "usedBy": ["PS:d0924-livre:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Dernière scène. Les sandales sont difficiles à mettre. On peut demander de l’aide.", "usedBy": ["PS:d0924-sandales:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Joue à demander de l’aide pour tes sandales.", "usedBy": ["PS:d0924-sandales:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A3-HELP", "version": 5, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre les sandales au grand et demande son aide.", "usedBy": ["PS:d0924-sandales:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "C’est fini. Quand c’est difficile, tu peux demander à un grand.", "usedBy": ["PS:d0924-sandales:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0924-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous pouvez reprendre la scène tranquillement.", "usedBy": ["PS:d0924-sandales:retry_audio"] }
+    ]
+  }
+}

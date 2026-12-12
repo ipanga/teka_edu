@@ -21,6 +21,7 @@ import {
   pilotMediaPath,
   pilotMediaWire,
   pilotAction,
+  pilotChildViewWire,
   pilotPlanWire,
   type FetchLike,
 } from "@/shared/contracts/v2/pilot-transport";
@@ -332,5 +333,18 @@ describe("replay is bound to the completed run it starts from (replayFromKey)", 
     const same = await t.open(LESSON_VERSION, FROM);
     expect(same.ok ? null : same.refusal.kind).toBe("unavailable");
     expect(calls).toBe(1);
+  });
+});
+
+describe("TEKA-V2-P10B: the empty-day revision suggestion on the child view", () => {
+  const revision = { lessonVersionId: LESSON_VERSION, date: "2026-09-02", titleFr: "Une leçon déjà publiée" };
+  it("is accepted only on an enabled view with no plan and an earlier date; absent and null stay valid", () => {
+    expect(pilotChildViewWire.safeParse(view).success).toBe(true);
+    expect(pilotChildViewWire.safeParse({ ...view, revision: null }).success).toBe(true);
+    expect(pilotChildViewWire.parse({ ...view, revision }).revision).toEqual(revision);
+    expect(pilotChildViewWire.safeParse({ ...view, revision: { ...revision, date: "2026-09-03" } }).success).toBe(false);
+    expect(pilotChildViewWire.safeParse({ ...view, enabled: false, revision }).success).toBe(false);
+    expect(pilotChildViewWire.safeParse({ ...view, revision: { ...revision, titleFr: "" } }).success).toBe(false);
+    expect(pilotChildViewWire.safeParse({ ...view, revision: { ...revision, lessonVersionId: "../x" } }).success).toBe(false);
   });
 });

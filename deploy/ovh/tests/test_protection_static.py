@@ -120,7 +120,7 @@ class ScriptProtection(unittest.TestCase):
         self.assertTrue(all(l.split()[1] == "teka_production" for l in hba), hba)
 
     def test_grants_target_teka_roles_only(self):
-        for f in ("db/provision-teka-production.sql", "db/provision-teka-preflight-role.sql"):
+        for f in ("db/provision-teka-production.sql", "db/provision-teka-preflight-role.sql", "db/provision-teka-recovery-preflight-role.sql"):
             sql = "\n".join(l for l in read(f).splitlines() if not l.lstrip().startswith("--"))
             grants = re.findall(r"(?is)\bGRANT\s+(.*?)\s+TO\s+(:\"role\"|\w+)", sql)
             self.assertTrue(grants, f)
@@ -135,6 +135,13 @@ class ScriptProtection(unittest.TestCase):
         for attr in ("NOSUPERUSER", "NOCREATEDB", "NOCREATEROLE", "NOREPLICATION", "NOBYPASSRLS", "CONNECTION LIMIT 2"):
             self.assertIn(attr, role)
         self.assertIn("\\set role teka_preflight", pre)
+        # TD-85: the recovery-target copy of the role is NOLOGIN, carries no password and the same limits.
+        rec = read("db/provision-teka-recovery-preflight-role.sql")
+        role = re.search(r"CREATE ROLE teka_preflight WITH ([^;]*);", rec).group(1)
+        for attr in ("NOLOGIN", "NOSUPERUSER", "NOCREATEDB", "NOCREATEROLE", "NOREPLICATION", "NOBYPASSRLS", "CONNECTION LIMIT 2"):
+            self.assertIn(attr, role)
+        code = "\n".join(l for l in rec.splitlines() if not l.lstrip().startswith("--"))
+        self.assertNotRegex(code, r"(?i)password|\bLOGIN\b(?<!NOLOGIN)")
 
 
 if __name__ == "__main__":

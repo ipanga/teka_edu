@@ -1,0 +1,122 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9021",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "L’histoire du seau dans l’ordre",
+      "parentSummaryFr": "Objectif travaillé : remettre dans l’ordre les moments d’une petite histoire : prendre le seau, le remplir, le rapporter, verser l’eau. À la maison, votre enfant peut la raconter avec « d’abord », « ensuite » et « à la fin ». C’est facultatif.",
+      "objectiveIds": ["TEM.TIME.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b3-0921-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Un exemple : d’abord je mouille mes mains, ensuite je les savonne, à la fin je les sèche. Les images vont dans l’ordre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Les images sont mélangées. Range le début de l’histoire du seau.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A1-PROMPT", "version": 1 },
+          "helpFr": "Regarde le seau : est-il vide ou plein ? Au début, il est vide.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : on prend le seau, on le remplit, puis on le rapporte.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Il faut un seau avant de pouvoir le remplir.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A1-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "prendre", "labelFr": "prendre le seau vide", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE", "version": 1 } },
+              { "key": "remplir", "labelFr": "remplir le seau", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL", "version": 1 } },
+              { "key": "porter", "labelFr": "rapporter le seau plein", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY", "version": 1 } }
+            ],
+            "startOrder": ["porter", "prendre", "remplir"]
+          }
+        },
+        {
+          "key": "gs-b3-0921-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Comme dans l’exemple, demande-toi : qu’est-ce qui se passe d’abord ? Voici la fin de l’histoire.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Range ces trois images pour finir l’histoire du seau.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A2-PROMPT", "version": 1 },
+          "helpFr": "L’eau sort du robinet avant de voyager dans le seau. Où est l’eau sur chaque image ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : remplir, rapporter, et à la fin verser l’eau.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. On verse l’eau quand le seau est arrivé à la maison.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A2-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "remplir", "labelFr": "remplir le seau", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL", "version": 1 } },
+              { "key": "porter", "labelFr": "rapporter le seau plein", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY", "version": 1 } },
+              { "key": "verser", "labelFr": "verser l’eau dans la bassine", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR", "version": 1 } }
+            ],
+            "startOrder": ["verser", "remplir", "porter"]
+          }
+        },
+        {
+          "key": "gs-b3-0921-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Voici toute l’histoire en quatre images mélangées. Commence par le début, comme dans l’exemple.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A3-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Range les quatre images, du début à la fin.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A3-PROMPT", "version": 1 },
+          "helpFr": "Cherche l’image du début. Puis demande-toi à chaque fois : et ensuite ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, l’histoire est en ordre. Raconte-la avec « d’abord », « ensuite » et « à la fin ».",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Raconte tes images : est-ce que l’histoire est possible ainsi ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0921-A3-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "prendre", "labelFr": "prendre le seau vide", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE", "version": 1 } },
+              { "key": "remplir", "labelFr": "remplir le seau", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL", "version": 1 } },
+              { "key": "porter", "labelFr": "rapporter le seau plein", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY", "version": 1 } },
+              { "key": "verser", "labelFr": "verser l’eau dans la bassine", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR", "version": 1 } }
+            ],
+            "startOrder": ["porter", "verser", "prendre", "remplir"]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.", "contentDetail": "Worked example only: three equal panels left to right: wet hands under water, soapy hands, hands dried with a cloth. No day-moment scene, sun, moon or bed.", "usedBy": ["GS:gs-b3-0921-1:intro_illustration", "GS:gs-b3-0921-2:intro_illustration", "GS:gs-b3-0921-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fille prend un seau vide près de la porte de la maison.", "contentDetail": "NEW. Same girl, clothes and bucket in all four BUCKET pictures. At the house door she picks up the clearly empty bucket, tilted to show the dry inside. A bare, dry basin stands by the door.", "usedBy": ["GS:gs-b3-0921-1:item:prendre", "GS:gs-b3-0921-3:item:prendre"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "La fille remplit le seau au robinet.", "contentDetail": "NEW. At an outdoor public tap, water runs into the half-full bucket on the ground; the girl holds the tap. No house.", "usedBy": ["GS:gs-b3-0921-1:item:remplir", "GS:gs-b3-0921-2:item:remplir", "GS:gs-b3-0921-3:item:remplir"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "La fille rapporte le seau plein sur le chemin.", "contentDetail": "NEW. On the path with the house ahead, she carries the small full bucket with both hands, water visible at the rim. A child-sized load.", "usedBy": ["GS:gs-b3-0921-1:item:porter", "GS:gs-b3-0921-2:item:porter", "GS:gs-b3-0921-3:item:porter"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "La fille verse l’eau du seau dans la bassine, devant la maison.", "contentDetail": "NEW. At the same house door as BUCKET-TAKE, she pours the water from the bucket into the basin, now partly full.", "usedBy": ["GS:gs-b3-0921-2:item:verser", "GS:gs-b3-0921-3:item:verser"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-1:intro_audio"], "transcriptFr": "Un exemple : d’abord je mouille mes mains, ensuite je les savonne, à la fin je les sèche. Les images vont dans l’ordre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-1:prompt_audio"], "transcriptFr": "Les images sont mélangées. Range le début de l’histoire du seau." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-1:help_audio"], "transcriptFr": "Regarde le seau : est-il vide ou plein ? Au début, il est vide." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-1:positive_audio"], "transcriptFr": "Oui : on prend le seau, on le remplit, puis on le rapporte." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-1:retry_audio"], "transcriptFr": "Pas encore. Il faut un seau avant de pouvoir le remplir." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-2:intro_audio"], "transcriptFr": "Comme dans l’exemple, demande-toi : qu’est-ce qui se passe d’abord ? Voici la fin de l’histoire." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-2:prompt_audio"], "transcriptFr": "Range ces trois images pour finir l’histoire du seau." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-2:help_audio"], "transcriptFr": "L’eau sort du robinet avant de voyager dans le seau. Où est l’eau sur chaque image ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-2:positive_audio"], "transcriptFr": "Oui : remplir, rapporter, et à la fin verser l’eau." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-2:retry_audio"], "transcriptFr": "Pas encore. On verse l’eau quand le seau est arrivé à la maison." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A3-INTRO", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-3:intro_audio"], "transcriptFr": "Voici toute l’histoire en quatre images mélangées. Commence par le début, comme dans l’exemple." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-3:prompt_audio"], "transcriptFr": "Range les quatre images, du début à la fin." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-3:help_audio"], "transcriptFr": "Cherche l’image du début. Puis demande-toi à chaque fois : et ensuite ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-3:positive_audio"], "transcriptFr": "Oui, l’histoire est en ordre. Raconte-la avec « d’abord », « ensuite » et « à la fin »." },
+      { "mediaId": "MED2-P04-VOICE-GS-0921-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0921-3:retry_audio"], "transcriptFr": "Pas encore. Raconte tes images : est-ce que l’histoire est possible ainsi ?" }
+    ]
+  }
+}

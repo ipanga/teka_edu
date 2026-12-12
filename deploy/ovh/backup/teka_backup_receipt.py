@@ -43,7 +43,11 @@ TMP_PARENT = "/var/lib/db-backup/tmp"  # used by the verified a9-verify.sh patte
 UNIT = "ovh-db-backup.service"
 # Object naming for PostgreSQL entries is NOT VERIFIED (only postgresql/globals/postgresql_globals_<TS>.sql.zst.age and
 # mariadb/<db>/<db>_<TS>.sql.zst.age are). The pattern accepts the analogous shape only; anything else is refused.
-KEY_RE = re.compile(r"^postgresql/teka_production/teka_production_(\d{8}T\d{6}Z)\.(sql|dump)\.zst\.age$")
+KEY_RE = re.compile(r"^postgresql/teka_production/(?:(snap15|daily)/)?teka_production_(\d{8}T\d{6}Z)\.(sql|dump)\.zst\.age$")
+# Keys under snap15/ or daily/ are written by the Teka snapshot job (teka-db-snapshot.service, installed 2026-12-11), whose
+# journal line is "TEKA_SNAPSHOT_OK kind=<k> key=<key> ciphertext_bytes=<n> ciphertext_sha256=<hex> ...", printed only
+# after the ciphertext, the record and its signature were all stored and size-checked. Flat keys keep the nightly format.
+SNAP_UNIT = "teka-db-snapshot.service"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SYSID = re.compile(r"^[0-9]{1,20}$")
 TEST_MARKER = ".teka-bkeg-disposable"
@@ -131,8 +135,28 @@ def parse_iso(s: object) -> dt.datetime:
 def key_time(key: str) -> dt.datetime:
     m = KEY_RE.match(key)
     if not m:
-        raise Refused("S3 key does not match postgresql/teka_production/teka_production_<YYYYMMDDTHHMMSSZ>.(sql|dump).zst.age")
-    return dt.datetime.strptime(m.group(1), "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+        raise Refused("S3 key does not match postgresql/teka_production/[snap15/|daily/]teka_production_<YYYYMMDDTHHMMSSZ>.(sql|dump).zst.age")
+    return dt.datetime.strptime(m.group(2), "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+
+
+def is_snapshot_key(key: str) -> bool:
+    m = KEY_RE.match(key)
+    return bool(m and m.group(1))
+
+
+def snapshot_journal_for(journal: str, key: str) -> Tuple[Optional[int], bool, Optional[str]]:
+    """'TEKA_SNAPSHOT_OK kind=<k> key=<key> ciphertext_bytes=<n> ciphertext_sha256=<hex> ...' (teka-db-snapshot-job.sh).
+    The line exists only for a fully successful run, so it is the success signal; a FAILED run prints no OK line."""
+    km = KEY_RE.match(key)
+    if not km or not km.group(1):
+        return None, False, None
+    pat = re.compile(r"^TEKA_SNAPSHOT_OK kind=" + re.escape(km.group(1)) + r" key=" + re.escape(key)
+                     + r" ciphertext_bytes=(\d+) ciphertext_sha256=([0-9a-f]{64})(?: |$)")
+    found = [pat.match(l.strip()) for l in journal.splitlines()]
+    found = [m for m in found if m]
+    if len(found) != 1:
+        return None, False, None
+    return int(found[0].group(1)), True, found[0].group(2)
 
 
 def age_header_facts(head: bytes) -> Dict[str, object]:
@@ -234,11 +258,11 @@ class Context:
         if r.returncode != 0:
             raise Refused("GET of the encrypted object failed; no detail printed")
 
-    def journal(self) -> str:
+    def journal(self, unit: str = UNIT) -> str:
         if self.test:
             with open(self.env["TEKA_BKEG_TEST_JOURNAL"], encoding="utf-8") as fh:
                 return fh.read()
-        r = subprocess.run(["journalctl", "-u", UNIT, "--since", "-8d", "--no-pager", "-o", "cat"],
+        r = subprocess.run(["journalctl", "-u", unit, "--since", "-8d", "--no-pager", "-o", "cat"],
                            stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
         return r.stdout
 
@@ -267,12 +291,16 @@ def cmd_object_evidence(ctx: Context, key: str) -> Dict[str, object]:
         if os.path.lexists(obj):
             os.unlink(obj)
         os.rmdir(work)
-    jbytes, jsuccess = journal_bytes_for(ctx.journal(), key)
+    jsha = None
+    if is_snapshot_key(key):
+        jbytes, jsuccess, jsha = snapshot_journal_for(ctx.journal(SNAP_UNIT), key)
+    else:
+        jbytes, jsuccess = journal_bytes_for(ctx.journal(), key)
     hdr = age_header_facts(first)
     return {"kind": "teka-backup-object-evidence/1", "test_mode": ctx.test, "captured_at": iso(utcnow()), "key": key,
             "bucket": BUCKET, "backup_ts": iso(backup_ts), "bytes": size, "sha256": sha,
             "head_content_length": head.get("ContentLength"), "head_last_modified": head.get("LastModified"),
-            "journal_bytes": jbytes, "journal_backup_success": jsuccess, "age": hdr, "host": ctx.host_identity(),
+            "journal_bytes": jbytes, "journal_backup_success": jsuccess, "journal_sha256": jsha, "age": hdr, "host": ctx.host_identity(),
             "temp_copy_removed": not os.path.lexists(work)}
 
 
@@ -322,6 +350,8 @@ def validate(obj: Dict, src: Dict, rst: Dict, gate: Dict, expected_sysid: str, n
     need(obj.get("head_content_length") == size, "S3 ContentLength differs from the hashed byte count")
     need(obj.get("journal_bytes") == size, "the backup journal's byte count for this key differs (or is absent)")
     need(obj.get("journal_backup_success") is True, "the backup run that wrote this key did not report BACKUP SUCCESS")
+    if is_snapshot_key(str(obj.get("key"))):
+        need(obj.get("journal_sha256") == sha, "the snapshot job's recorded ciphertext SHA-256 differs from the fetched bytes")
     need(obj.get("temp_copy_removed") is True, "the DB-VPS temporary copy was not confirmed removed")
     age = obj.get("age") or {}
     need(age.get("header") == "age-encryption.org/v1" and age.get("header_terminated") is True, "not an age v1 file")

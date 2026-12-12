@@ -1,0 +1,121 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9017",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La semaine d’Oka",
+      "parentSummaryFr": "Objectif travaillé : dire quel jour vient après un autre, avec une bande de sept cases. Récitez ensemble les jours de la semaine. Pour prolonger, avec un adulte : une assiette de fruits en trois étapes montrées en gestes (laver, couper, disposer). C’est l’adulte qui coupe. C’est facultatif.",
+      "objectiveIds": ["TEM.TIME.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b3-0915-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Sept cases, sept jours : lundi la feuille, mardi la fleur, mercredi le coquillage, jeudi la balle, vendredi la tasse, samedi le livre, dimanche le panier. Après samedi, Oka avance à dimanche.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN", "version": 1 },
+          "promptFr": "Quel jour vient après lundi ? Touche la bande où Oka est sur ce jour.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A1-PROMPT", "version": 2 },
+          "helpFr": "La première case, la feuille, c’est lundi. Dis : lundi, puis écoute le jour qui suit dans ta tête.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : après lundi vient mardi. Oka est sur la fleur.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A1-POS", "version": 2 },
+          "retryFr": "Pas encore. Pars de la feuille, lundi, et avance d’une seule case.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "mercredi", "labelFr": "Oka sur la troisième case, le coquillage", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3", "version": 1 } },
+              { "key": "mardi", "labelFr": "Oka sur la deuxième case, la fleur", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2", "version": 1 } },
+              { "key": "jeudi", "labelFr": "Oka sur la quatrième case, la balle", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4", "version": 1 } }
+            ],
+            "correctKey": "mardi"
+          }
+        },
+        {
+          "key": "gs-b3-0915-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Souviens-toi de l’exemple : Oka avance d’une case, de samedi à dimanche. Les jours restent toujours dans le même ordre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A2-INTRO", "version": 3 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN", "version": 1 },
+          "promptFr": "Quel jour vient après mercredi ? Touche la bonne bande.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A2-PROMPT", "version": 1 },
+          "helpFr": "Dis les jours depuis lundi, une case à chaque jour : lundi, mardi, mercredi… et encore un.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : après mercredi vient jeudi. Oka est sur la balle.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A2-POS", "version": 3 },
+          "retryFr": "Pas encore. Cherche d’abord mercredi, puis la case juste après.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "jeudi", "labelFr": "Oka sur la quatrième case, la balle", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4", "version": 1 } },
+              { "key": "mercredi", "labelFr": "Oka sur la troisième case, le coquillage", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3", "version": 1 } },
+              { "key": "vendredi", "labelFr": "Oka sur la cinquième case, la tasse", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5", "version": 1 } }
+            ],
+            "correctKey": "jeudi"
+          }
+        },
+        {
+          "key": "gs-b3-0915-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Encore l’exemple : après samedi vient dimanche, la case suivante. Maintenant, pars de jeudi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A3-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN", "version": 1 },
+          "promptFr": "Quel jour vient après jeudi ? Touche la bande de ce jour.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A3-PROMPT", "version": 1 },
+          "helpFr": "Jeudi, c’est la case de la balle. Le jour d’après est dans la case voisine, vers la fin de la bande.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : après jeudi vient vendredi. Avec un adulte, tu peux préparer des fruits : laver, couper, disposer.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Récite les jours doucement jusqu’à jeudi, puis dis le suivant.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0915-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "mercredi", "labelFr": "Oka sur la troisième case, le coquillage", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3", "version": 1 } },
+              { "key": "jeudi", "labelFr": "Oka sur la quatrième case, la balle", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4", "version": 1 } },
+              { "key": "vendredi", "labelFr": "Oka sur la cinquième case, la tasse", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5", "version": 1 } }
+            ],
+            "correctKey": "vendredi"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Deux bandes de sept cases : Oka est sur la sixième, puis sur la septième.", "contentDetail": "NEW. Worked example: two copies of the week strip master (see MED2-P04-ART-B3-GS-WEEK-OKA-2), stacked. Top: Oka marker on tile 6 (book). Bottom: marker on tile 7 (basket). Nothing else.", "usedBy": ["GS:gs-b3-0915-1:intro_illustration", "GS:gs-b3-0915-2:intro_illustration", "GS:gs-b3-0915-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "La bande de sept cases : Oka est sur la deuxième, la case de la fleur.", "contentDetail": "NEW. Week strip master: one row, left to right, seven equal tiles with equal gaps, same background. Pictures in order: leaf, flower, shell, ball, cup, book, basket (reuse the existing single-object drawings). No words, letters or numbers. Small identical Oka head directly under one tile; here tile 2. The strip is otherwise identical in every variant.", "usedBy": ["GS:gs-b3-0915-1:choice:mardi"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "La bande de sept cases : Oka est sur la troisième, la case du coquillage.", "contentDetail": "NEW. Same strip as MED2-P04-ART-B3-GS-WEEK-OKA-2; only the Oka head moves under tile 3.", "usedBy": ["GS:gs-b3-0915-1:choice:mercredi", "GS:gs-b3-0915-2:choice:mercredi", "GS:gs-b3-0915-3:choice:mercredi"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "La bande de sept cases : Oka est sur la quatrième, la case de la balle.", "contentDetail": "NEW. Same strip as MED2-P04-ART-B3-GS-WEEK-OKA-2; only the Oka head moves under tile 4.", "usedBy": ["GS:gs-b3-0915-1:choice:jeudi", "GS:gs-b3-0915-2:choice:jeudi", "GS:gs-b3-0915-3:choice:jeudi"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "La bande de sept cases : Oka est sur la cinquième, la case de la tasse.", "contentDetail": "NEW. Same strip as MED2-P04-ART-B3-GS-WEEK-OKA-2; only the Oka head moves under tile 5.", "usedBy": ["GS:gs-b3-0915-2:choice:vendredi", "GS:gs-b3-0915-3:choice:vendredi"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-1:intro_audio"], "transcriptFr": "Sept cases, sept jours : lundi la feuille, mardi la fleur, mercredi le coquillage, jeudi la balle, vendredi la tasse, samedi le livre, dimanche le panier. Après samedi, Oka avance à dimanche." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A1-PROMPT", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-1:prompt_audio"], "transcriptFr": "Quel jour vient après lundi ? Touche la bande où Oka est sur ce jour." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-1:help_audio"], "transcriptFr": "La première case, la feuille, c’est lundi. Dis : lundi, puis écoute le jour qui suit dans ta tête." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A1-POS", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-1:positive_audio"], "transcriptFr": "Oui : après lundi vient mardi. Oka est sur la fleur." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-1:retry_audio"], "transcriptFr": "Pas encore. Pars de la feuille, lundi, et avance d’une seule case." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A2-INTRO", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-2:intro_audio"], "transcriptFr": "Souviens-toi de l’exemple : Oka avance d’une case, de samedi à dimanche. Les jours restent toujours dans le même ordre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-2:prompt_audio"], "transcriptFr": "Quel jour vient après mercredi ? Touche la bonne bande." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-2:help_audio"], "transcriptFr": "Dis les jours depuis lundi, une case à chaque jour : lundi, mardi, mercredi… et encore un." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A2-POS", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-2:positive_audio"], "transcriptFr": "Oui : après mercredi vient jeudi. Oka est sur la balle." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-2:retry_audio"], "transcriptFr": "Pas encore. Cherche d’abord mercredi, puis la case juste après." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A3-INTRO", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-3:intro_audio"], "transcriptFr": "Encore l’exemple : après samedi vient dimanche, la case suivante. Maintenant, pars de jeudi." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-3:prompt_audio"], "transcriptFr": "Quel jour vient après jeudi ? Touche la bande de ce jour." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-3:help_audio"], "transcriptFr": "Jeudi, c’est la case de la balle. Le jour d’après est dans la case voisine, vers la fin de la bande." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-3:positive_audio"], "transcriptFr": "Oui : après jeudi vient vendredi. Avec un adulte, tu peux préparer des fruits : laver, couper, disposer." },
+      { "mediaId": "MED2-P04-VOICE-GS-0915-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0915-3:retry_audio"], "transcriptFr": "Pas encore. Récite les jours doucement jusqu’à jeudi, puis dis le suivant." }
+    ]
+  }
+}

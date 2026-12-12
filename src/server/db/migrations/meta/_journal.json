@@ -232,6 +232,13 @@
       "when": 1797600000000,
       "tag": "0032_v2_pilot_programme",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797700000000,
+      "tag": "0033_v2_programme_school_year",
+      "breakpoints": true
     }
   ]
 }

@@ -50,3 +50,15 @@ Open:
 - **TD-83 (MINOR-7):** a whole-month September build over the pilot ledger could supersede the pilot editions with
   older content. It is forbidden until it is reconciled.
 - **TD-84 (MINOR-10):** editions already published are not re-checked against a newer gate.
+- **TD-85 (09-B, essential before wider activation):** `teka_db_recovery.py` ROLES = (teka_app, teka_authz,
+  teka_editor, teka_migrator) does not include `teka_preflight`. Every archive taken since AUTH-ROLE (2026-12-11 16:40Z)
+  carries GRANTs to it, so a real recovery would stop at the first such GRANT, exactly as the drill did before 621eaff4+1.
+  Fix it together with a fresh-context review of the broker. The drill tool is fixed and passes.
+  **Resolved locally 2026-12-12 (Phase 10-A, branch `claude/v2-p10a-td85`; evidence `docs/v2-phase10a/TD-85.md`).**
+  Actual failure mode (reproduced in the lab with the unchanged broker): `build-bundle` HOLD
+  `hold_catalog_differs_from_reference` (the role's ACLs and settings are in the catalog digest; the broker never replays
+  the archive's GRANTs). Fix: three fixed reference overlays (absent / base / base_v2) with the exact digest gate
+  unchanged, a NOLOGIN password-less target role (`deploy/ovh/db/provision-teka-recovery-preflight-role.sql`), and live
+  role / reach checks in prepare-target, adopt (before consumption), verify and both open checks. **Pending:** install the
+  new broker file on the owner Mac / target procedure (no source-host install needed: fence and snapshot records are
+  unchanged); a real-archive dry run (build-bundle on a production snapshot, owner Mac, offline) is not yet done.

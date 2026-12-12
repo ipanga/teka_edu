@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { EXPECTED_SCHEMA_RELEASE, PRODUCTION_PROBE, productionReady, V2_OBJECTS_SQL, V2_REQUIRED_OBJECTS } from "@/server/health";
+import { EXPECTED_SCHEMA_RELEASE, PRODUCTION_PROBE, productionReady, V2_MIGRATIONS_WITHOUT_OBJECT, V2_OBJECTS_SQL, V2_REQUIRED_OBJECTS } from "@/server/health";
 import { MIGRATIONS_FOLDER, runMigrations } from "../../scripts/db/migrate-lib";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
@@ -70,9 +70,10 @@ describe("R05: the production readiness probe requires the V2 migrations 0024-00
     await t?.drop();
   });
 
-  it("the journal prefix ends at the legacy marker 0023 and 9 V2 migrations follow it", () => {
+  it("the journal prefix ends at the legacy marker 0023 and 10 V2 migrations follow it (9 with an object; 0033 without, recorded)", () => {
     expect(V1_PREFIX).toBe(24);
-    expect(journal.entries.length - V1_PREFIX).toBe(V2_REQUIRED_OBJECTS.length);
+    expect(journal.entries.length - V1_PREFIX).toBe(V2_REQUIRED_OBJECTS.length + V2_MIGRATIONS_WITHOUT_OBJECT.length);
+    expect(V2_MIGRATIONS_WITHOUT_OBJECT).toEqual(["0033_v2_programme_school_year"]);
     expect(V2_REQUIRED_OBJECTS.length).toBe(9);
   });
 
@@ -83,8 +84,8 @@ describe("R05: the production readiness probe requires the V2 migrations 0024-00
     expect(readyWith(x)).toBe(false);
   });
 
-  it("after migrate 0024-0032 (9 applied): every V2 object present, ready; the legacy marker still reads 0023", async () => {
-    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 9, total: 33 });
+  it("after migrate 0024-0033 (10 applied): every V2 object present, ready; the legacy marker still reads 0023", async () => {
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 10, total: 34 });
     const x = await probeAs(t.appUrl);
     expect(x).toMatchObject({ schema_release: "0023_production_purpose", v2_objects: 9 });
     expect(readyWith(x)).toBe(true);

@@ -153,6 +153,8 @@ export type PilotBuildOptions = {
   sourceFiles: readonly string[];
   audio: AudioGateFiles;
   freezeSums?: string;
+  /** 2.6 (TD-86, Phase 10-A): MAJOR.MINOR floor of the audio acceptance policy; a gate of a lower policy is refused. */
+  minAudioPolicy?: string;
   only?: readonly string[];
   /** Reviewed base media root (teka-v2-pilot-media/1). */
   mediaRoot: string;
@@ -212,6 +214,13 @@ export async function buildPilotRelease(o: PilotBuildOptions) {
   const manifest = parsePilotManifest(manifestBytes);
   const gate = readAudioGate(o.audio);
   if (gate.lessonSourceSha256 !== manifestSha256) refuse("audio_gate_mismatch", "the gate was computed from another pilot manifest (lessonSourceSha256)");
+  if (o.minAudioPolicy !== undefined) {
+    const mm = /^(\d+)\.(\d+)$/.exec(o.minAudioPolicy);
+    const mp = /^teka-audio-acceptance\/(\d+)\.(\d+)\./.exec(String(gate.policy ?? ""));
+    if (!mm) refuse("usage", "--min-audio-policy must be MAJOR.MINOR");
+    if (!mp || Number(mp[1]) < Number(mm![1]) || (Number(mp[1]) === Number(mm![1]) && Number(mp[2]) < Number(mm![2])))
+      refuse("audio_policy_below_floor", `gate policy ${String(gate.policy)} below --min-audio-policy ${o.minAudioPolicy}`);
+  }
   const freeze = o.freezeSums ? checkFreezeSums(o.freezeSums, [o.audio.gate, o.audio.state, o.pilotManifest], o.sourceFiles) : null;
   const sourceDigests = o.sourceFiles.map((f) => ({ file: path.basename(f), sha256: sha256(readFileSync(f)) }));
   const sources = mergeSources(o.sourceFiles.map((f) => parseSourceOverrides(readFileSync(f, "utf8"))));

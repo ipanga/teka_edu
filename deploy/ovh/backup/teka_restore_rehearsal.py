@@ -51,9 +51,10 @@ from typing import Dict, IO, Iterable, List, Optional, Sequence
 DATABASE = "teka_production"
 IMAGE = "postgres:17.11-bookworm"
 LABEL = "teka.disposable=restore-rehearsal"
-ROLES = ("teka_app", "teka_migrator", "teka_authz", "teka_editor")
+ROLES = ("teka_app", "teka_migrator", "teka_authz", "teka_editor", "teka_preflight")  # 09-B: AUTH-ROLE grants are in every archive since 2026-12-11
 TARGET_RE = re.compile(r"^teka_restore_check_[a-z0-9_]{1,40}$")
-KEY_RE = re.compile(r"^postgresql/teka_production/teka_production_\d{8}T\d{6}Z\.(sql|dump)\.zst\.age$")
+# 09-B: also the teka-db-snapshot-job layout (<prefix>/snap15/ and <prefix>/daily/); nothing else.
+KEY_RE = re.compile(r"^postgresql/teka_production/(?:(?:snap15|daily)/)?teka_production_\d{8}T\d{6}Z\.(sql|dump)\.zst\.age$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SYSID = re.compile(r"^[0-9]{1,20}$")
 FORBIDDEN_CONTAINERS = re.compile(r"^(mariadb-wp|tootiye-prod-web|ovh-.*|.*-prod-.*|.*-staging-.*|footrdc-.*|acturdc-.*|sportrdc-.*)$")

@@ -87,3 +87,34 @@ ponctuel et lignes d'arrêt après activation ; R50/R51 restent obligatoires ava
   - AUTH-RO-5.
   - AUTH-PROGRAMME + AUTH-RO-6.
   - AUTH-S1-INVITE + AUTH-S1-OVERLAY + AUTH-S1-READONLY, then AUTH-S1-ON.
+
+## 5. Counting decision applied (2026-12-11, policy 2.4.0, freeze-final-12, commit 84f59cce)
+
+**Owner evidence.** The two reference files are now HUMAN_ACCEPTED on the owner's evidence (ledger sha pinned).
+
+**Narrow rule OWNER_COUNTING_VOICE.**
+- Covers « un » (counting forms only) and « deux », for the same piper siwis voice at lengthScale 1.1, with canonical
+  requests.
+- Covers only the confusion classes un → ɑ̃ / a / ɔ / deleted, and deux → ə.
+- Does not apply when the transcriber reports a different number.
+- TD-80 phrases are now number contexts.
+
+**Results.**
+- Pilot: still 24/27. The same 24 lessons with byte-identical audio as freeze-final-11, so the pilot package
+  `e164344b…` (gate freeze-final-11) stays the release package.
+- The 3 excluded lessons stay excluded:
+  - article « un » in the same text;
+  - other lengthScale renders;
+  - `{ipa}` overrides;
+  - one TD-80 regeneration.
+- Sept–Jan: 162 → 177 eligible lessons; 26 lessons are still blocked only by numbers.
+- Open owner choice: accept every lengthScale of this voice checkpoint (+20 files, Sept–Jan 185; the pilot is unchanged).
+
+## 6. Counting rule extended to other lengthScales (policy 2.5.0, freeze-final-13, aa4fd667)
+
+- **Owner approval:** 2026-12-11. The extension applies only with a per-file automated acoustic confirmation.
+- **Confirmation rule:** each « un »/« deux » occurrence must be aligned to a whisper token heard as exactly that word,
+  with word probability ≥ 0.80. The coordinator accepted 0.80: it can only reduce coverage.
+- **Results:**
+  - Sept–Jan: 177 → 178 eligible lessons, +8 files.
+  - Pilot: unchanged (same 24 lessons, byte-identical audio). The package `e164344b…` stays.

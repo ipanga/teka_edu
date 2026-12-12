@@ -105,9 +105,42 @@ def load_reports(path):
 
 
 def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, ev=EV, corrections=None, media_add=(),
-        owner_policy=None):
+        owner_policy=None, owner_counting=None, generation_index=None, asr_tokens=None, asr_phones=None):
     ev = Path(ev)
     oga = None
+    oc, gen_idx, gen_meta = None, {}, None
+    if owner_counting:
+        # 2.4: owner counting-voice listening ledger (teka-v2-owner-counting-decision/1 rows). The policy checks the
+        # pinned sha256, rows, page and coverage; here: schema + owner rows only, refused otherwise.
+        cb = Path(owner_counting).read_bytes()
+        rows = [json.loads(l) for l in cb.decode("utf-8").splitlines() if l.strip()]
+        if not rows or any(r.get("schema") != "teka-v2-owner-counting-decision/1"
+                           or not str(r.get("decidedBy", "")).startswith("owner") for r in rows):
+            raise SystemExit("refused: --owner-counting is not an owner counting decision ledger")
+        oc = {"file": str(owner_counting), "sha256": hashlib.sha256(cb).hexdigest(), "rows": rows}
+        if AA.valid_owner_counting(oc) is None:
+            raise SystemExit("refused: --owner-counting does not match the ledger pinned by policy %s" % AA.POLICY_VERSION)
+    if generation_index:
+        gb = Path(generation_index).read_bytes()
+        gen_idx = {r["sha256"]: r for r in (json.loads(l) for l in gb.decode("utf-8").splitlines() if l.strip())}
+        gen_meta = {"file": str(generation_index), "sha256": hashlib.sha256(gb).hexdigest()}
+    asr_idx, asr_meta = {}, None
+    if asr_tokens:   # 2.5: transcriber tokens (asr_tokens_09a2.py), keyed by sha256 + evidenceKey
+        ab = Path(asr_tokens).read_bytes()
+        for l in ab.decode("utf-8").splitlines():
+            if l.strip():
+                r = json.loads(l)
+                asr_idx[(r["sha256"], r["evidenceKey"])] = r
+        asr_meta = {"file": str(asr_tokens), "sha256": hashlib.sha256(ab).hexdigest()}
+    lex, lex_meta = None, None
+    if asr_phones:   # 2.6 (TD-86): espeak-ng pronunciations of the words of every transcriber divergence
+        lb = Path(asr_phones).read_bytes()
+        ld = json.loads(lb)
+        if ld.get("schema") != "teka-v2-asr-phones/1" or not isinstance(ld.get("words"), dict):
+            raise SystemExit("refused: --asr-phones is not a teka-v2-asr-phones/1 lexicon")
+        lex = ld["words"]
+        lex_meta = {"file": str(asr_phones), "sha256": hashlib.sha256(lb).hexdigest(), "words": len(lex),
+                    "phonemizer": ld.get("phonemizer")}
     if owner_policy:
         ob = Path(owner_policy).read_bytes()
         od = json.loads(ob)
@@ -243,7 +276,9 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
                "regenFailedAllAttempts": (any("C.regen_failed_all_attempts" in it["reasons"] for it in f["items"]
                                                if it.get("kind") not in ("regen_09a1", "pm_version")) or bool(rs.get("failedAllAttempts"))),
                "regenExhausted": bool(rs.get("exhausted")), "nameForms": NAME_FORMS,
-               "reports": reports.get(sha, []), "ownerGeneralApproval": oga}
+               "reports": reports.get(sha, []), "ownerGeneralApproval": oga,
+               "sha256": sha, "ownerCounting": oc, "generation": gen_idx.get(sha),
+               "asr": asr_idx.get((sha, e.get("evidenceKey"))) if e else None, "asrPhones": lex}
         d = AA.decide(rec)
         prio = min([PRIORITY.get(c, 9) for c in d["critical"]] or [9])
         out_files.append({
@@ -259,12 +294,24 @@ def run(out, evidence=(), plus_extra=(), regen_state=None, pilot_manifest=None, 
             "plusVerdicts": [o.get("verdict") for o in plus], "replacesRefused": rr,
             "regen": rs or None, "priority": prio,
             "openReports": [r for r in reports.get(sha, []) if r.get("status", "open") == "open"]})
+        if d.get("countingEvidence"):
+            out_files[-1]["countingEvidence"] = d["countingEvidence"]
+        if d.get("asrDivergence"):   # 2.6: transcriber divergences and their class (no audio played)
+            out_files[-1]["asrDivergence"] = d["asrDivergence"]
     def _m(p):
         return {"file": str(p), "sha256": hashlib.sha256(Path(p).read_bytes()).hexdigest()}
     rep_meta = dict(rep_meta or {}, buildInputs={      # fix check N2: every input that changes the result, hashed
         "regenState": _m(regen_state) if regen_state else None,
         "mediaAdd": [_m(p) for p in media_add or ()], "plus": [_m(p) for p in plus_extra or ()],
         "evidence": [_m(p) for p in evidence or ()], "ownerPolicy": oga})
+    if oc:   # 2.4 (absent keys keep pre-2.4 builds byte-identical)
+        rep_meta["buildInputs"]["ownerCounting"] = {"file": oc["file"], "sha256": oc["sha256"],
+                                                    "decided": sorted(AA.OWNER_COUNTING_DECIDED)}
+        rep_meta["buildInputs"]["generationIndex"] = gen_meta
+        if asr_meta:
+            rep_meta["buildInputs"]["asrTokens"] = asr_meta
+    if lex_meta:
+        rep_meta["buildInputs"]["asrPhones"] = lex_meta
     return finish(out, out_files, ev_meta, export_meta, pm, pilot_manifest, rep_meta)
 
 
@@ -329,9 +376,19 @@ def main(argv=None):
     g.add_argument("--no-corrections", action="store_true", help="explicitly: no ledger exists yet (recorded)")
     ap.add_argument("--media-add", action="append", default=[])
     ap.add_argument("--owner-policy", help="owner policy decision record (teka-v2-owner-policy-decision/1); policy 2.x")
+    ap.add_argument("--owner-counting", help="owner counting-voice decisions.jsonl (policy 2.4, pinned sha256)")
+    ap.add_argument("--generation-index", help="generation_index_09a2.py output (voice/model/settings per sha256)")
+    ap.add_argument("--asr-tokens", help="asr_tokens_09a2.py output (policy 2.5: confirmation at other length scales)")
+    ap.add_argument("--asr-phones", required=True,
+                    help="asr_phones_10a.py lexicon (policy 2.6, TD-86: credible transcriber substitutions); required")
     a = ap.parse_args(argv)
+    if a.asr_tokens and not a.owner_counting:
+        raise SystemExit("refused: --asr-tokens needs --owner-counting")
+    if a.owner_counting and not (a.owner_policy and a.generation_index):
+        raise SystemExit("refused: --owner-counting needs --owner-policy and --generation-index")
     doc, q = run(a.out, a.evidence, a.plus, a.regen, a.pilot_manifest, corrections=a.corrections, media_add=a.media_add,
-                 owner_policy=a.owner_policy)
+                 owner_policy=a.owner_policy, owner_counting=a.owner_counting, generation_index=a.generation_index,
+                 asr_tokens=a.asr_tokens, asr_phones=a.asr_phones)
     print(json.dumps({"totals": doc["totals"], "reasons": doc["reasonCountsShipping"], "queue": len(q["items"])},
                      ensure_ascii=False, indent=1))
 

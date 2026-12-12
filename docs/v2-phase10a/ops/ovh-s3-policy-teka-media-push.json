@@ -1,0 +1,45 @@
+{
+  "Statement": [
+    {
+      "Sid": "TekaMediaListBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::ovh-vps-db-backups-2026"
+      ]
+    },
+    {
+      "Sid": "TekaMediaPrefixWriteOnceRead",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:PutObjectRetention",
+        "s3:GetObjectRetention",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::ovh-vps-db-backups-2026/media/teka-v2/*"
+      ]
+    },
+    {
+      "Sid": "TekaMediaNeverDeleteOrUnlock",
+      "Effect": "Deny",
+      "Action": [
+        "s3:DeleteObject",
+        "s3:BypassGovernanceRetention",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectAcl",
+        "s3:DeleteBucket",
+        "s3:PutBucketVersioning",
+        "s3:DeleteObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::ovh-vps-db-backups-2026",
+        "arn:aws:s3:::ovh-vps-db-backups-2026/*"
+      ]
+    }
+  ]
+}

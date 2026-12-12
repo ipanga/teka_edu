@@ -1,0 +1,122 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9017",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Écoute et trouve au marché",
+      "parentSummaryFr": "Votre enfant écoute la description d’une chose qu’on peut voir au marché, puis la retrouve en image. À la maison, vous pouvez décrire un objet et le lui faire chercher. Si vous voulez, nommez ensuite ensemble les couleurs de quelques tissus. C’est facultatif.",
+      "objectiveIds": ["LAN.VOC.MS.01"],
+      "activities": [
+        {
+          "key": "ms0915-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Au marché, Oka écoute bien. Exemple : il cherche une chose tressée, avec une anse, pour porter les courses. C’est le panier.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-BASKET", "version": 1 },
+          "promptFr": "C’est un fruit long et jaune. On enlève sa peau pour le manger. Touche-le.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-1-PROMPT", "version": 1 },
+          "helpFr": "Cherche d’abord ce qui se mange. Puis trouve le fruit qui est long.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-1-HELP", "version": 1 },
+          "positiveFr": "Oui, c’est la banane : elle est longue et jaune.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-1-POS", "version": 1 },
+          "retryFr": "Pas encore. Écoute : un fruit, long et jaune.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "tomate", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-TOMATO", "version": 1 } },
+              { "key": "banane", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-PILOT-ART-BANANA", "version": 1 } },
+              { "key": "marmite", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-POT", "version": 1 } }
+            ],
+            "correctKey": "banane"
+          }
+        },
+        {
+          "key": "ms0915-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Un autre exemple : Oka cherche un légume rond et rouge pour la sauce. C’est la tomate. Maintenant, écoute bien.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-2-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-TOMATO", "version": 1 },
+          "promptFr": "Maman veut faire cuire la sauce sur le feu. Dans quoi ? Touche-le.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-2-PROMPT", "version": 1 },
+          "helpFr": "On le pose sur le feu, on met la nourriture dedans et on peut le couvrir.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-2-HELP", "version": 1 },
+          "positiveFr": "Oui, la marmite sert à faire cuire la sauce.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-2-POS", "version": 1 },
+          "retryFr": "Pas encore. Cherche ce qui peut aller sur le feu.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "panier", "labelFr": "première image", "illustration": { "mediaId": "MED2-PILOT-ART-BASKET", "version": 1 } },
+              { "key": "tissu", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-CLOTH", "version": 1 } },
+              { "key": "marmite", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-POT", "version": 1 } }
+            ],
+            "correctKey": "marmite"
+          }
+        },
+        {
+          "key": "ms0915-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Encore un exemple : pour manger de la bouillie, Oka cherche un petit récipient rond. C’est le bol.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BOWL", "version": 1 },
+          "promptFr": "On peut le plier et le coudre pour faire un habit. Touche-le.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-3-PROMPT", "version": 1 },
+          "helpFr": "C’est souple. La couturière le coupe et le coud.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-3-HELP", "version": 3 },
+          "positiveFr": "Bravo, avec le tissu, on peut faire un habit.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Cherche ce qui est souple et se plie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0915-3-RETRY", "version": 2 },
+          "params": {
+            "choices": [
+              { "key": "tissu", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-CLOTH", "version": 1 } },
+              { "key": "banane", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-PILOT-ART-BANANA", "version": 1 } },
+              { "key": "marmite", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-POT", "version": 1 } }
+            ],
+            "correctKey": "tissu"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Plain light background. One subject per picture, similar visual weight. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-PILOT-ART-BASKET", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un panier tressé, vide.", "contentDetail": "One empty woven basket with a handle. Empty, so it never shows a fruit (it is a PS vocabulary choice, the intro picture of PS ecoute-mangue (worked example « le panier », not a choice there) and the MS fruit category marker).", "usedBy": ["MS:ms0915-1:intro_illustration", "MS:ms0915-2:choice:panier"] },
+      { "mediaId": "MED2-PILOT-ART-BANANA", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une banane jaune.", "contentDetail": "One whole yellow banana, unpeeled, alone. Also the intro picture of MS tri-2 (« la banane est un fruit »), a round where no banana is on screen.", "usedBy": ["MS:ms0915-1:choice:banane", "MS:ms0915-3:choice:banane"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-TOMATO", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une tomate.", "contentDetail": "One whole ripe tomato, plain bright red, small green stalk, alone.", "usedBy": ["MS:ms0915-1:choice:tomate", "MS:ms0915-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-POT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une marmite.", "contentDetail": "NEW. One cooking pot with a lid, alone.", "usedBy": ["MS:ms0915-1:choice:marmite", "MS:ms0915-2:choice:marmite", "MS:ms0915-3:choice:marmite"] },
+      { "mediaId": "MED2-P04-ART-CLOTH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un tissu.", "contentDetail": "One piece of cloth, alone.", "usedBy": ["MS:ms0915-2:choice:tissu", "MS:ms0915-3:choice:tissu"] },
+      { "mediaId": "MED2-P04-ART-BOWL", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un bol.", "contentDetail": "One empty bowl, alone.", "usedBy": ["MS:ms0915-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-1:intro_audio"], "transcriptFr": "Au marché, Oka écoute bien. Exemple : il cherche une chose tressée, avec une anse, pour porter les courses. C’est le panier." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-1:prompt_audio"], "transcriptFr": "C’est un fruit long et jaune. On enlève sa peau pour le manger. Touche-le." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-1:help_audio"], "transcriptFr": "Cherche d’abord ce qui se mange. Puis trouve le fruit qui est long." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-1:positive_audio"], "transcriptFr": "Oui, c’est la banane : elle est longue et jaune." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-1:retry_audio"], "transcriptFr": "Pas encore. Écoute : un fruit, long et jaune." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-2-INTRO", "version": 2, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-2:intro_audio"], "transcriptFr": "Un autre exemple : Oka cherche un légume rond et rouge pour la sauce. C’est la tomate. Maintenant, écoute bien." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-2:prompt_audio"], "transcriptFr": "Maman veut faire cuire la sauce sur le feu. Dans quoi ? Touche-le." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-2:help_audio"], "transcriptFr": "On le pose sur le feu, on met la nourriture dedans et on peut le couvrir." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-2:positive_audio"], "transcriptFr": "Oui, la marmite sert à faire cuire la sauce." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-2:retry_audio"], "transcriptFr": "Pas encore. Cherche ce qui peut aller sur le feu." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-3:intro_audio"], "transcriptFr": "Encore un exemple : pour manger de la bouillie, Oka cherche un petit récipient rond. C’est le bol." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-3:prompt_audio"], "transcriptFr": "On peut le plier et le coudre pour faire un habit. Touche-le." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-3-HELP", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-3:help_audio"], "transcriptFr": "C’est souple. La couturière le coupe et le coud." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-3:positive_audio"], "transcriptFr": "Bravo, avec le tissu, on peut faire un habit." },
+      { "mediaId": "MED2-P04-VOICE-MS-0915-3-RETRY", "version": 2, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0915-3:retry_audio"], "transcriptFr": "Pas encore. Cherche ce qui est souple et se plie." }
+    ]
+  }
+}

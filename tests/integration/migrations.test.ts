@@ -175,10 +175,12 @@ describe("the reviewed journal", () => {
       [31, "0031_v2_not_assessed", 1797500000000],
       // V2 Phase 09-A: the forward 0032 (pilot programme table; prepared, not applied to production).
       [32, "0032_v2_pilot_programme", 1797600000000],
+      // V2 Phase 10-A: the forward 0033 (pilot programme window up to one school year; prepared, not applied to production).
+      [33, "0033_v2_programme_school_year", 1797700000000],
     ]);
     expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
     // Every general upgrade / atomicity block below uses ALL, so it now applies the reviewed 0024 and 0025 too.
-    expect(ALL).toBe(33);
+    expect(ALL).toBe(34);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });

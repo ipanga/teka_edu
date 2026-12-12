@@ -8,7 +8,8 @@ type Params = { params: Promise<{ childId: string }> };
 /**
  * TEKA-V2-P03: the family pilot of one child (docs/v2-phase03/FAMILY_API.md; wire:
  * src/shared/contracts/v2/pilot-transport.ts; service: src/server/v2/pilot/family.ts).
- * - GET  /api/v2/pilot/children/{childId}[?lessonVersionId=…]: the child's pilot view (pure read).
+ * - GET  /api/v2/pilot/children/{childId}[?lessonVersionId=…]: the child's pilot view (pure read), with the empty-day
+ *   revision suggestion (TEKA-V2-P10B, ../../../../../server/v2/pilot/library.ts pilotRevisionSuggestion).
  * - POST /api/v2/pilot/children/{childId}: { type: "open", lessonVersionId[, replay: true, replayFromKey] } or
  *   { type: "transition", request } (strict JSON). A resent replay intent answers its one successor run with
  *   Idempotent-Replay: true.
@@ -24,10 +25,11 @@ function notFound(): Response {
 
 export async function GET(req: Request, { params }: Params): Promise<Response> {
   if (!canUseV2()) return notFound();
-  const [{ withActor }, { learningAbort }, { lessonVersionParam, pilotAbort, pilotChildView }] = await Promise.all([
+  const [{ withActor }, { learningAbort }, { lessonVersionParam, pilotAbort }, { pilotChildViewWithRevision }] = await Promise.all([
     import("@/server/http/route"),
     import("@/server/learning/http"),
     import("@/server/v2/pilot/family"),
+    import("@/server/v2/pilot/library"),
   ]);
   const { childId } = await params;
   return withActor(
@@ -37,7 +39,8 @@ export async function GET(req: Request, { params }: Params): Promise<Response> {
       if (lesson === undefined) {
         return problem(422, "validation_failed", { requestId: ctx.requestId, errors: [{ field: "lessonVersionId", code: "invalid_lesson_version_id" }] });
       }
-      return json(200, await pilotChildView(ctx.tx, actor, childId, lesson));
+      // TEKA-V2-P10B: an empty day also names the latest earlier library lesson as a revision (read only, nothing recorded).
+      return json(200, await pilotChildViewWithRevision(ctx.tx, actor, childId, lesson));
     },
     { abort: (e, requestId) => pilotAbort(e, requestId) ?? learningAbort(e, requestId) },
   );

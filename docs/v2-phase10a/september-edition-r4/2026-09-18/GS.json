@@ -1,0 +1,139 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9020",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les métiers et leurs outils",
+      "parentSummaryFr": "Objectif travaillé : relier des objets à la cuisine, au jardinage ou à la couture. À la maison, nommez ensemble un objet et ce qu’on fait avec. Pour prolonger : choisir librement des couleurs de tissus pour une image de couture ; tous les choix conviennent. C’est facultatif.",
+      "objectiveIds": ["LAN.VOC.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b3-0918-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Un exemple : avec un marteau, on plante un clou. Le marteau sert à réparer. Ici, cherche à quoi sert chaque objet.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-HAMMER", "version": 1 },
+          "promptFr": "Range chaque objet : pour la cuisine ou pour le jardin.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A1-PROMPT", "version": 2 },
+          "helpFr": "Choisis un objet. Est-ce qu’on s’en sert pour préparer à manger, ou pour s’occuper des plantes ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A1-HELP", "version": 4 },
+          "positiveFr": "Oui : la marmite et la cuillère pour cuisiner, la pelle pour jardiner.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Imagine que tu tiens l’objet : que fais-tu avec ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A1-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "cuisine", "labelFr": "la cuisine", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN", "version": 1 } },
+              { "key": "jardin", "labelFr": "le jardinage", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED", "version": 1 } }
+            ],
+            "items": [
+              { "key": "pelle", "labelFr": "la pelle", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SHOVEL", "version": 1 }, "groupKey": "jardin" },
+              { "key": "marmite", "labelFr": "la marmite", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-POT", "version": 1 }, "groupKey": "cuisine" },
+              { "key": "cuillere", "labelFr": "la cuillère", "illustration": { "mediaId": "MED2-P04-ART-SPOON", "version": 1 }, "groupKey": "cuisine" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b3-0918-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Encore l’exemple du marteau : on dit à quoi il sert. Voici maintenant le coin couture et le coin cuisine.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-HAMMER", "version": 1 },
+          "promptFr": "Range chaque chose : pour la couture ou pour la cuisine.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A2-PROMPT", "version": 1 },
+          "helpFr": "Pour coudre, on assemble du tissu. Pour cuisiner, on prépare à manger.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : l’aiguille et le tissu pour coudre, la cuillère pour cuisiner.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Tu peux reprendre une image et la changer de coin.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A2-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "couture", "labelFr": "la couture", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-SEWING-CORNER", "version": 1 } },
+              { "key": "cuisine", "labelFr": "la cuisine", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN", "version": 1 } }
+            ],
+            "items": [
+              { "key": "cuillere", "labelFr": "la cuillère", "illustration": { "mediaId": "MED2-P04-ART-SPOON", "version": 1 }, "groupKey": "cuisine" },
+              { "key": "aiguille", "labelFr": "l’aiguille et le fil", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-NEEDLE", "version": 1 }, "groupKey": "couture" },
+              { "key": "tissu", "labelFr": "le tissu", "illustration": { "mediaId": "MED2-P04-ART-CLOTH", "version": 1 }, "groupKey": "couture" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b3-0918-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Comme avec le marteau, pense à ce qu’on fait avec chaque objet. Maintenant, il y a trois coins.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-HAMMER", "version": 1 },
+          "promptFr": "Range les six images : le jardinage, la couture ou la cuisine.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A3-PROMPT", "version": 2 },
+          "helpFr": "Prends une image à la fois et dis son nom. Qui s’en sert : qui jardine, coud ou cuisine ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A3-HELP", "version": 3 },
+          "positiveFr": "Oui, tout est à sa place. Si tu veux, choisis une couleur de tissu pour Oka : toutes conviennent.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A3-POS", "version": 3 },
+          "retryFr": "Pas encore. Cherche l’image qui n’est pas dans le bon coin.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0918-A3-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "jardin", "labelFr": "le jardinage", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED", "version": 1 } },
+              { "key": "couture", "labelFr": "la couture", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-SEWING-CORNER", "version": 1 } },
+              { "key": "cuisine", "labelFr": "la cuisine", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN", "version": 1 } }
+            ],
+            "items": [
+              { "key": "tissu", "labelFr": "le tissu", "illustration": { "mediaId": "MED2-P04-ART-CLOTH", "version": 1 }, "groupKey": "couture" },
+              { "key": "marmite", "labelFr": "la marmite", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-POT", "version": 1 }, "groupKey": "cuisine" },
+              { "key": "arrosoir", "labelFr": "l’arrosoir", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN", "version": 1 }, "groupKey": "jardin" },
+              { "key": "cuillere", "labelFr": "la cuillère", "illustration": { "mediaId": "MED2-P04-ART-SPOON", "version": 1 }, "groupKey": "cuisine" },
+              { "key": "pelle", "labelFr": "la pelle", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SHOVEL", "version": 1 }, "groupKey": "jardin" },
+              { "key": "aiguille", "labelFr": "l’aiguille et le fil", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-NEEDLE", "version": 1 }, "groupKey": "couture" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B2-GS-HAMMER", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un marteau.", "contentDetail": "One hammer, alone.", "usedBy": ["GS:gs-b3-0918-1:intro_illustration", "GS:gs-b3-0918-2:intro_illustration", "GS:gs-b3-0918-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un coin cuisine.", "contentDetail": "NEW. Group anchor: a simple cooking corner with a wooden shelf and a hearth. No cup, spoon, bowl or cooking pot, and no clothing.", "usedBy": ["GS:gs-b3-0918-1:group:cuisine", "GS:gs-b3-0918-2:group:cuisine", "GS:gs-b3-0918-3:group:cuisine"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un coin de jardin.", "contentDetail": "NEW. Group anchor: a small vegetable bed with young plants in dark soil. No tool, watering can or person.", "usedBy": ["GS:gs-b3-0918-1:group:jardin", "GS:gs-b3-0918-3:group:jardin"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-SEWING-CORNER", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un coin couture.", "contentDetail": "NEW. Group anchor: a small table with a sewing machine. No needle in hand, loose cloth or person.", "usedBy": ["GS:gs-b3-0918-2:group:couture", "GS:gs-b3-0918-3:group:couture"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-SHOVEL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une pelle.", "contentDetail": "One hand shovel with a wooden handle, alone.", "usedBy": ["GS:gs-b3-0918-1:item:pelle", "GS:gs-b3-0918-3:item:pelle"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-POT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une marmite.", "contentDetail": "NEW. One cooking pot with a lid, alone.", "usedBy": ["GS:gs-b3-0918-1:item:marmite", "GS:gs-b3-0918-3:item:marmite"] },
+      { "mediaId": "MED2-P04-ART-SPOON", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une cuillère.", "contentDetail": "One spoon, alone.", "usedBy": ["GS:gs-b3-0918-1:item:cuillere", "GS:gs-b3-0918-2:item:cuillere", "GS:gs-b3-0918-3:item:cuillere"] },
+      { "mediaId": "MED2-P04-ART-CLOTH", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un tissu.", "contentDetail": "One piece of cloth, alone.", "usedBy": ["GS:gs-b3-0918-2:item:tissu", "GS:gs-b3-0918-3:item:tissu"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-NEEDLE", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une aiguille avec du fil.", "contentDetail": "NEW. One large sewing needle with a coloured thread through its eye, alone.", "usedBy": ["GS:gs-b3-0918-2:item:aiguille", "GS:gs-b3-0918-3:item:aiguille"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un arrosoir.", "contentDetail": "NEW. One watering can, alone.", "usedBy": ["GS:gs-b3-0918-3:item:arrosoir"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-1:intro_audio"], "transcriptFr": "Un exemple : avec un marteau, on plante un clou. Le marteau sert à réparer. Ici, cherche à quoi sert chaque objet." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A1-PROMPT", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-1:prompt_audio"], "transcriptFr": "Range chaque objet : pour la cuisine ou pour le jardin." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A1-HELP", "version": 4, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-1:help_audio"], "transcriptFr": "Choisis un objet. Est-ce qu’on s’en sert pour préparer à manger, ou pour s’occuper des plantes ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-1:positive_audio"], "transcriptFr": "Oui : la marmite et la cuillère pour cuisiner, la pelle pour jardiner." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-1:retry_audio"], "transcriptFr": "Pas encore. Imagine que tu tiens l’objet : que fais-tu avec ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-2:intro_audio"], "transcriptFr": "Encore l’exemple du marteau : on dit à quoi il sert. Voici maintenant le coin couture et le coin cuisine." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-2:prompt_audio"], "transcriptFr": "Range chaque chose : pour la couture ou pour la cuisine." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-2:help_audio"], "transcriptFr": "Pour coudre, on assemble du tissu. Pour cuisiner, on prépare à manger." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-2:positive_audio"], "transcriptFr": "Oui : l’aiguille et le tissu pour coudre, la cuillère pour cuisiner." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-2:retry_audio"], "transcriptFr": "Pas encore. Tu peux reprendre une image et la changer de coin." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-3:intro_audio"], "transcriptFr": "Comme avec le marteau, pense à ce qu’on fait avec chaque objet. Maintenant, il y a trois coins." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A3-PROMPT", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-3:prompt_audio"], "transcriptFr": "Range les six images : le jardinage, la couture ou la cuisine." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A3-HELP", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-3:help_audio"], "transcriptFr": "Prends une image à la fois et dis son nom. Qui s’en sert : qui jardine, coud ou cuisine ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A3-POS", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-3:positive_audio"], "transcriptFr": "Oui, tout est à sa place. Si tu veux, choisis une couleur de tissu pour Oka : toutes conviennent." },
+      { "mediaId": "MED2-P04-VOICE-GS-0918-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0918-3:retry_audio"], "transcriptFr": "Pas encore. Cherche l’image qui n’est pas dans le bon coin." }
+    ]
+  }
+}

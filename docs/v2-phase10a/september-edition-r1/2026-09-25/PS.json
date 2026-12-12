@@ -1,0 +1,120 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9025",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le chat dort, le chat mange",
+      "parentSummaryFr": "Votre enfant écoute une petite phrase et choisit l’image du chat qui fait l’action : dormir, manger ou courir. Dans la journée, dites des phrases courtes sur ce que vous voyez faire.",
+      "objectiveIds": ["LAN.SYN.PS.01"],
+      "activities": [
+        {
+          "key": "d0925-dort",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Regarde comment je fais. J’entends « Oka marche ». Je cherche Oka qui marche. Le voilà !",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1 },
+          "promptFr": "Le chat dort.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A1-PROMPT", "version": 1 },
+          "helpFr": "Quand on dort, on se repose, les yeux fermés. Écoute : le chat dort.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, le chat dort. Chut !",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A1-POS", "version": 2 },
+          "retryFr": "Écoute encore : le chat dort. Regarde ce que fait chaque chat.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "mange", "labelFr": "le chat mange", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-CAT-EATS", "version": 1 } },
+              { "key": "dort", "labelFr": "le chat dort", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS", "version": 1 } }
+            ],
+            "correctKey": "dort"
+          }
+        },
+        {
+          "key": "d0925-mange",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "C’est toujours un chat. Écoute bien ce qu’il fait.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1 },
+          "promptFr": "Le chat mange.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A2-PROMPT", "version": 1 },
+          "helpFr": "Quand on mange, on met la nourriture dans la bouche. Écoute : le chat mange.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A2-HELP", "version": 1 },
+          "positiveFr": "Oui, le chat mange. Bon appétit !",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A2-POS", "version": 1 },
+          "retryFr": "Écoute encore : le chat mange. Regarde sa bouche.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "mange", "labelFr": "le chat mange", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-CAT-EATS", "version": 1 } },
+              { "key": "assis", "labelFr": "le chat est assis", "illustration": { "mediaId": "MED2-PILOT-ART-CAT", "version": 1 } },
+              { "key": "dort", "labelFr": "le chat dort", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS", "version": 1 } }
+            ],
+            "correctKey": "mange"
+          }
+        },
+        {
+          "key": "d0925-court",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Encore le chat. Cette fois, écoute une nouvelle petite phrase.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A3-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1 },
+          "promptFr": "Le chat court.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A3-PROMPT", "version": 1 },
+          "helpFr": "Courir, c’est aller très vite avec les pattes. Écoute : le chat court.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, le chat court. Comme il va vite !",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A3-POS", "version": 1 },
+          "retryFr": "Écoute encore : le chat court. Regarde ses pattes.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0925-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "dort", "labelFr": "le chat dort", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS", "version": 1 } },
+              { "key": "mange", "labelFr": "le chat mange", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-CAT-EATS", "version": 1 } },
+              { "key": "court", "labelFr": "le chat court", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-CAT-RUNS", "version": 1 } }
+            ],
+            "correctKey": "court"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka marche.", "contentDetail": "Oka marching, one foot clearly lifted, arms swinging. Same framing as OKA-STOP.", "usedBy": ["PS:d0925-dort:intro_illustration", "PS:d0925-mange:intro_illustration", "PS:d0925-court:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chat dort.", "contentDetail": "The same cat as MED2-PILOT-ART-CAT, curled up asleep, eyes closed, alone.", "usedBy": ["PS:d0925-dort:choice:dort", "PS:d0925-mange:choice:dort", "PS:d0925-court:choice:dort"] },
+      { "mediaId": "MED2-PILOT-ART-CAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chat assis.", "contentDetail": "One whole sitting cat, friendly, seen from the side or front. Also the intro picture of MS tri-3 (« le chat est un animal »), a round where no cat is on screen.", "usedBy": ["PS:d0925-mange:choice:assis"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-CAT-EATS", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chat mange.", "contentDetail": "NEW. The same cat as MED2-PILOT-ART-CAT, head down, clearly eating food from one small dish, alone. Same framing and visual weight as CAT-SLEEPS and CAT-RUNS.", "usedBy": ["PS:d0925-dort:choice:mange", "PS:d0925-mange:choice:mange", "PS:d0925-court:choice:mange"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-CAT-RUNS", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chat court.", "contentDetail": "NEW. The same cat as MED2-PILOT-ART-CAT, running in side view, legs fully stretched, eyes open, no dish, alone. Same framing and visual weight as CAT-SLEEPS and CAT-EATS.", "usedBy": ["PS:d0925-court:choice:court"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. J’entends « Oka marche ». Je cherche Oka qui marche. Le voilà !", "usedBy": ["PS:d0925-dort:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le chat dort.", "usedBy": ["PS:d0925-dort:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Quand on dort, on se repose, les yeux fermés. Écoute : le chat dort.", "usedBy": ["PS:d0925-dort:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A1-POS", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, le chat dort. Chut !", "usedBy": ["PS:d0925-dort:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : le chat dort. Regarde ce que fait chaque chat.", "usedBy": ["PS:d0925-dort:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "C’est toujours un chat. Écoute bien ce qu’il fait.", "usedBy": ["PS:d0925-mange:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le chat mange.", "usedBy": ["PS:d0925-mange:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Quand on mange, on met la nourriture dans la bouche. Écoute : le chat mange.", "usedBy": ["PS:d0925-mange:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, le chat mange. Bon appétit !", "usedBy": ["PS:d0925-mange:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : le chat mange. Regarde sa bouche.", "usedBy": ["PS:d0925-mange:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A3-INTRO", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Encore le chat. Cette fois, écoute une nouvelle petite phrase.", "usedBy": ["PS:d0925-court:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le chat court.", "usedBy": ["PS:d0925-court:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Courir, c’est aller très vite avec les pattes. Écoute : le chat court.", "usedBy": ["PS:d0925-court:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, le chat court. Comme il va vite !", "usedBy": ["PS:d0925-court:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0925-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : le chat court. Regarde ses pattes.", "usedBy": ["PS:d0925-court:retry_audio"] }
+    ]
+  }
+}

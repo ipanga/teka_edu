@@ -1,0 +1,131 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9019",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-17",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Neuf feuilles, neuf fourmis",
+      "parentSummaryFr": "Objectif travaillé : trouver autant de fourmis ou de feuilles que sur un modèle (jusqu’à 9), même quand elles sont placées autrement. À la maison, vous pouvez poser des cailloux et demander d’en mettre autant. C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b3-0917-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple : un poisson d’un côté, un poisson de l’autre. La place change, mais il y en a autant.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A1-INTRO", "version": 2 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE", "version": 1 },
+          "promptFr": "Touche le groupe qui a autant de fourmis qu’il y a de feuilles.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A1-PROMPT", "version": 1 },
+          "helpFr": "Compte les feuilles du modèle. Puis compte les fourmis de chaque groupe, une par une.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : cinq feuilles et cinq fourmis. Il y en a autant.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Recompte les feuilles, puis essaie un autre groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A1-RETRY", "version": 2 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-LEAF-5-COMPACT", "version": 1 }, "quantity": 5, "distribution": "compact" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-ANT-4-SPREAD", "version": 1 }, "quantity": 4, "distribution": "spread" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD", "version": 1 }, "quantity": 6, "distribution": "spread" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-ANT-5-SPREAD", "version": 1 }, "quantity": 5, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b3-0917-2",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Comme dans l’exemple, autant veut dire le même nombre. Cette fois, le modèle est un groupe de fourmis.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE", "version": 1 },
+          "promptFr": "Trouve autant de feuilles qu’il y a de fourmis.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A2-PROMPT", "version": 1 },
+          "helpFr": "Les feuilles sont serrées. Pointe chacune une seule fois en comptant.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A2-HELP", "version": 2 },
+          "positiveFr": "Oui : sept fourmis et sept feuilles.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Les nombres sont proches : recompte doucement.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A2-RETRY", "version": 1 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-ANT-7-SPREAD", "version": 1 }, "quantity": 7, "distribution": "spread" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-LEAF-7-COMPACT", "version": 1 }, "quantity": 7, "distribution": "compact" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-LEAF-8-COMPACT", "version": 1 }, "quantity": 8, "distribution": "compact" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-LEAF-6-COMPACT", "version": 1 }, "quantity": 6, "distribution": "compact" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b3-0917-3",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Rappelle-toi l’exemple : la place peut changer, le nombre dit s’il y en a autant. Voici beaucoup de feuilles.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE", "version": 1 },
+          "promptFr": "Quel groupe a autant de fourmis que le modèle a de feuilles ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A3-PROMPT", "version": 1 },
+          "helpFr": "Compte jusqu’au bout. Le dernier nombre que tu dis, c’est combien il y en a.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : neuf feuilles et neuf fourmis !",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A3-POS", "version": 3 },
+          "retryFr": "Pas encore. Recompte le modèle, puis les fourmis d’un autre groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0917-A3-RETRY", "version": 1 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-LEAF-9-COMPACT", "version": 1 }, "quantity": 9, "distribution": "compact" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-ANT-8-SPREAD", "version": 1 }, "quantity": 8, "distribution": "spread" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-ANT-9-SPREAD", "version": 1 }, "quantity": 9, "distribution": "spread" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-GS-ANT-7-SPREAD", "version": 1 }, "quantity": 7, "distribution": "spread" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "groupCanvas": { "grid": 40, "rule": "Group ids are ALIASES: every LEAF-Q-LAYOUT file is byte-for-byte the single sprite MED2-P04-ART-B3-GS-LEAF-SPRITE and every ANT-Q-LAYOUT file is byte-for-byte MED2-P04-ART-B3-GS-ANT-SPRITE. Never draw a collection. The player repeats the sprite at its fixed layout." },
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B3-GS-LEAF-SPRITE", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["GS"], "altFr": "Une feuille verte.", "contentDetail": "Alias, no new drawing: same bytes as the catalogue file MED2-PILOT-ART-LEAF version 2.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B3-GS-ANT-SPRITE", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["GS"], "altFr": "Une fourmi.", "contentDetail": "NEW. One simple dark brown ant seen from above, six legs, centred on a transparent or plain light square. It fills the same share of the square as the leaf sprite.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "D’un côté un poisson, de l’autre côté un poisson, placés différemment.", "contentDetail": "NEW. Worked example: two equal panels side by side, each with exactly one MED2-P04-ART-B2-MS-FISH at the same size: top left in the first panel, bottom right in the second.", "usedBy": ["GS:gs-b3-0917-1:intro_illustration", "GS:gs-b3-0917-2:intro_illustration", "GS:gs-b3-0917-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-LEAF-5-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une feuille verte.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-LEAF-SPRITE (same bytes).", "group": { "quantity": 5, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-GS-LEAF-SPRITE", "cells": [[16, 16], [24, 16], [12, 24], [20, 24], [28, 24]] }, "usedBy": ["GS:gs-b3-0917-1:model"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-ANT-4-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fourmi.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-ANT-SPRITE (same bytes).", "group": { "quantity": 4, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE", "cells": [[6, 6], [34, 6], [13, 20], [34, 34]] }, "usedBy": ["GS:gs-b3-0917-1:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fourmi.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-ANT-SPRITE (same bytes).", "group": { "quantity": 6, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE", "cells": [[6, 6], [20, 6], [27, 20], [6, 34], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b3-0917-1:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-ANT-5-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fourmi.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-ANT-SPRITE (same bytes).", "group": { "quantity": 5, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE", "cells": [[6, 6], [34, 6], [13, 20], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b3-0917-1:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-ANT-7-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fourmi.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-ANT-SPRITE (same bytes).", "group": { "quantity": 7, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE", "cells": [[6, 6], [34, 6], [13, 20], [27, 20], [6, 34], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b3-0917-2:model", "GS:gs-b3-0917-3:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-LEAF-7-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une feuille verte.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-LEAF-SPRITE (same bytes).", "group": { "quantity": 7, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-GS-LEAF-SPRITE", "cells": [[16, 12], [24, 12], [12, 20], [20, 20], [28, 20], [16, 28], [24, 28]] }, "usedBy": ["GS:gs-b3-0917-2:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-LEAF-8-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une feuille verte.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-LEAF-SPRITE (same bytes).", "group": { "quantity": 8, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-GS-LEAF-SPRITE", "cells": [[12, 12], [20, 12], [28, 12], [16, 20], [24, 20], [12, 28], [20, 28], [28, 28]] }, "usedBy": ["GS:gs-b3-0917-2:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-LEAF-6-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une feuille verte.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-LEAF-SPRITE (same bytes).", "group": { "quantity": 6, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-GS-LEAF-SPRITE", "cells": [[16, 12], [24, 12], [12, 20], [20, 20], [28, 20], [20, 28]] }, "usedBy": ["GS:gs-b3-0917-2:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-LEAF-9-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une feuille verte.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-LEAF-SPRITE (same bytes).", "group": { "quantity": 9, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-GS-LEAF-SPRITE", "cells": [[12, 12], [20, 12], [28, 12], [8, 20], [16, 20], [24, 20], [32, 20], [16, 28], [24, 28]] }, "usedBy": ["GS:gs-b3-0917-3:model"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-ANT-8-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fourmi.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-ANT-SPRITE (same bytes).", "group": { "quantity": 8, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE", "cells": [[6, 6], [20, 6], [34, 6], [13, 20], [27, 20], [6, 34], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b3-0917-3:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B3-GS-ANT-9-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fourmi.", "contentDetail": "Alias of MED2-P04-ART-B3-GS-ANT-SPRITE (same bytes).", "group": { "quantity": 9, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE", "cells": [[6, 6], [20, 6], [34, 6], [13, 15], [27, 15], [6, 25], [34, 25], [13, 34], [27, 34]] }, "usedBy": ["GS:gs-b3-0917-3:group:deuxieme"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A1-INTRO", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-1:intro_audio"], "transcriptFr": "Un exemple : un poisson d’un côté, un poisson de l’autre. La place change, mais il y en a autant." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-1:prompt_audio"], "transcriptFr": "Touche le groupe qui a autant de fourmis qu’il y a de feuilles." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-1:help_audio"], "transcriptFr": "Compte les feuilles du modèle. Puis compte les fourmis de chaque groupe, une par une." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-1:positive_audio"], "transcriptFr": "Oui : cinq feuilles et cinq fourmis. Il y en a autant." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A1-RETRY", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-1:retry_audio"], "transcriptFr": "Pas encore. Recompte les feuilles, puis essaie un autre groupe." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-2:intro_audio"], "transcriptFr": "Comme dans l’exemple, autant veut dire le même nombre. Cette fois, le modèle est un groupe de fourmis." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-2:prompt_audio"], "transcriptFr": "Trouve autant de feuilles qu’il y a de fourmis." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A2-HELP", "version": 2, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-2:help_audio"], "transcriptFr": "Les feuilles sont serrées. Pointe chacune une seule fois en comptant." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-2:positive_audio"], "transcriptFr": "Oui : sept fourmis et sept feuilles." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-2:retry_audio"], "transcriptFr": "Pas encore. Les nombres sont proches : recompte doucement." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-3:intro_audio"], "transcriptFr": "Rappelle-toi l’exemple : la place peut changer, le nombre dit s’il y en a autant. Voici beaucoup de feuilles." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-3:prompt_audio"], "transcriptFr": "Quel groupe a autant de fourmis que le modèle a de feuilles ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-3:help_audio"], "transcriptFr": "Compte jusqu’au bout. Le dernier nombre que tu dis, c’est combien il y en a." },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A3-POS", "version": 3, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-3:positive_audio"], "transcriptFr": "Oui : neuf feuilles et neuf fourmis !" },
+      { "mediaId": "MED2-P04-VOICE-GS-0917-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b3-0917-3:retry_audio"], "transcriptFr": "Pas encore. Recompte le modèle, puis les fourmis d’un autre groupe." }
+    ]
+  }
+}

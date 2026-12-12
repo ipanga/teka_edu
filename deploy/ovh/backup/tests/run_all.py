@@ -14,7 +14,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUITES = [os.path.join(HERE, n) for n in ("test_include.py", "test_receipt.py", "test_restore_unit.py", "test_db_recovery_unit.py",
                                                 "test_total_loss_gate.py", "test_lost_source_unit.py",
-                                                "test_v2_backup_coverage.py")]
+                                                "test_v2_backup_coverage.py", "test_media_ops_check.py")]
 NET = os.path.join(HERE, "..", "..", "network", "tests")
 
 
@@ -36,7 +36,7 @@ def main(argv):
         all_tests.addTests(loader.loadTestsFromModule(mod))
     res = unittest.TextTestRunner(verbosity=1).run(all_tests)
     left = os.listdir(tempfile.gettempdir()) if "--tmp" in argv else []
-    left = [x for x in left if x.startswith(("teka-bkeg-", "teka-receipt.", "teka-restore.", "teka-egress-", "teka-dbrec"))]
+    left = [x for x in left if x.startswith(("teka-bkeg-", "teka-receipt.", "teka-restore.", "teka-egress-", "teka-dbrec", "teka-mopc-"))]
     print(f"leftover disposable temp entries: {len(left)}")
     return 0 if res.wasSuccessful() and not left else 1
 

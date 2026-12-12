@@ -44,7 +44,7 @@ type RouteRow = {
 
 type EditionRow = PilotMediaEditionRow & { id: string; lesson_key: string; version_no: number; grade_code: string; assignment_date: string };
 
-type Eligible = { row: EditionRow; lesson: PilotPlayerLesson; domain: LibraryDomainCode };
+type Eligible = { row: EditionRow; lesson: PilotPlayerLesson; domain: LibraryDomainCode; /** A visible edition of the child's CURRENT route (not an earlier class's completed one). */ route: boolean };
 
 /**
  * TEKA-V2-P07D (review MAJOR-1, safe default until the owner decides otherwise): a completed run counts as « terminé »
@@ -149,12 +149,13 @@ async function eligibleEditions(tx: ContextTx, view: PilotChildViewWire, pin: st
   const known = new Set(listed.map((row) => row.id));
 
   for (const row of [...listed, ...past.filter((p) => !known.has(p.id))]) {
+    const route = known.has(row.id);
     if (row.digest_ok !== true || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/.test(row.lesson_key)) continue;
     const parsed = pilotLesson.safeParse(row.content);
     if (!parsed.success || parsed.data.activities.length !== row.activity_count) continue;
     const domain = libraryDomainOf(parsed.data.objectiveIds, row.grade_code);
     if (!domain) continue;
-    scope.editions.push({ row, lesson: { lessonId: row.lesson_key, version: row.version_no, content: parsed.data }, domain });
+    scope.editions.push({ row, lesson: { lessonId: row.lesson_key, version: row.version_no, content: parsed.data }, domain, route });
   }
   return scope;
 }
@@ -243,6 +244,41 @@ export async function pilotLibraryView(tx: ContextTx, actor: Identity, childId: 
     });
   }
   return { enabled: true, gradeCode, canPlay, entries };
+}
+
+/**
+ * TEKA-V2-P10B (owner decision 2026-12-12, empty day): the revision offered when the day has no plan. It is the most recent
+ * lesson of the child's CURRENT route that this library lists (same rules: visible pointer, published release, approval,
+ * digest, contract, domain) with a date BEFORE the view's day; null when the view is not enabled, has a plan, or nothing
+ * earlier is listed. Pure read: the library plays it as an in-memory revision (nothing is recorded or counted), and the
+ * daily plan, the writes and the media grants are unchanged.
+ */
+export async function pilotRevisionSuggestion(tx: ContextTx, view: PilotChildViewWire): Promise<PilotChildViewWire["revision"]> {
+  if (!view.enabled || view.plans.length > 0 || view.placement.source !== "v2_enrollment") return null;
+  const scope = await eligibleEditions(tx, view);
+  let best: Eligible | null = null;
+  for (const e of scope?.editions ?? []) {
+    if (!e.route || e.row.assignment_date >= view.date.day) continue;
+    // The route's editions are listed by (date, slot): the first one of the latest date is its first slot.
+    if (!best || e.row.assignment_date > best.row.assignment_date) best = e;
+  }
+  return best ? { lessonVersionId: best.row.id, date: best.row.assignment_date, titleFr: best.lesson.content.titleFr } : null;
+}
+
+/** The child view with the empty-day revision (GET /api/v2/pilot/children/{childId}); the view itself is unchanged. */
+export async function pilotChildViewWithRevision(tx: ContextTx, actor: Identity, childId: string, lessonVersionId: string | null): Promise<PilotChildViewWire> {
+  const view = await pilotChildView(tx, actor, childId, lessonVersionId);
+  // The suggestion is optional: it runs in its own savepoint, and any failure there (timeout, a bad row) rolls back to the
+  // savepoint and leaves the plain empty day, instead of failing the whole child home (P10B review MINOR-3).
+  let revision: PilotChildViewWire["revision"] = null;
+  if (view.enabled && view.plans.length === 0) {
+    try {
+      revision = await tx.transaction(async (sp) => pilotRevisionSuggestion(sp as ContextTx, view));
+    } catch {
+      revision = null;
+    }
+  }
+  return revision ? { ...view, revision } : view;
 }
 
 /**

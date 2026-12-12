@@ -73,6 +73,11 @@ export const FAMILY_COPY = {
   greeting: (name: string) => `Bonjour ${name} ! Je suis Oka. Touche le gros bouton vert pour jouer avec moi.`,
   greetingDone: (name: string) => `Bravo ${name} ! Tes jeux du jour sont finis.`,
   greetingEmpty: (name: string) => `Bonjour ${name} ! Il n’y a pas de jeu aujourd’hui.`,
+  // TEKA-V2-P10B (owner decision 2026-12-12, empty day): an earlier lesson to play again in the library (nothing recorded).
+  greetingRevision: (name: string) => `Bonjour ${name} ! Pas de nouveau jeu aujourd’hui. On rejoue un jeu que tu connais ?`,
+  revisionInvite: (title: string) => `Tu peux rejouer « ${title} » pour t’entraîner.`,
+  revisionPlay: "Rejouer",
+  revisionPlayName: (title: string) => `Rejouer « ${title} » dans la Bibliothèque`,
   today: "Jeux du jour",
   // Vacation learning days (calendar policy "recommend"): optional, never late, nothing to catch up.
   greetingVacation: (name: string) => `Bonjour ${name} ! C’est les vacances. Si tu en as envie, touche le gros bouton vert pour jouer avec moi.`,
@@ -170,7 +175,12 @@ export const FAMILY_COPY = {
 
   // Plans.
   plansHeading: (day: string) => `Jeux du ${day}`,
-  plansEmpty: "Pas de jeu prévu ce jour-là. Tu peux revoir des jeux dans la Bibliothèque.",
+  plansEmpty: "Pas de nouvelle leçon aujourd’hui.",
+  // TEKA-V2-P10B: the parent's words for the same empty day (no new lesson; the library stays open; nothing recorded there).
+  plansEmptyParent:
+    "Aucune nouvelle leçon n’est disponible pour ce jour. La Bibliothèque reste ouverte pour réviser : les jeux rejoués n’y sont pas enregistrés.",
+  revisionParent: (title: string, day: string) => `Révision proposée : « ${title} », leçon du ${day}.`,
+  revisionParentLink: "Ouvrir dans la Bibliothèque",
   plansNeedPlacement: "Les jeux de l’enfant apparaîtront ici dès que sa classe sera confirmée.",
   planMeta: (grade: string, day: string, count: number, vacation = false) =>
     `${grade} · ${day} · ${count} activité${count > 1 ? "s" : ""}${vacation ? " · facultative (vacances)" : ""}`,

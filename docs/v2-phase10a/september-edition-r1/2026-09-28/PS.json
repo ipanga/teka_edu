@@ -1,0 +1,125 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9026",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Ma petite journée",
+      "parentSummaryFr": "Votre enfant met dans l’ordre trois moments familiers : se réveiller, manger, dormir. Ensuite, invitez-le à raconter ou montrer sa propre journée avec vous. Tout ordre qui correspond à sa journée est accepté.",
+      "objectiveIds": ["TEM.TIME.PS.01"],
+      "activities": [
+        {
+          "key": "d0928-oka",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Regarde comment on range. D’abord on mouille les mains, ensuite on les savonne, puis on les sèche.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Range la journée d’Oka : le réveil, le repas, le sommeil.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A1-PROMPT", "version": 1 },
+          "helpFr": "Oka ouvre les yeux d’abord. La nuit, il dort. Le repas est entre les deux.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A1-HELP", "version": 1 },
+          "positiveFr": "Oka se réveille, puis il mange, et enfin il dort.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A1-POS", "version": 2 },
+          "retryFr": "Regarde encore. Quel moment vient en premier ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A1-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "reveil", "labelFr": "Oka se réveille", "illustration": { "mediaId": "MED2-P04-ART-WAKE", "version": 1 } },
+              { "key": "repas", "labelFr": "Oka mange", "illustration": { "mediaId": "MED2-P04-ART-SNACK", "version": 1 } },
+              { "key": "sommeil", "labelFr": "Oka dort", "illustration": { "mediaId": "MED2-P04-ART-SLEEP", "version": 1 } }
+            ],
+            "startOrder": ["sommeil", "reveil", "repas"]
+          }
+        },
+        {
+          "key": "d0928-enfant",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Maintenant, voici la journée d’un enfant. Pense au début, puis à la suite.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "L’enfant se réveille, mange le matin, puis dort la nuit. Range les images.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A2-PROMPT", "version": 1 },
+          "helpFr": "D’abord, il ouvre les yeux. Ensuite, il est à table. À la fin, il fait nuit.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A2-HELP", "version": 1 },
+          "positiveFr": "Le réveil, le repas, puis le sommeil. Tu as raconté la journée.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A2-POS", "version": 1 },
+          "retryFr": "Essayons encore. Que fait l’enfant en premier ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A2-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "reveil", "labelFr": "se réveiller", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE", "version": 1 } },
+              { "key": "repas", "labelFr": "manger", "illustration": { "mediaId": "MED2-P04-ART-BREAKFAST-DAWN", "version": 1 } },
+              { "key": "sommeil", "labelFr": "dormir", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP", "version": 1 } }
+            ],
+            "startOrder": ["repas", "sommeil", "reveil"]
+          }
+        },
+        {
+          "key": "d0928-soir",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Pour finir, le soir : le repas, le pyjama, puis le sommeil.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Range le soir : manger, mettre le pyjama, dormir.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A3-PROMPT", "version": 1 },
+          "helpFr": "D’abord l’enfant mange. Ensuite il s’habille pour la nuit. Puis il dort.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A3-HELP", "version": 1 },
+          "positiveFr": "Oui ! Maintenant, raconte ou montre ta journée à un grand.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A3-POS", "version": 1 },
+          "retryFr": "Regarde encore les images du soir. Écoute : manger, pyjama, dormir.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0928-A3-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "repas", "labelFr": "manger", "illustration": { "mediaId": "MED2-P04-ART-SUPPER-LAMP", "version": 1 } },
+              { "key": "pyjama", "labelFr": "mettre le pyjama", "illustration": { "mediaId": "MED2-P04-ART-PYJAMA-DUSK", "version": 1 } },
+              { "key": "sommeil", "labelFr": "dormir", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP", "version": 1 } }
+            ],
+            "startOrder": ["pyjama", "sommeil", "repas"]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.", "contentDetail": "Worked example only: three equal panels left to right: wet hands under water, soapy hands, hands dried with a cloth. No day-moment scene, sun, moon or bed.", "usedBy": ["PS:d0928-oka:intro_illustration", "PS:d0928-enfant:intro_illustration", "PS:d0928-soir:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-WAKE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka se réveille. Le soleil se lève.", "contentDetail": "Oka wakes up in bed at sunrise.", "usedBy": ["PS:d0928-oka:item:reveil"] },
+      { "mediaId": "MED2-P04-ART-SNACK", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka mange à table. Le soleil est haut.", "contentDetail": "Oka eats at a table with the sun high.", "usedBy": ["PS:d0928-oka:item:repas"] },
+      { "mediaId": "MED2-P04-ART-SLEEP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka dort. La lune brille.", "contentDetail": "Oka sleeps while the moon shines.", "usedBy": ["PS:d0928-oka:item:sommeil"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant se réveille au lever du jour.", "contentDetail": "NEW. The same child as BREAKFAST-DAWN sitting up in bed, stretching, eyes just open, rising sun clearly visible in the window. No food.", "usedBy": ["PS:d0928-enfant:item:reveil"] },
+      { "mediaId": "MED2-P04-ART-BREAKFAST-DAWN", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant prend le petit déjeuner au lever du jour.", "contentDetail": "NEW. One child eating at a table, rising sun clearly visible in the window.", "usedBy": ["PS:d0928-enfant:item:repas"] },
+      { "mediaId": "MED2-P04-ART-SUPPER-LAMP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant dîne à la lumière d’une lampe.", "contentDetail": "NEW. One child eating, lit lamp, dark blue window with moon.", "usedBy": ["PS:d0928-soir:item:repas"] },
+      { "mediaId": "MED2-P04-ART-PYJAMA-DUSK", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant met son pyjama à la nuit tombée.", "contentDetail": "NEW. One child putting on pyjamas, lit lamp, dark window with stars.", "usedBy": ["PS:d0928-soir:item:pyjama"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant dort la nuit.", "contentDetail": "NEW. The same child as CHILD-WAKE and BREAKFAST-DAWN, in the same bed, lying asleep with eyes closed, dark window with moon. No lamp-lit activity, no food.", "usedBy": ["PS:d0928-enfant:item:sommeil", "PS:d0928-soir:item:sommeil"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment on range. D’abord on mouille les mains, ensuite on les savonne, puis on les sèche.", "usedBy": ["PS:d0928-oka:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Range la journée d’Oka : le réveil, le repas, le sommeil.", "usedBy": ["PS:d0928-oka:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oka ouvre les yeux d’abord. La nuit, il dort. Le repas est entre les deux.", "usedBy": ["PS:d0928-oka:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A1-POS", "version": 2, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oka se réveille, puis il mange, et enfin il dort.", "usedBy": ["PS:d0928-oka:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore. Quel moment vient en premier ?", "usedBy": ["PS:d0928-oka:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Maintenant, voici la journée d’un enfant. Pense au début, puis à la suite.", "usedBy": ["PS:d0928-enfant:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "L’enfant se réveille, mange le matin, puis dort la nuit. Range les images.", "usedBy": ["PS:d0928-enfant:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "D’abord, il ouvre les yeux. Ensuite, il est à table. À la fin, il fait nuit.", "usedBy": ["PS:d0928-enfant:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le réveil, le repas, puis le sommeil. Tu as raconté la journée.", "usedBy": ["PS:d0928-enfant:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Essayons encore. Que fait l’enfant en premier ?", "usedBy": ["PS:d0928-enfant:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pour finir, le soir : le repas, le pyjama, puis le sommeil.", "usedBy": ["PS:d0928-soir:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Range le soir : manger, mettre le pyjama, dormir.", "usedBy": ["PS:d0928-soir:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "D’abord l’enfant mange. Ensuite il s’habille pour la nuit. Puis il dort.", "usedBy": ["PS:d0928-soir:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui ! Maintenant, raconte ou montre ta journée à un grand.", "usedBy": ["PS:d0928-soir:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0928-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore les images du soir. Écoute : manger, pyjama, dormir.", "usedBy": ["PS:d0928-soir:retry_audio"] }
+    ]
+  }
+}

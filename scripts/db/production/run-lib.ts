@@ -8,7 +8,7 @@ import { EDITORIAL_PROVISION_MESSAGES, EditorialProvisionRefused } from "../../o
 import { sqlStateOf } from "../../operator/safe-output";
 import { InputCancelled } from "../../operator/tty";
 import { ProductionDbError } from "./production-db";
-import { validateProgramme, type ProgrammeCommand } from "./programme-lib";
+import { validateExtension, validateProgramme, type ProgrammeCommand } from "./programme-lib";
 
 const HEX64 = /^[0-9a-f]{64}$/;
 /** A migration tag of the drizzle journal, e.g. 0026_v2_release. */
@@ -27,10 +27,12 @@ const usage = (issue: string) => new ProductionDbError("usage", [issue]);
 
 export function parseCommand(argv: readonly string[]): ParsedCommand {
   const [op, ...rest0] = argv;
-  // pilot-programme takes its action as the first word: record | remove | verify (Phase 09-A review #15 MAJOR-1).
+  // pilot-programme takes its action as the first word: record | extend | remove | verify (Phase 09-A review #15 MAJOR-1; extend: Phase 10-A).
   const action = op === "pilot-programme" ? rest0[0] : undefined;
   const rest = op === "pilot-programme" ? rest0.slice(1) : rest0;
   const flags = new Map<string, string | true>();
+  // TD-88: --allow-missing is the one repeatable option (each value GRADE:YYYY-MM-DD or a comma-separated list).
+  const allowMissing: string[] = [];
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i]!;
     let name: string;
@@ -44,12 +46,22 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
     } else if (a.startsWith("--expect-final-tag=")) {
       name = "--expect-final-tag";
       value = a.slice("--expect-final-tag=".length);
-    } else if (a === "--fresh" || a === "--execute") {
+    } else if (a === "--allow-unpublished") {
+      // TD-88 (owner decision 2026-12-12): the whole-range switch is withdrawn; refused with the replacement named, so an
+      // operator copying an earlier runbook line gets a clear answer instead of « unknown argument ».
+      throw usage("--allow-unpublished is withdrawn (TD-88): list each accepted unpublished lesson day with --allow-missing GRADE:YYYY-MM-DD (repeatable or comma-separated); the list must equal the missing set");
+    } else if (a === "--allow-missing") {
+      const next = rest[i + 1];
+      if (next === undefined || next.startsWith("--")) throw usage(`${a} needs a value`);
+      allowMissing.push(next);
+      i++;
+      continue;
+    } else if (a === "--fresh" || a === "--execute" || a === "--allow-shrink") {
       name = a;
       value = true;
     } else if (
       a === "--role" || a === "--reason" || a === "--operator" || a === "--expect-final-tag" || a === "--accept-changed-applied" ||
-      a === "--starts-on" || a === "--recorded-by" || a === "--reference"
+      a === "--starts-on" || a === "--recorded-by" || a === "--reference" || a === "--last-lesson-date"
     ) {
       const next = rest[i + 1];
       if (next === undefined || next.startsWith("--")) throw usage(`${a} needs a value`);
@@ -64,6 +76,7 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
   }
   const allow = (names: readonly string[]) => {
     for (const k of flags.keys()) if (!names.includes(k)) throw usage(`${k} does not apply to this operation`);
+    if (allowMissing.length > 0 && !names.includes("--allow-missing")) throw usage("--allow-missing does not apply to this operation");
   };
   switch (op) {
     case "verify":
@@ -113,14 +126,25 @@ export function parseCommand(argv: readonly string[]): ParsedCommand {
         return { op, programme: { action, execute: flags.has("--execute") } };
       }
       if (action === "record") {
-        allow(["--execute", "--starts-on", "--recorded-by", "--reference"]);
+        allow(["--execute", "--starts-on", "--last-lesson-date", "--recorded-by", "--reference", "--allow-missing", "--allow-shrink"]);
         const startsOn = flags.get("--starts-on");
+        const last = flags.get("--last-lesson-date");
         const recordedBy = flags.get("--recorded-by");
         const reference = flags.get("--reference");
         if (typeof startsOn !== "string" || typeof recordedBy !== "string" || typeof reference !== "string") throw usage("pilot-programme record needs --starts-on, --recorded-by and --reference");
-        return { op, programme: { action, execute: flags.has("--execute"), ...validateProgramme({ startsOn, recordedBy, reference }) } };
+        const lastLessonDate = typeof last === "string" ? last : undefined;
+        return { op, programme: { action, execute: flags.has("--execute"), ...validateProgramme({ startsOn, lastLessonDate, recordedBy, reference, allowMissing, allowShrink: flags.has("--allow-shrink") }) } };
       }
-      throw usage("pilot-programme needs record, remove or verify");
+      if (action === "extend") {
+        // Phase 10-A: only the last lesson date moves (later); allowed while the pilot runs (programme-lib.ts).
+        allow(["--execute", "--last-lesson-date", "--recorded-by", "--reference", "--allow-missing"]);
+        const last = flags.get("--last-lesson-date");
+        const recordedBy = flags.get("--recorded-by");
+        const reference = flags.get("--reference");
+        if (typeof last !== "string" || typeof recordedBy !== "string" || typeof reference !== "string") throw usage("pilot-programme extend needs --last-lesson-date, --recorded-by and --reference");
+        return { op, programme: { action, execute: flags.has("--execute"), ...validateExtension({ lastLessonDate: last, recordedBy, reference, allowMissing }) } };
+      }
+      throw usage("pilot-programme needs record, extend, remove or verify");
     }
     default:
       throw usage("operation must be verify, migrate, curriculum, seal, provision-role or pilot-programme");

@@ -1,0 +1,113 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9019",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-17",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Parce que, puis, dans",
+      "parentSummaryFr": "Avec vous, votre enfant allonge une petite phrase en ajoutant un lieu avec « dans », une suite avec « puis » ou une raison avec « parce que ». Donnez le modèle, puis laissez-le essayer. Rien n’est noté ; écouter ou montrer, c’est déjà participer.",
+      "objectiveIds": ["LAN.SYN.MS.02"],
+      "activities": [
+        {
+          "key": "ms0917-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Écoute le modèle. Oka est là. Où ? Oka est dans la maison. « Dans la maison » dit l’endroit.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE", "version": 1 },
+          "promptFr": "Avec un adulte, dis où est Oka avec le mot « dans ».",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-1-PROMPT", "version": 9 },
+          "helpFr": "Regarde autour d’Oka. Tu peux commencer par : Oka est dans…",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-1-HELP", "version": 1 },
+          "positiveFr": "Ce jeu est fini. Merci d’avoir parlé ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-1-POS", "version": 1 },
+          "retryFr": "Vous pouvez redire la phrase ensemble, tranquillement.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-1-RETRY", "version": 1 },
+          "params": {
+            "steps": [{ "key": "jardin", "labelFr": "dans", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN", "version": 1 } }],
+            "adultPromptFr": "Dites « Oka est », puis attendez. Proposez « dans le jardin » et dites la phrase entière. L’enfant peut la répéter en partie. Accueillez ses mots, sans noter."
+          }
+        },
+        {
+          "key": "ms0917-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Écoute le modèle : Oka se lave les mains, puis il passe à table. « Puis » dit ce qui vient après.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH", "version": 1 },
+          "promptFr": "Avec un adulte, raconte les deux images avec le mot « puis ».",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-2-PROMPT", "version": 1 },
+          "helpFr": "D’abord, Oka mange. Qu’est-ce qu’il fait après ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-2-HELP", "version": 1 },
+          "positiveFr": "L’histoire est finie. Merci de l’avoir racontée ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-2-POS", "version": 1 },
+          "retryFr": "Vous pouvez raconter les images encore une fois.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-2-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "manger", "labelFr": "d’abord", "illustration": { "mediaId": "MED2-P04-ART-SNACK", "version": 1 } },
+              { "key": "ranger", "labelFr": "puis", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR", "version": 1 } }
+            ],
+            "adultPromptFr": "Montrez la première image et dites « Oka mange ». Montrez la seconde et dites « puis ». Laissez l’enfant continuer s’il le veut, puis redites la phrase entière."
+          }
+        },
+        {
+          "key": "ms0917-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Écoute le modèle : Oka se lave les mains parce qu’il va manger. « Parce que » dit pourquoi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH", "version": 1 },
+          "promptFr": "Avec un adulte, dis pourquoi Oka rentre, avec « parce que ».",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-3-PROMPT", "version": 1 },
+          "helpFr": "Regarde le ciel. Tu peux dire : Oka rentre à la maison parce que…",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-3-HELP", "version": 1 },
+          "positiveFr": "Le jeu des phrases est fini. Merci pour ce moment.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-3-POS", "version": 1 },
+          "retryFr": "Vous pouvez chercher une autre raison ensemble.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0917-3-RETRY", "version": 1 },
+          "params": {
+            "steps": [{ "key": "rentrer", "labelFr": "parce que", "illustration": { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1 } }],
+            "adultPromptFr": "Demandez « Pourquoi Oka rentre-t-il ? ». Acceptez toute raison sensée et redites-la avec « parce que », par exemple « parce que le soir arrive ». N’exigez pas de répétition."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. Oka drawn as in the existing Oka scenes. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka est dans la maison.", "contentDetail": "NEW. Same Oka as in the existing Oka scenes, standing clearly inside a house: walls, floor and a window seen from indoors. Nothing else happening.", "usedBy": ["MS:ms0917-1:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka est dans le jardin.", "contentDetail": "NEW. Same Oka and same pose and framing as MED2-P04-ART-B3-MS-OKA-HOUSE, standing outdoors among plants in a garden with a tree.", "usedBy": ["MS:ms0917-1:item:jardin"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka se lave les mains avant le repas.", "contentDetail": "NEW. Oka matching MED2-P04-ART-SNACK (same table and high sun) washing at a basin; the food waits untouched.", "usedBy": ["MS:ms0917-2:intro_illustration", "MS:ms0917-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-SNACK", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka mange à table. Le soleil est haut.", "contentDetail": "Oka eats at a table with the sun high.", "usedBy": ["MS:ms0917-2:item:manger"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka range son bol vide.", "contentDetail": "NEW. Oka matching MED2-P04-ART-SNACK (same table and high sun) carrying the clearly empty bowl away.", "usedBy": ["MS:ms0917-2:item:ranger"] },
+      { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka rentre à la maison. Le soleil se couche.", "contentDetail": "Oka returns home with a backpack at sunset.", "usedBy": ["MS:ms0917-3:item:rentrer"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-1:intro_audio"], "transcriptFr": "Écoute le modèle. Oka est là. Où ? Oka est dans la maison. « Dans la maison » dit l’endroit." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-1-PROMPT", "version": 9, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-1:prompt_audio"], "transcriptFr": "Avec un adulte, dis où est Oka avec le mot « dans »." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-1:help_audio"], "transcriptFr": "Regarde autour d’Oka. Tu peux commencer par : Oka est dans…" },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-1:positive_audio"], "transcriptFr": "Ce jeu est fini. Merci d’avoir parlé ensemble." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-1:retry_audio"], "transcriptFr": "Vous pouvez redire la phrase ensemble, tranquillement." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-2:intro_audio"], "transcriptFr": "Écoute le modèle : Oka se lave les mains, puis il passe à table. « Puis » dit ce qui vient après." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-2:prompt_audio"], "transcriptFr": "Avec un adulte, raconte les deux images avec le mot « puis »." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-2:help_audio"], "transcriptFr": "D’abord, Oka mange. Qu’est-ce qu’il fait après ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-2:positive_audio"], "transcriptFr": "L’histoire est finie. Merci de l’avoir racontée ensemble." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-2:retry_audio"], "transcriptFr": "Vous pouvez raconter les images encore une fois." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-3:intro_audio"], "transcriptFr": "Écoute le modèle : Oka se lave les mains parce qu’il va manger. « Parce que » dit pourquoi." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-3:prompt_audio"], "transcriptFr": "Avec un adulte, dis pourquoi Oka rentre, avec « parce que »." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-3:help_audio"], "transcriptFr": "Regarde le ciel. Tu peux dire : Oka rentre à la maison parce que…" },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-3:positive_audio"], "transcriptFr": "Le jeu des phrases est fini. Merci pour ce moment." },
+      { "mediaId": "MED2-P04-VOICE-MS-0917-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0917-3:retry_audio"], "transcriptFr": "Vous pouvez chercher une autre raison ensemble." }
+    ]
+  }
+}

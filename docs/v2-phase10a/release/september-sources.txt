@@ -1,0 +1,76 @@
+# Phase 10-A CONTENT (2026-12-12): approved-document candidates of every September 2026 slot (66), one line per slot,
+# for pilot_manifest_09a1.py --source and cli.ts build-pilot --sources (a slot named twice is refused).
+# 2026-09-01..11 (27 pilot slots): exactly the 09-A.2 pilot sources (freeze-final-11/13 source-overrides.txt +
+#   docs/v2-phase09a2/release/pilot-base-sources.txt), except 2026-09-09-PS (not published; Phase 10-A correction c1:
+#   A3-POS @1 -> @2). The 24 published documents are unchanged byte for byte.
+# 2026-09-14..30 (39 slots): september-edition-r1 = the 09-A.1 pilot-manifest model's intended document (r5 corrected
+#   candidate / 07-D.1 corrected edition / current release) with ONLY the audio refs moved to the shipping versions of
+#   the 09-A.1/09-A.2 corrections (apply_regen_to_pilot_09a1.py); september-edition-r2 = r1 + Phase 10-A corrections
+#   (2026-09-14-MS c2 D4, 2026-09-16-GS c2 G1); content/v2/september = current release document unchanged.
+# Nothing here is an approval: educator validation and media rights stay open for every lesson.
+--source 2026-09-01-GS=docs/v2-phase09a2/pilot-edition-base/2026-09-01/GS.json
+--source 2026-09-01-MS=docs/v2-phase09a2/pilot-edition-r2/2026-09-01/MS.json
+--source 2026-09-01-PS=docs/v2-phase09a2/pilot-edition-r2/2026-09-01/PS.json
+--source 2026-09-02-GS=content/v2/september/2026-09-02/GS.json
+--source 2026-09-02-MS=docs/v2-phase09a2/pilot-edition-r2/2026-09-02/MS.json
+--source 2026-09-02-PS=docs/v2-phase09a2/pilot-edition-r2/2026-09-02/PS.json
+--source 2026-09-03-GS=docs/v2-phase09a2/pilot-edition-r4/2026-09-03/GS.json
+--source 2026-09-03-MS=docs/v2-phase09a2/pilot-edition-r2/2026-09-03/MS.json
+--source 2026-09-03-PS=docs/v2-phase09a2/pilot-edition-r2/2026-09-03/PS.json
+--source 2026-09-04-GS=docs/v2-phase09a2/pilot-edition-r2/2026-09-04/GS.json
+--source 2026-09-04-MS=docs/v2-phase09a2/pilot-edition-r2/2026-09-04/MS.json
+--source 2026-09-04-PS=docs/v2-phase09a2/pilot-edition-r3/2026-09-04/PS.json
+--source 2026-09-07-GS=docs/v2-phase09a2/pilot-edition-r2/2026-09-07/GS.json
+--source 2026-09-07-MS=docs/v2-phase07d1/content/candidates/september/2026-09-07/MS.json
+--source 2026-09-07-PS=docs/v2-phase09a2/pilot-edition-r2/2026-09-07/PS.json
+--source 2026-09-08-GS=docs/v2-phase09a2/pilot-edition-r2/2026-09-08/GS.json
+--source 2026-09-08-MS=docs/v2-phase09a2/pilot-edition-r3/2026-09-08/MS.json
+--source 2026-09-08-PS=docs/v2-phase09a2/pilot-edition-r2/2026-09-08/PS.json
+--source 2026-09-09-GS=docs/v2-phase09a2/pilot-edition-r2/2026-09-09/GS.json
+--source 2026-09-09-MS=docs/v2-phase09a2/pilot-edition-r2/2026-09-09/MS.json
+--source 2026-09-09-PS=docs/v2-phase10a/september-edition-r2/2026-09-09/PS.json
+--source 2026-09-10-GS=docs/v2-phase09a2/pilot-edition-r2/2026-09-10/GS.json
+--source 2026-09-10-MS=docs/v2-phase09a2/pilot-edition-r2/2026-09-10/MS.json
+--source 2026-09-10-PS=content/v2/september/2026-09-10/PS.json
+--source 2026-09-11-GS=docs/v2-phase09a2/pilot-edition-r2/2026-09-11/GS.json
+--source 2026-09-11-MS=docs/v2-phase09a2/pilot-edition-base/2026-09-11/MS.json
+--source 2026-09-11-PS=docs/v2-phase09a2/pilot-edition-r2/2026-09-11/PS.json
+--source 2026-09-14-GS=docs/v2-phase10a/september-edition-r1/2026-09-14/GS.json
+--source 2026-09-14-MS=docs/v2-phase10a/september-edition-r2/2026-09-14/MS.json
+--source 2026-09-14-PS=docs/v2-phase10a/september-edition-r1/2026-09-14/PS.json
+--source 2026-09-15-GS=docs/v2-phase10a/september-edition-r1/2026-09-15/GS.json
+--source 2026-09-15-MS=docs/v2-phase10a/september-edition-r1/2026-09-15/MS.json
+--source 2026-09-15-PS=docs/v2-phase10a/september-edition-r1/2026-09-15/PS.json
+--source 2026-09-16-GS=docs/v2-phase10a/september-edition-r2/2026-09-16/GS.json
+--source 2026-09-16-MS=docs/v2-phase10a/september-edition-r1/2026-09-16/MS.json
+--source 2026-09-16-PS=docs/v2-phase10a/september-edition-r1/2026-09-16/PS.json
+--source 2026-09-17-GS=docs/v2-phase10a/september-edition-r1/2026-09-17/GS.json
+--source 2026-09-17-MS=docs/v2-phase10a/september-edition-r1/2026-09-17/MS.json
+--source 2026-09-17-PS=docs/v2-phase10a/september-edition-r1/2026-09-17/PS.json
+--source 2026-09-18-GS=docs/v2-phase10a/september-edition-r1/2026-09-18/GS.json
+--source 2026-09-18-MS=docs/v2-phase10a/september-edition-r1/2026-09-18/MS.json
+--source 2026-09-18-PS=docs/v2-phase10a/september-edition-r1/2026-09-18/PS.json
+--source 2026-09-21-GS=docs/v2-phase10a/september-edition-r1/2026-09-21/GS.json
+--source 2026-09-21-MS=docs/v2-phase10a/september-edition-r1/2026-09-21/MS.json
+--source 2026-09-21-PS=docs/v2-phase10a/september-edition-r1/2026-09-21/PS.json
+--source 2026-09-22-GS=docs/v2-phase10a/september-edition-r1/2026-09-22/GS.json
+--source 2026-09-22-MS=docs/v2-phase10a/september-edition-r1/2026-09-22/MS.json
+--source 2026-09-22-PS=docs/v2-phase10a/september-edition-r1/2026-09-22/PS.json
+--source 2026-09-23-GS=docs/v2-phase10a/september-edition-r1/2026-09-23/GS.json
+--source 2026-09-23-MS=docs/v2-phase10a/september-edition-r1/2026-09-23/MS.json
+--source 2026-09-23-PS=content/v2/september/2026-09-23/PS.json
+--source 2026-09-24-GS=docs/v2-phase10a/september-edition-r1/2026-09-24/GS.json
+--source 2026-09-24-MS=docs/v2-phase10a/september-edition-r1/2026-09-24/MS.json
+--source 2026-09-24-PS=docs/v2-phase10a/september-edition-r1/2026-09-24/PS.json
+--source 2026-09-25-GS=content/v2/september/2026-09-25/GS.json
+--source 2026-09-25-MS=content/v2/september/2026-09-25/MS.json
+--source 2026-09-25-PS=docs/v2-phase10a/september-edition-r1/2026-09-25/PS.json
+--source 2026-09-28-GS=docs/v2-phase10a/september-edition-r1/2026-09-28/GS.json
+--source 2026-09-28-MS=docs/v2-phase10a/september-edition-r1/2026-09-28/MS.json
+--source 2026-09-28-PS=docs/v2-phase10a/september-edition-r1/2026-09-28/PS.json
+--source 2026-09-29-GS=docs/v2-phase10a/september-edition-r1/2026-09-29/GS.json
+--source 2026-09-29-MS=docs/v2-phase10a/september-edition-r1/2026-09-29/MS.json
+--source 2026-09-29-PS=docs/v2-phase10a/september-edition-r1/2026-09-29/PS.json
+--source 2026-09-30-GS=docs/v2-phase10a/september-edition-r1/2026-09-30/GS.json
+--source 2026-09-30-MS=docs/v2-phase10a/september-edition-r1/2026-09-30/MS.json
+--source 2026-09-30-PS=docs/v2-phase10a/september-edition-r1/2026-09-30/PS.json

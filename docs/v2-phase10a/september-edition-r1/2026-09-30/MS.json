@@ -1,0 +1,133 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9028",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le grand rangement de septembre",
+      "parentSummaryFr": "Votre enfant cherche un groupe qui a autant d’objets que le modèle (de deux à quatre), même quand les objets sont différents et placés autrement. En rangeant à la maison, vous pouvez nommer au passage ce qui est rond ou carré, sans demander de trier par forme.",
+      "objectiveIds": ["MAT.CARD.MS.01"],
+      "activities": [
+        {
+          "key": "ms0930-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : ici une tasse, et là une feuille. Ce ne sont pas les mêmes choses, mais il y en a autant : une et une.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B5-MS-DEMO-CUP-LEAF-ONE", "version": 1 },
+          "promptFr": "Touche le groupe où il y a autant d’éponges que d’anneaux.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-1-PROMPT", "version": 1 },
+          "helpFr": "Compte les anneaux un par un. Puis compte les éponges de chaque groupe.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-1-HELP", "version": 4 },
+          "positiveFr": "Oui : trois anneaux et trois éponges. Il y a autant d’éponges que d’anneaux.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-1-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte les anneaux, puis un autre groupe d’éponges.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-1-RETRY", "version": 1 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-ANNEAU-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-EPONGE-2-COMPACT", "version": 1 }, "quantity": 2, "distribution": "compact" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-EPONGE-3-COMPACT", "version": 1 }, "quantity": 3, "distribution": "compact" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-EPONGE-4-COMPACT", "version": 1 }, "quantity": 4, "distribution": "compact" }
+            ]
+          }
+        },
+        {
+          "key": "ms0930-2",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Rappelle-toi : une tasse et une feuille, il y en a autant. Maintenant, voici des bouchons et des pompons à ranger.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-2-INTRO", "version": 3 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B5-MS-DEMO-CUP-LEAF-ONE", "version": 1 },
+          "promptFr": "Trouve autant de pompons que de bouchons.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-2-PROMPT", "version": 1 },
+          "helpFr": "Dis un nombre pour chaque bouchon. Cherche autant de pompons que de bouchons.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-2-HELP", "version": 1 },
+          "positiveFr": "Bravo : deux bouchons et deux pompons. Il y a autant de pompons que de bouchons.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-2-POS", "version": 1 },
+          "retryFr": "Pas encore. Recompte les bouchons, puis les pompons d’un autre groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-2-RETRY", "version": 1 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT", "version": 1 }, "quantity": 2, "distribution": "compact" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-POMPON-2-SPREAD", "version": 1 }, "quantity": 2, "distribution": "spread" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-POMPON-4-SPREAD", "version": 1 }, "quantity": 4, "distribution": "spread" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-POMPON-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "ms0930-3",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Dernier rangement. Autant, c’est le même nombre, même si les objets changent. Regarde bien les éponges.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B5-MS-DEMO-CUP-LEAF-ONE", "version": 1 },
+          "promptFr": "Dans quel groupe y a-t-il autant de bouchons que d’éponges ? Touche-le.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-3-PROMPT", "version": 1 },
+          "helpFr": "Compte les éponges. Le dernier nombre dit combien il y en a. Puis cherche autant de bouchons que d’éponges.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-3-HELP", "version": 1 },
+          "positiveFr": "Oui : quatre éponges et quatre bouchons. Il y a autant de bouchons que d’éponges.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte doucement les éponges, puis les bouchons d’un autre groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0930-3-RETRY", "version": 1 },
+          "params": {
+            "model": { "key": "modele", "labelFr": "le modèle", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-EPONGE-4-SPREAD", "version": 1 }, "quantity": 4, "distribution": "spread" },
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT", "version": 1 }, "quantity": 3, "distribution": "compact" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT", "version": 1 }, "quantity": 2, "distribution": "compact" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-4-COMPACT", "version": 1 }, "quantity": 4, "distribution": "compact" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Plain light background. One identical drawing per object everywhere. No text, letters, numerals, arrows, ticks or highlights.",
+    "groupCanvas": { "grid": 40, "rule": "Group pictures are ALIASES: every MED2-P04-ART-B5-MS-OBJECT-Q-LAYOUT file is byte-for-byte its single-object style master MED2-P04-ART-B5-MS-OBJECT. The player repeats it at its fixed layout; group.cells records the rendered centres." },
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B5-MS-ANNEAU", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["MS"], "altFr": "Un anneau en bois bleu-vert.", "contentDetail": "NEW drawing: one teal wooden ring, alone, used as the single sprite for repeated groups; the player repeats these same bytes.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B5-MS-EPONGE", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["MS"], "altFr": "Une éponge de cuisine jaune.", "contentDetail": "NEW drawing: one yellow kitchen sponge, alone, used as the single sprite for repeated groups; the player repeats these same bytes.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B5-MS-BOUCHON", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["MS"], "altFr": "Un bouchon de bouteille rouge.", "contentDetail": "NEW drawing: one red bottle cap, alone, used as the single sprite for repeated groups; the player repeats these same bytes.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B5-MS-POMPON", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["MS"], "altFr": "Un pompon en laine violet.", "contentDetail": "NEW drawing: one purple yarn pompom, alone, used as the single sprite for repeated groups; the player repeats these same bytes.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B5-MS-ANNEAU-3-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un anneau en bois bleu-vert.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-ANNEAU (one teal wooden ring): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 3, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-MS-ANNEAU", "cells": [[6, 6], [27, 20], [6, 34]] }, "usedBy": ["MS:ms0930-1:model"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-EPONGE-2-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une éponge de cuisine jaune.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-EPONGE (one yellow kitchen sponge): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 2, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-MS-EPONGE", "cells": [[16, 20], [24, 20]] }, "usedBy": ["MS:ms0930-1:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-EPONGE-3-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une éponge de cuisine jaune.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-EPONGE (one yellow kitchen sponge): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 3, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-MS-EPONGE", "cells": [[16, 16], [24, 16], [20, 24]] }, "usedBy": ["MS:ms0930-1:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-EPONGE-4-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une éponge de cuisine jaune.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-EPONGE (one yellow kitchen sponge): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 4, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-MS-EPONGE", "cells": [[20, 12], [16, 20], [24, 20], [20, 28]] }, "usedBy": ["MS:ms0930-1:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-2-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un bouchon de bouteille rouge.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-BOUCHON (one red bottle cap): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 2, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON", "cells": [[16, 20], [24, 20]] }, "usedBy": ["MS:ms0930-2:model", "MS:ms0930-3:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-POMPON-2-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un pompon en laine violet.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-POMPON (one purple yarn pompom): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 2, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-MS-POMPON", "cells": [[6, 6], [34, 34]] }, "usedBy": ["MS:ms0930-2:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-POMPON-4-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un pompon en laine violet.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-POMPON (one purple yarn pompom): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 4, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-MS-POMPON", "cells": [[6, 6], [34, 6], [13, 20], [34, 34]] }, "usedBy": ["MS:ms0930-2:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-POMPON-3-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un pompon en laine violet.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-POMPON (one purple yarn pompom): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 3, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-MS-POMPON", "cells": [[6, 6], [27, 20], [6, 34]] }, "usedBy": ["MS:ms0930-2:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-EPONGE-4-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une éponge de cuisine jaune.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-EPONGE (one yellow kitchen sponge): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 4, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-MS-EPONGE", "cells": [[6, 6], [34, 6], [13, 20], [34, 34]] }, "usedBy": ["MS:ms0930-3:model"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-3-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un bouchon de bouteille rouge.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-BOUCHON (one red bottle cap): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 3, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON", "cells": [[16, 16], [24, 16], [20, 24]] }, "usedBy": ["MS:ms0930-3:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-4-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un bouchon de bouteille rouge.", "contentDetail": "Alias of MED2-P04-ART-B5-MS-BOUCHON (one red bottle cap): identical single-object file, repeated from the same bytes, never a picture of a collection.", "group": { "quantity": 4, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-MS-BOUCHON", "cells": [[20, 12], [16, 20], [24, 20], [20, 28]] }, "usedBy": ["MS:ms0930-3:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B5-MS-DEMO-CUP-LEAF-ONE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "D’un côté une tasse, de l’autre côté une feuille.", "contentDetail": "NEW composite of existing drawings. Two equal panels side by side: exactly one MED2-P04-ART-CUP, low in the left panel; exactly one MED2-PILOT-ART-LEAF, high in the right panel. Nothing else.", "usedBy": ["MS:ms0930-1:intro_illustration", "MS:ms0930-2:intro_illustration", "MS:ms0930-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-1:intro_audio"], "transcriptFr": "Exemple : ici une tasse, et là une feuille. Ce ne sont pas les mêmes choses, mais il y en a autant : une et une." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-1:prompt_audio"], "transcriptFr": "Touche le groupe où il y a autant d’éponges que d’anneaux." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-1-HELP", "version": 4, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-1:help_audio"], "transcriptFr": "Compte les anneaux un par un. Puis compte les éponges de chaque groupe." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-1:positive_audio"], "transcriptFr": "Oui : trois anneaux et trois éponges. Il y a autant d’éponges que d’anneaux." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-1:retry_audio"], "transcriptFr": "Pas encore. Compte les anneaux, puis un autre groupe d’éponges." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-2-INTRO", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-2:intro_audio"], "transcriptFr": "Rappelle-toi : une tasse et une feuille, il y en a autant. Maintenant, voici des bouchons et des pompons à ranger." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-2:prompt_audio"], "transcriptFr": "Trouve autant de pompons que de bouchons." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-2:help_audio"], "transcriptFr": "Dis un nombre pour chaque bouchon. Cherche autant de pompons que de bouchons." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-2:positive_audio"], "transcriptFr": "Bravo : deux bouchons et deux pompons. Il y a autant de pompons que de bouchons." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-2:retry_audio"], "transcriptFr": "Pas encore. Recompte les bouchons, puis les pompons d’un autre groupe." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-3:intro_audio"], "transcriptFr": "Dernier rangement. Autant, c’est le même nombre, même si les objets changent. Regarde bien les éponges." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-3:prompt_audio"], "transcriptFr": "Dans quel groupe y a-t-il autant de bouchons que d’éponges ? Touche-le." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-3:help_audio"], "transcriptFr": "Compte les éponges. Le dernier nombre dit combien il y en a. Puis cherche autant de bouchons que d’éponges." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-3:positive_audio"], "transcriptFr": "Oui : quatre éponges et quatre bouchons. Il y a autant de bouchons que d’éponges." },
+      { "mediaId": "MED2-P04-VOICE-MS-0930-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0930-3:retry_audio"], "transcriptFr": "Pas encore. Compte doucement les éponges, puis les bouchons d’un autre groupe." }
+    ]
+  }
+}

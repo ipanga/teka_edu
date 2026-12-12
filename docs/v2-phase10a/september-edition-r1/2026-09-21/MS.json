@@ -1,0 +1,130 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9021",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le panier aux trois fruits",
+      "parentSummaryFr": "Votre enfant compare des groupes de un à quatre fruits et cherche où il y en a le plus ou le moins, même quand des fruits écartés prennent beaucoup de place. À la maison, avec des cailloux, vous pouvez les associer un par un. C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.MS.01"],
+      "activities": [
+        {
+          "key": "ms0921-1",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple avec des citrons : j’en mets un en haut avec un en bas, deux par deux. En bas, il en reste un tout seul : il y en a plus en bas.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-1-INTRO", "version": 3 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS", "version": 1 },
+          "promptFr": "Touche le groupe où il y a le plus de pommes.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-1-PROMPT", "version": 3 },
+          "helpFr": "Ne regarde pas seulement la place prise. Compte les pommes de chaque groupe.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-1-HELP", "version": 1 },
+          "positiveFr": "Oui : trois pommes, c’est plus que deux et plus qu’une.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-1-POS", "version": 5 },
+          "retryFr": "Pas encore. Compte les pommes une par une.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-1-RETRY", "version": 1 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-APPLE-2-SPREAD", "version": 1 }, "quantity": 2, "distribution": "spread" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-APPLE-3-COMPACT", "version": 1 }, "quantity": 3, "distribution": "compact" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-APPLE-1-SPREAD", "version": 1 }, "quantity": 1, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "ms0921-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Rappelle-toi les citrons : on les met deux par deux. Le groupe qui a un citron en plus en a davantage. Voici des mangues.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-2-INTRO", "version": 4 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS", "version": 1 },
+          "promptFr": "Où y a-t-il le plus de mangues ? Touche ce groupe.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-2-PROMPT", "version": 2 },
+          "helpFr": "Des mangues serrées peuvent être plus nombreuses. Montre-les du doigt en comptant.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-2-HELP", "version": 1 },
+          "positiveFr": "Bravo : quatre mangues serrées, c’est le plus.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-2-POS", "version": 3 },
+          "retryFr": "Pas encore. Compte aussi le groupe où les mangues sont serrées.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-2-RETRY", "version": 3 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-MANGO-4-COMPACT", "version": 1 }, "quantity": 4, "distribution": "compact" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-MANGO-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-MANGO-2-SPREAD", "version": 1 }, "quantity": 2, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "ms0921-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Avec les citrons, en haut, il y en avait moins : il en manquait un pour faire les paires. Cette fois, avec des bananes, on cherche le moins.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-3-INTRO", "version": 4 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS", "version": 1 },
+          "promptFr": "Touche le groupe où il y a le moins de bananes.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-3-PROMPT", "version": 1 },
+          "helpFr": "Le moins, c’est le plus petit nombre. Des bananes écartées ne sont pas plus nombreuses.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-3-HELP", "version": 2 },
+          "positiveFr": "Oui : deux bananes seulement, même si elles sont loin.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte les bananes et cherche le moins.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0921-3-RETRY", "version": 2 },
+          "params": {
+            "target": "fewest",
+            "groups": [
+              { "key": "premier", "labelFr": "premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-BANANA-3-COMPACT", "version": 1 }, "quantity": 3, "distribution": "compact" },
+              { "key": "deuxieme", "labelFr": "deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-BANANA-4-COMPACT", "version": 1 }, "quantity": 4, "distribution": "compact" },
+              { "key": "troisieme", "labelFr": "troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-BANANA-2-SPREAD", "version": 1 }, "quantity": 2, "distribution": "spread" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Plain light background. One identical sprite per fruit, similar size across fruits. No text, letters, numerals, arrows, ticks or highlights.",
+    "groupCanvas": { "grid": 40, "rule": "Group pictures are ALIASES: every MED2-P04-ART-B3-MS-<FRUIT>-Q-LAYOUT file is byte-for-byte its single-fruit style master. The player repeats it at its fixed layout; group.cells records the rendered centres." },
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B3-MS-APPLE", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["MS"], "altFr": "Une pomme rouge.", "contentDetail": "Byte-for-byte copy of the existing single sprite MED2-PILOT-ART-APPLE version 1; no new drawing.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B3-MS-MANGO", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["MS"], "altFr": "Une mangue jaune et orange.", "contentDetail": "Byte-for-byte copy of the existing single sprite MED2-PILOT-ART-MANGO version 1; no new drawing.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B3-MS-BANANA", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["MS"], "altFr": "Une banane jaune.", "contentDetail": "Byte-for-byte copy of the existing single sprite MED2-PILOT-ART-BANANA version 1; no new drawing.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B3-MS-APPLE-1-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une pomme rouge.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-APPLE: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 1, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-MS-APPLE", "cells": [[20, 20]] }, "usedBy": ["MS:ms0921-1:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-APPLE-2-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une pomme rouge.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-APPLE: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 2, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-MS-APPLE", "cells": [[6, 6], [34, 34]] }, "usedBy": ["MS:ms0921-1:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-APPLE-3-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une pomme rouge.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-APPLE: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 3, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-MS-APPLE", "cells": [[16, 16], [24, 16], [20, 24]] }, "usedBy": ["MS:ms0921-1:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-MANGO-2-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une mangue jaune et orange.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-MANGO: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 2, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-MS-MANGO", "cells": [[6, 6], [34, 34]] }, "usedBy": ["MS:ms0921-2:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-MANGO-3-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une mangue jaune et orange.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-MANGO: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 3, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-MS-MANGO", "cells": [[6, 6], [27, 20], [6, 34]] }, "usedBy": ["MS:ms0921-2:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-MANGO-4-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une mangue jaune et orange.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-MANGO: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 4, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-MS-MANGO", "cells": [[20, 12], [16, 20], [24, 20], [20, 28]] }, "usedBy": ["MS:ms0921-2:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-BANANA-2-SPREAD", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une banane jaune.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-BANANA: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 2, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-MS-BANANA", "cells": [[6, 6], [34, 34]] }, "usedBy": ["MS:ms0921-3:group:troisieme"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-BANANA-3-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une banane jaune.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-BANANA: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 3, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-MS-BANANA", "cells": [[16, 16], [24, 16], [20, 24]] }, "usedBy": ["MS:ms0921-3:group:premier"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-BANANA-4-COMPACT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une banane jaune.", "contentDetail": "Alias of MED2-P04-ART-B3-MS-BANANA: identical single-fruit file (same bytes), never a picture of a collection.", "group": { "quantity": 4, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-MS-BANANA", "cells": [[20, 12], [16, 20], [24, 20], [20, 28]] }, "usedBy": ["MS:ms0921-3:group:deuxieme"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "En haut, deux citrons bien écartés. En bas, trois citrons serrés.", "contentDetail": "NEW. Worked example, two equal bands: top, exactly 2 identical lemons far apart; bottom, exactly 3 of the same lemon close together. Lemon as in MED2-P04-ART-B2-PS-LEMON. No lines joining them.", "usedBy": ["MS:ms0921-1:intro_illustration", "MS:ms0921-2:intro_illustration", "MS:ms0921-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-1-INTRO", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-1:intro_audio"], "transcriptFr": "Exemple avec des citrons : j’en mets un en haut avec un en bas, deux par deux. En bas, il en reste un tout seul : il y en a plus en bas." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-1-PROMPT", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-1:prompt_audio"], "transcriptFr": "Touche le groupe où il y a le plus de pommes." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-1:help_audio"], "transcriptFr": "Ne regarde pas seulement la place prise. Compte les pommes de chaque groupe." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-1-POS", "version": 5, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-1:positive_audio"], "transcriptFr": "Oui : trois pommes, c’est plus que deux et plus qu’une." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-1:retry_audio"], "transcriptFr": "Pas encore. Compte les pommes une par une." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-2-INTRO", "version": 4, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-2:intro_audio"], "transcriptFr": "Rappelle-toi les citrons : on les met deux par deux. Le groupe qui a un citron en plus en a davantage. Voici des mangues." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-2-PROMPT", "version": 2, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-2:prompt_audio"], "transcriptFr": "Où y a-t-il le plus de mangues ? Touche ce groupe." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-2:help_audio"], "transcriptFr": "Des mangues serrées peuvent être plus nombreuses. Montre-les du doigt en comptant." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-2-POS", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-2:positive_audio"], "transcriptFr": "Bravo : quatre mangues serrées, c’est le plus." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-2-RETRY", "version": 3, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-2:retry_audio"], "transcriptFr": "Pas encore. Compte aussi le groupe où les mangues sont serrées." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-3-INTRO", "version": 4, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-3:intro_audio"], "transcriptFr": "Avec les citrons, en haut, il y en avait moins : il en manquait un pour faire les paires. Cette fois, avec des bananes, on cherche le moins." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-3:prompt_audio"], "transcriptFr": "Touche le groupe où il y a le moins de bananes." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-3-HELP", "version": 2, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-3:help_audio"], "transcriptFr": "Le moins, c’est le plus petit nombre. Des bananes écartées ne sont pas plus nombreuses." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-3:positive_audio"], "transcriptFr": "Oui : deux bananes seulement, même si elles sont loin." },
+      { "mediaId": "MED2-P04-VOICE-MS-0921-3-RETRY", "version": 2, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0921-3:retry_audio"], "transcriptFr": "Pas encore. Compte les bananes et cherche le moins." }
+    ]
+  }
+}

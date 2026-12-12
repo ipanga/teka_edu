@@ -12,6 +12,9 @@ Same window and slot model as pilot_manifest_09a.py (2026-09-01 … 11, PS / MS 
   2026-12-11; COMPARE-1-INTRO stays @1, see docs/v2-phase09a1/AUDIO-ACCEPTANCE-POLICY.md §5);
 - --source overrides a slot's intended source (used after bounded regeneration to point at the final candidate);
 - --media-add registers new media versions (jsonl rows {ref, sha256, file, text}).
+- --window FROM TO (Phase 10-A): the same model for another September window (pilot-release.ts accepts September slots
+  only); every slot outside the 09-A.1 pilot falls through to the r5 corrected candidate when one exists, else the
+  current release document, unless a --source override names its approved document.
 Never writes into content/; files listed by sha256; nothing is approved, published or activated here.
 """
 import argparse
@@ -175,7 +178,13 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--media-add", action="append", default=[])
     ap.add_argument("--source", action="append", default=[])
+    ap.add_argument("--window", nargs=2, metavar=("FROM", "TO"),
+                    help="Phase 10-A: another September window (default 2026-09-01 2026-09-11, the pilot)")
     a = ap.parse_args(argv)
+    if a.window:
+        if not all(len(d) == 10 and d.startswith("2026-09-") for d in a.window) or a.window[0] > a.window[1]:
+            raise SystemExit("refused: --window must be two 2026-09-DD dates, FROM <= TO (pilot-release.ts SLOT_RE)")
+        PM.WINDOW = tuple(a.window)
     ov = dict(x.split("=", 1) for x in a.source)
     m = build(media_add=a.media_add, overrides=ov)
     out = Path(a.out)
