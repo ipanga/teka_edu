@@ -224,6 +224,22 @@ describe("production pilot-programme operation", () => {
     expect(dry).toMatchObject({ status: "dry_run", coverage: { from: "2026-09-11", to: "2026-09-30", routes: 1, grades: ["GS"], missing: GS_MISSING }, publishedThrough: "2026-09-16" });
     expect(await withClient(t.fixtureUrl, async (c) => (await c.query<{ l: string; recorded_by: string }>("select last_lesson_date::text as l, recorded_by from teka_v2_release.pilot_programme")).rows[0])).toEqual(before);
 
+    // Owner decision 2026-12-20: an October extension with its exact list, accepted ONLY when --reference cites the
+    // recorded decision; the database set must still EQUAL the list (wrong / short list refused). Dry runs: nothing written.
+    await showDates("GS", ["2026-10-01", "2026-10-05"]);
+    const OCT_ELIGIBLE = ["01", "02", "05", "06", "07", "08", "09", "12", "13", "14", "15", "16", "19", "20", "21", "22", "23", "26", "27", "28", "29", "30"];
+    const GS_OCT = OCT_ELIGIBLE.filter((d) => d !== "01" && d !== "05").map((d) => `GS:2026-10-${d}`);
+    const OCT: ProgrammeCommand = { ...EXT, lastLessonDate: "2026-10-30", reference: "owner-decision:2026-12-20 FICTIF octobre", allowMissing: [...GS_MISSING, ...GS_OCT] };
+    expect(await refusal({ ...OCT, reference: "FICTIF octobre" })).toMatch(/^usage .*September 2026 extension only/);
+    expect(await refusal({ ...OCT, reference: "owner-decision:2026-12-21 FICTIF" })).toMatch(/^usage .*not recorded/);
+    expect(await refusal({ ...OCT, allowMissing: [...GS_MISSING, ...GS_OCT.slice(1)] })).toMatch(/^programme_unpublished 1 unpublished lesson day\(s\).*GS:2026-10-02/);
+    expect(await refusal({ ...OCT, allowMissing: [...GS_MISSING, ...GS_OCT, "GS:2026-10-01"] })).toMatch(/^programme_unpublished 1 --allow-missing pair\(s\) are not missing.*GS:2026-10-01/);
+    expect(await refusal({ ...OCT, allowMissing: [...GS_MISSING, ...GS_OCT, "GS:2026-11-02"] })).toMatch(/^programme_unpublished 1 --allow-missing pair\(s\) are not missing.*GS:2026-11-02/);
+    const octDry = await asMigrator(OCT);
+    expect(octDry).toMatchObject({ status: "dry_run", coverage: { from: "2026-09-11", to: "2026-10-30", routes: 1, grades: ["GS"], missing: [...GS_MISSING, ...GS_OCT] }, proposed: { last_lesson_date: "2026-10-30", reference: "owner-decision:2026-12-20 FICTIF octobre" } });
+    expect(await withClient(t.fixtureUrl, async (c) => (await c.query<{ l: string; recorded_by: string }>("select last_lesson_date::text as l, recorded_by from teka_v2_release.pilot_programme")).rows[0])).toEqual(before);
+    await fixture("delete from teka_v2_pilot.visible_edition where calendar_profile_version_id = $1::uuid and assignment_date > date '2026-09-30'", [CV]);
+
     // An enrolled route with NOTHING published refuses unless each of its days is listed.
     await enrol(HH.admitted, CHILD.msLate, "MS", CV);
     const ms = await refusal({ ...EXT, allowMissing: GS_MISSING });

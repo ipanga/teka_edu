@@ -38,6 +38,8 @@
  * and a listed pair that is not missing (published since, outside the range, not an eligible date, grade not enrolled)
  * refuses too, so a stale list is caught. Routes with no enrollment are ignored; no enrolled route at all refuses. The
  * whole-range --allow-unpublished switch is withdrawn: it is refused with a message naming --allow-missing.
+ * The listed dates are bounded by an owner decision (ALLOWANCE_DECISIONS): 2026-09-30 by default (decision 2026-12-12);
+ * a later bound only when --reference cites a recorded decision as owner-decision:YYYY-MM-DD (decision 2026-12-20).
  * The enrollment table is under FORCE RLS; teka_migrator reads it only inside teka_superadmin.begin_read() … end_read()
  * (the existing 0030 gate, same transaction), and only the distinct route keys: no child, household or user id.
  */
@@ -88,23 +90,68 @@ const MAX_ALLOWANCES = 640;
 const PAIR = /^(PS|MS|GS):(\d{4}-\d{2}-\d{2})$/;
 /**
  * Owner decision 2026-12-12: unpublished-day exceptions are approved ONLY for the current September extension (owner's
- * household), never as a standing mechanism. A later month needs a new owner decision and a reviewed change here.
+ * household), never as a standing mechanism. This stays the DEFAULT bound: a --reference that cites no owner decision
+ * gets it (ALLOWANCE_DECISIONS for a later bound).
  */
 export const ALLOWANCE_LAST = "2026-09-30";
+const DEFAULT_DECISION = "2026-12-12";
+
+/**
+ * The owner decisions that bound the --allow-missing dates (append-only; every entry is a reviewed code change). A run
+ * gets a later bound ONLY when its --reference cites the decision as `owner-decision:YYYY-MM-DD` (exactly one citation;
+ * the reference is written to the programme row, so the row and the production log name the decision). No bound is
+ * after the calendar's last school day (2027-07-02). The exact-equality rule (requireCoverage) is unchanged.
+ *   2026-12-12: the September 2026 extension only (= ALLOWANCE_LAST, the default).
+ *   2026-12-20: owner (chat): "I approve preparing the programme extension beyond September 30 as eligible content becomes
+ *               available … Use the existing exact missing grade/date allowance mechanism. Provide the verified list of
+ *               missing assignments before the actual extension. Never expose unpublished or blocked lessons."
+ *               Bound: the end of the 2026-2027 school year.
+ */
+export const ALLOWANCE_DECISIONS: Readonly<Record<string, string>> = Object.freeze({
+  [DEFAULT_DECISION]: ALLOWANCE_LAST,
+  "2026-12-20": PROGRAMME_WINDOW.schoolYearLast,
+});
+export type AllowanceBound = { decision: string; last: string };
+const DEFAULT_BOUND: AllowanceBound = { decision: DEFAULT_DECISION, last: ALLOWANCE_LAST };
+/** A citation is a whole token: not preceded by a word character or "-", not followed by a digit. */
+const DECISION_CITE = /(?<![\w-])owner-decision:(\d{4}-\d{2}-\d{2})(?!\d)/g;
+
+/**
+ * The --allow-missing date bound of a --reference: the bound of the ONE owner decision it cites (`owner-decision:DATE`),
+ * or the default (2026-12-12 → ALLOWANCE_LAST) when it cites none. Refused: a cited date with no recorded decision, more
+ * than one distinct citation. Values are never echoed (only the recorded decision dates of this file).
+ */
+export function allowanceBound(reference: string): AllowanceBound {
+  const cited = [...new Set([...reference.matchAll(DECISION_CITE)].map((m) => m[1]!))];
+  if (cited.length === 0) return DEFAULT_BOUND;
+  if (cited.length > 1) throw bad("--reference cites more than one owner decision (owner-decision:YYYY-MM-DD); cite exactly one");
+  const decision = cited[0]!;
+  const last = Object.hasOwn(ALLOWANCE_DECISIONS, decision) ? ALLOWANCE_DECISIONS[decision] : undefined;
+  if (last === undefined) throw bad(`--reference cites an owner decision that is not recorded (recorded: ${Object.keys(ALLOWANCE_DECISIONS).join(", ")}); nothing changed`);
+  if (!isoDay(last) || last > PROGRAMME_WINDOW.schoolYearLast) throw bad("an owner-decision bound is not a date within the school year"); // table invariant
+  return { decision, last };
+}
 
 /**
  * TD-88: the --allow-missing values (each GRADE:YYYY-MM-DD or a comma-separated list of them) as a sorted, distinct list.
  * Refused: a malformed pair, a date that is not a calendar date or not within 2026-09-12 … 2027-07-02 (the 09-A window is
- * grandfathered, never re-checked), a duplicate, more than 640 pairs. Values are never echoed.
+ * grandfathered, never re-checked), a date after the owner-decision bound (default ALLOWANCE_LAST; allowanceBound), a
+ * duplicate, more than 640 pairs. Values are never echoed.
  */
-export function parseAllowances(values: readonly string[]): string[] {
+export function parseAllowances(values: readonly string[], bound: AllowanceBound = DEFAULT_BOUND): string[] {
   const out = new Set<string>();
   for (const v of values) {
     for (const raw of v.split(",")) {
       const m = PAIR.exec(raw);
       if (!m || !isoDay(m[2]!)) throw bad("--allow-missing takes GRADE:YYYY-MM-DD pairs (GRADE = PS, MS or GS), comma-separated or repeated");
       if (m[2]! <= PROGRAMME_WINDOW.last || m[2]! > PROGRAMME_WINDOW.schoolYearLast) throw bad("--allow-missing dates must be within 2026-09-12 … 2027-07-02");
-      if (m[2]! > ALLOWANCE_LAST) throw bad("--allow-missing is approved for the September 2026 extension only (owner decision 2026-12-12); a later date needs a new owner decision");
+      if (m[2]! > bound.last) {
+        throw bad(
+          bound.decision === DEFAULT_DECISION
+            ? "--allow-missing is approved for the September 2026 extension only (owner decision 2026-12-12); a later date needs a later owner decision cited in --reference as owner-decision:YYYY-MM-DD"
+            : `--allow-missing date after ${bound.last}, the bound of owner decision ${bound.decision}`,
+        );
+      }
       if (out.has(raw)) throw bad("--allow-missing names a pair more than once");
       out.add(raw);
     }
@@ -134,12 +181,13 @@ export function validateProgramme(c: { startsOn: string; lastLessonDate?: string
   // (Phase 10-A): the application never serves a date after the household's real today.
   if (c.startsOn <= PROGRAMME_WINDOW.last) throw bad("--starts-on must be after the first pilot window (2026-09-11)");
   if (c.startsOn > "2027-06-30") throw bad("--starts-on must be within the 2026-2027 school year");
+  const reference = text(c.reference, "--reference", 300);
   return {
     startsOn: c.startsOn,
     ...(c.lastLessonDate === undefined ? {} : { lastLessonDate: lastDate(c.lastLessonDate) }),
     recordedBy: text(c.recordedBy, "--recorded-by", 120),
-    reference: text(c.reference, "--reference", 300),
-    allowMissing: parseAllowances(c.allowMissing ?? []),
+    reference,
+    allowMissing: parseAllowances(c.allowMissing ?? [], allowanceBound(reference)),
     allowShrink: c.allowShrink === true,
   };
 }
@@ -151,11 +199,12 @@ export function validateExtension(c: { lastLessonDate: string; recordedBy: strin
   reference: string;
   allowMissing: string[];
 } {
+  const reference = text(c.reference, "--reference", 300);
   return {
     lastLessonDate: lastDate(c.lastLessonDate),
     recordedBy: text(c.recordedBy, "--recorded-by", 120),
-    reference: text(c.reference, "--reference", 300),
-    allowMissing: parseAllowances(c.allowMissing ?? []),
+    reference,
+    allowMissing: parseAllowances(c.allowMissing ?? [], allowanceBound(reference)),
   };
 }
 

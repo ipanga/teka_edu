@@ -895,6 +895,8 @@ describe("10-A: a school-year window follows the monthly publications (docs/v2-p
     const dryCmd: ProgrammeCommand = { action: "extend", execute: false, lastLessonDate: "2026-10-31", recordedBy: "x", reference: "y" };
     expect(await operatorCommand(dryCmd).catch((e: { code?: string; issues?: string[] }) => `${e.code} ${e.issues?.join(" ")}`)).toMatch(/^programme_unpublished .*enrolled routes 1, grades MS/);
     expect(await operatorCommand({ ...dryCmd, allowMissing }).catch((e: { code?: string }) => e.code)).toBe("usage");
+    // Owner decision 2026-12-20 cited in the reference: the exact list is accepted (dry run, nothing written).
+    expect(await operatorCommand({ ...dryCmd, reference: "owner-decision:2026-12-20 y", allowMissing })).toMatchObject({ status: "dry_run", coverage: { missing: allowMissing } });
     await operator("update teka_v2_release.pilot_household set invited_at = timestamptz '2026-09-01 00:00+01' where household_id = $1", [f.hid]);
     await setProgramme(startFor(60), FIRST, YEAR_END);
     const v = await view(f.a, f.cid);

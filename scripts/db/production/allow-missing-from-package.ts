@@ -4,11 +4,13 @@
  * published, never a whole-range switch.
  *
  *   tsx scripts/db/production/allow-missing-from-package.ts --package <…/release/package.json>
- *       [--after 2026-09-11] [--to YYYY-MM-DD] [--grades PS,MS,GS]
+ *       [--after 2026-09-11] [--to YYYY-MM-DD] [--grades PS,MS,GS] [--owner-decision YYYY-MM-DD]
  *
  * --after: the programme's CURRENT last lesson date (default 2026-09-11, the published 09-A window); --to: the requested
  * last lesson date (default: the package's latest date); --grades: the enrolled grades (default all three; the dry run
- * of `extend` prints the enrolled grades and refuses a pair of a grade with no enrolled route, so a wrong guess is caught).
+ * of `extend` prints the enrolled grades and refuses a pair of a grade with no enrolled route, so a wrong guess is caught);
+ * --owner-decision: the recorded owner decision whose allowance bound applies (programme-lib ALLOWANCE_DECISIONS; default
+ * 2026-12-12 = September 2026 only); the extend command must then cite it in --reference as owner-decision:YYYY-MM-DD.
  * The missing pairs are every eligible date of the repository calendar (content/v2/foundations/calendar-drc-2026-2027.json,
  * the published calendar version 1) in (after, to] for which the package has no edition of that grade. It assumes that
  * nothing after `after` was published before this package (true for the September extension); the production dry run is
@@ -19,7 +21,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { calendarConfig } from "../../../src/shared/contracts/v2/calendar";
 import { eligibleDates, expandCalendar } from "../../../src/server/v2/planning/calendar";
-import { parseAllowances, PROGRAMME_WINDOW } from "./programme-lib";
+import { allowanceBound, type AllowanceBound, parseAllowances, PROGRAMME_WINDOW } from "./programme-lib";
 
 const isoDay = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
 
@@ -29,7 +31,7 @@ type Grade = (typeof GRADES)[number];
 export type PackageLike = { calendar?: { profileId?: unknown; versionNo?: unknown }; editions?: { grade?: unknown; date?: unknown }[] };
 
 /** Pure (unit-tested): the sorted missing pairs of `grades` over (after, to] given the package's editions. */
-export function missingPairs(eligible: readonly string[], pkg: PackageLike, opts: { after: string; to: string; grades: readonly Grade[] }): string[] {
+export function missingPairs(eligible: readonly string[], pkg: PackageLike, opts: { after: string; to: string; grades: readonly Grade[]; bound?: AllowanceBound }): string[] {
   const have = new Set<string>();
   for (const e of pkg.editions ?? []) {
     if (typeof e.grade !== "string" || typeof e.date !== "string") throw new Error("package edition without grade/date");
@@ -42,7 +44,7 @@ export function missingPairs(eligible: readonly string[], pkg: PackageLike, opts
     if (d <= opts.after || d > opts.to) continue;
     for (const g of opts.grades) if (!have.has(`${g}:${d}`)) out.push(`${g}:${d}`);
   }
-  return out.length === 0 ? [] : parseAllowances([out.join(",")]);
+  return out.length === 0 ? [] : parseAllowances([out.join(",")], opts.bound);
 }
 
 function arg(argv: string[], name: string): string | undefined {
@@ -64,7 +66,10 @@ function main(argv: string[]): void {
   if (!isoDay(after) || !isoDay(to) || to <= after) throw new Error("--after and --to must be calendar dates YYYY-MM-DD with --after < --to");
   const grades = (arg(argv, "--grades") ?? GRADES.join(",")).split(",") as Grade[];
   if (grades.length === 0 || grades.some((g) => !GRADES.includes(g)) || new Set(grades).size !== grades.length) throw new Error("--grades must list distinct PS, MS, GS");
-  const pairs = missingPairs(eligibleDates(expandCalendar(cfg)), pkg, { after, to, grades });
+  const decision = arg(argv, "--owner-decision");
+  const bound = decision === undefined ? undefined : allowanceBound(`owner-decision:${decision}`);
+  const pairs = missingPairs(eligibleDates(expandCalendar(cfg)), pkg, { after, to, grades, bound });
+  if (bound) console.info(`# allowance bound ${bound.last} (owner decision ${bound.decision}): cite owner-decision:${bound.decision} in --reference`);
   console.info(`# package ${file}: ${pkg.editions?.length ?? 0} edition(s), dates ${dates[0]} … ${dates.at(-1)}`);
   console.info(`# range (${after}, ${to}], grades ${grades.join(",")}: ${pairs.length} missing pair(s)`);
   for (const p of pairs) console.info(p);
